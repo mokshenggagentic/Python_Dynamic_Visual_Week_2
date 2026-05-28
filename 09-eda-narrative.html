@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EDA Narrative — MokshPath Learning</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --orange:#E87A2E;--orange-dark:#D06A20;--orange-light:#F5943E;--orange-glow:rgba(232,122,46,0.12);
+  --navy:#2B2D42;--navy-dark:#1A1B2E;
+  --bg:#F3EDE7;--bg-card:#FFFFFF;--bg-light:#F9F5F0;
+  --text-primary:#2B2D42;--text-secondary:#6B6D7B;--text-muted:#9597A6;
+  --border:#E5DDD4;--green:#4CAF50;--green-light:#E8F5E9;--blue:#4285F4;--blue-light:#E3F2FD;--red:#E74C3C;--red-light:#FFEDED;--purple:#7E57C2;--purple-light:#EDE7F6;--teal:#26A69A;--teal-light:#E0F2F1;--yellow:#F4B400;--yellow-light:#FFF4D6;
+  --shadow-sm:0 2px 8px rgba(43,45,66,0.06);--shadow-md:0 8px 24px rgba(43,45,66,0.08);--shadow-lg:0 16px 48px rgba(43,45,66,0.12);
+  --radius:14px;--radius-sm:8px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text-primary);overflow-x:hidden;-webkit-font-smoothing:antialiased;line-height:1.5}
+
+.topbar{background:var(--bg-card);border-bottom:1px solid var(--border);padding:0 2rem;height:72px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:var(--shadow-sm)}
+.topbar-left{display:flex;align-items:center;gap:.8rem}
+.topbar-title-wrap{display:flex;flex-direction:column;line-height:1.2}
+.topbar-eyebrow{font-size:.7rem;font-weight:700;color:var(--orange);letter-spacing:.1em;text-transform:uppercase}
+.topbar-title{font-family:'DM Serif Display',serif;font-size:1.15rem;color:var(--navy)}
+.topbar-logo{height:48px;width:auto}
+
+.hero{padding:4rem 2rem 3rem;position:relative;overflow:hidden;background:linear-gradient(135deg,#FFFAF3 0%,#F3EDE7 100%)}
+.hero-inner{max-width:1160px;margin:0 auto;text-align:center;position:relative;z-index:2}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;padding:.45rem 1.1rem;border-radius:50px;background:var(--orange-glow);color:var(--orange);font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:1.2rem;animation:fadeUp .7s ease}
+.hero-badge .dot{width:7px;height:7px;border-radius:50%;background:var(--orange);animation:pulse 2s infinite}
+.hero h1{font-family:'DM Serif Display',serif;font-size:clamp(2.2rem,4.5vw,3.4rem);line-height:1.13;color:var(--navy);margin-bottom:1rem;animation:fadeUp .7s ease .1s both}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.hero-sub{font-size:1.05rem;color:var(--text-secondary);line-height:1.7;max-width:680px;margin:0 auto 2rem;animation:fadeUp .7s ease .2s both}
+.topic-pills{display:flex;justify-content:center;gap:.6rem;flex-wrap:wrap;animation:fadeUp .7s ease .3s both}
+.topic-pill{padding:.5rem 1.1rem;background:var(--bg-card);border:1.5px solid var(--border);border-radius:50px;font-size:.78rem;font-weight:600;color:var(--text-secondary);text-decoration:none;transition:all .25s;cursor:pointer;display:inline-flex;align-items:center;gap:.4rem}
+.topic-pill:hover{border-color:var(--orange);color:var(--orange);transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.topic-pill .num{width:20px;height:20px;border-radius:50%;background:var(--orange);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700}
+.hero-shape{position:absolute;border-radius:50%;opacity:.4;filter:blur(40px)}
+.hero-shape-1{top:-80px;left:-60px;width:280px;height:280px;background:var(--orange-light)}
+.hero-shape-2{bottom:-80px;right:-60px;width:300px;height:300px;background:#FFDFA8}
+
+.lesson{padding:4rem 2rem;border-bottom:1px solid var(--border)}
+.lesson:nth-child(odd){background:var(--bg-card)}
+.lesson-inner{max-width:1100px;margin:0 auto}
+.lesson-header{margin-bottom:2.5rem;display:flex;gap:1.5rem;align-items:flex-start}
+.lesson-num{width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,var(--orange),var(--orange-light));color:#fff;display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:1.8rem;flex-shrink:0;box-shadow:0 8px 20px rgba(232,122,46,0.25)}
+.lesson-header-text{flex:1}
+.lesson-eyebrow{font-size:.72rem;font-weight:700;color:var(--orange);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.4rem}
+.lesson-title{font-family:'DM Serif Display',serif;font-size:clamp(1.6rem,3vw,2.2rem);color:var(--navy);line-height:1.2;margin-bottom:.6rem}
+.lesson-sub{font-size:.98rem;color:var(--text-secondary);line-height:1.65;max-width:760px}
+
+.scenario{background:var(--bg-light);border-left:4px solid var(--orange);padding:1.2rem 1.5rem;border-radius:0 var(--radius-sm) var(--radius-sm) 0;margin-bottom:2rem}
+.scenario-label{font-size:.68rem;font-weight:800;color:var(--orange);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.35rem;display:flex;align-items:center;gap:.4rem}
+.scenario-label::before{content:'🏢';font-size:.85rem}
+.scenario-text{font-size:.92rem;color:var(--text-primary);line-height:1.6}
+
+.viz-container{background:#FAFAFA;border:1px solid var(--border);border-radius:var(--radius);padding:2rem;margin-bottom:1.5rem;position:relative;overflow:hidden}
+.viz-controls{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;gap:1rem;flex-wrap:wrap}
+.viz-title{font-family:'DM Serif Display',serif;font-size:1.1rem;color:var(--navy);display:flex;align-items:center;gap:.5rem}
+.viz-title-dot{width:8px;height:8px;background:var(--orange);border-radius:50%;animation:pulse 2s infinite}
+.viz-btn{padding:.55rem 1.1rem;border-radius:8px;border:1.5px solid var(--orange);background:var(--orange);color:#fff;font-family:inherit;font-size:.8rem;font-weight:600;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:.4rem}
+.viz-btn:hover{background:var(--orange-dark);transform:translateY(-1px);box-shadow:0 4px 12px rgba(232,122,46,0.3)}
+.viz-btn.secondary{background:transparent;color:var(--orange)}
+.viz-btn.secondary:hover{background:var(--orange-glow);color:var(--orange-dark)}
+.viz-btn-group{display:flex;gap:.4rem;flex-wrap:wrap}
+
+.step-explainer{background:var(--bg-card);border-radius:var(--radius-sm);padding:1rem 1.2rem;margin-bottom:1.2rem;border:1px solid var(--border);min-height:60px;transition:all .3s}
+.step-explainer-label{font-size:.65rem;font-weight:800;color:var(--orange);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.3rem}
+.step-explainer-text{font-size:.92rem;color:var(--text-primary);line-height:1.55}
+.step-explainer-text code{font-family:'JetBrains Mono',monospace;background:var(--orange-glow);color:var(--orange-dark);padding:.1rem .4rem;border-radius:4px;font-size:.85rem}
+
+.stage{background:#fff;border:1px dashed var(--border);border-radius:var(--radius-sm);min-height:380px;position:relative;overflow:hidden;padding:1.5rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem}
+
+/* ─── LESSON 1: Data story structure ─── */
+.story-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;width:100%;position:relative;max-width:900px}
+.story-block{background:#fff;border:2px solid var(--border);border-radius:12px;padding:1.2rem 1rem;position:relative;opacity:0;transform:translateY(20px);transition:all .5s ease}
+.story-block.show{opacity:1;transform:translateY(0)}
+.story-block.glow{border-color:var(--orange);box-shadow:0 0 0 4px var(--orange-glow);transform:translateY(-2px) scale(1.02)}
+.story-block-icon{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:1.3rem;color:#fff;margin-bottom:.7rem;font-weight:700}
+.story-block:nth-child(1) .story-block-icon{background:linear-gradient(135deg,var(--purple),#9C77D8)}
+.story-block:nth-child(2) .story-block-icon{background:linear-gradient(135deg,var(--blue),#5BA3FF)}
+.story-block:nth-child(3) .story-block-icon{background:linear-gradient(135deg,var(--orange),var(--orange-light))}
+.story-block:nth-child(4) .story-block-icon{background:linear-gradient(135deg,var(--green),#76C580)}
+.story-block-eyebrow{font-size:.62rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.3rem;color:var(--text-muted)}
+.story-block-title{font-family:'DM Serif Display',serif;font-size:1.1rem;color:var(--navy);margin-bottom:.5rem;line-height:1.2}
+.story-block-text{font-size:.78rem;color:var(--text-secondary);line-height:1.55}
+.story-block-text strong{color:var(--navy);font-weight:700}
+.story-arrow{position:absolute;top:50%;right:-22px;transform:translateY(-50%);font-size:1.4rem;color:var(--orange);font-weight:700;opacity:0;transition:opacity .4s;z-index:2}
+.story-arrow.show{opacity:1}
+.story-question-card{background:var(--orange-glow);border:1.5px solid var(--orange);border-radius:10px;padding:.9rem 1.2rem;margin-top:1.2rem;max-width:700px;opacity:0;transform:translateY(10px);transition:all .5s}
+.story-question-card.show{opacity:1;transform:translateY(0)}
+.story-question-label{font-size:.62rem;font-weight:800;color:var(--orange);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.3rem}
+.story-question-text{font-family:'DM Serif Display',serif;font-size:1.05rem;color:var(--navy);line-height:1.4}
+
+/* ─── LESSON 2: Chart annotation ─── */
+.cba-stage{width:100%;max-width:720px;display:flex;flex-direction:column;align-items:center;gap:.6rem}
+.cba-chart{width:100%;height:300px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:1.2rem 1.4rem 1.4rem;position:relative;box-shadow:0 6px 20px rgba(0,0,0,0.04)}
+.cba-svg{width:100%;height:100%}
+.cba-title{font-family:'DM Serif Display',serif;font-size:1.05rem;color:var(--navy);margin-bottom:.2rem;opacity:0;transition:opacity .4s}
+.cba-title.show{opacity:1}
+.cba-sub{font-size:.7rem;color:var(--text-muted);margin-bottom:.6rem;opacity:0;transition:opacity .4s}
+.cba-sub.show{opacity:1}
+.cba-line{stroke:var(--blue);stroke-width:2.8;fill:none;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:800;stroke-dashoffset:800;transition:stroke-dashoffset 1.2s ease}
+.cba-line.show{stroke-dashoffset:0}
+.cba-area{fill:var(--blue);opacity:0;transition:opacity .4s}
+.cba-area.show{opacity:.1}
+.cba-target-line{stroke:var(--green);stroke-width:1.5;stroke-dasharray:5,3;opacity:0;transition:opacity .5s}
+.cba-target-line.show{opacity:.85}
+.cba-target-label{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;fill:var(--green);opacity:0;transition:opacity .4s}
+.cba-target-label.show{opacity:1}
+.cba-callout{position:absolute;background:var(--navy-dark);color:#fff;padding:.4rem .7rem;border-radius:6px;font-size:.7rem;font-weight:600;max-width:160px;opacity:0;transition:all .5s;line-height:1.35;pointer-events:none;z-index:3;box-shadow:0 6px 16px rgba(0,0,0,0.15)}
+.cba-callout.show{opacity:1}
+.cba-callout::after{content:'';position:absolute;border:6px solid transparent}
+.cba-callout.top-arrow::after{bottom:-11px;left:50%;transform:translateX(-50%);border-top-color:var(--navy-dark)}
+.cba-callout.bottom-arrow::after{top:-11px;left:50%;transform:translateX(-50%);border-bottom-color:var(--navy-dark)}
+.cba-callout.left-arrow::after{right:-11px;top:50%;transform:translateY(-50%);border-left-color:var(--navy-dark)}
+.cba-callout-label{font-size:.55rem;color:var(--orange-light);text-transform:uppercase;letter-spacing:.06em;font-weight:800;margin-bottom:.2rem}
+.cba-event-dot{fill:var(--orange);stroke:#fff;stroke-width:2;opacity:0;transition:opacity .3s,r .3s}
+.cba-event-dot.show{opacity:1}
+.cba-event-dot.pulse{animation:pulseBig 1.4s infinite}
+@keyframes pulseBig{0%,100%{r:6}50%{r:9}}
+.cba-axis-text{font-size:9px;fill:var(--text-muted);font-family:'JetBrains Mono',monospace}
+.cba-grid-l{stroke:var(--border);stroke-width:1;stroke-dasharray:2,3}
+.cba-hl-rect{fill:var(--yellow);opacity:0;transition:opacity .4s}
+.cba-hl-rect.show{opacity:.25}
+.cba-mode-tabs{display:flex;gap:.4rem;margin-bottom:.4rem;justify-content:center}
+.cba-mode-tab{padding:.35rem .9rem;border-radius:50px;font-size:.7rem;font-weight:700;border:1.5px solid var(--border);background:#fff;color:var(--text-secondary);cursor:pointer;transition:all .3s}
+.cba-mode-tab.active{background:var(--orange);color:#fff;border-color:var(--orange)}
+
+/* ─── LESSON 3: Verbal presentation ─── */
+.verbal-acts{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;width:100%;max-width:980px}
+.verbal-act{background:#fff;border:2px solid var(--border);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:all .4s;position:relative;min-height:380px}
+.verbal-act.active{border-color:var(--orange);box-shadow:0 10px 30px rgba(232,122,46,0.15);transform:translateY(-4px)}
+.verbal-act-header{padding:1rem 1.2rem;background:var(--bg-light);border-bottom:2px solid var(--border);display:flex;align-items:center;gap:.7rem}
+.verbal-act.active .verbal-act-header{background:linear-gradient(135deg,var(--orange),var(--orange-light));color:#fff;border-bottom-color:var(--orange)}
+.verbal-act-num{width:36px;height:36px;border-radius:50%;background:#fff;color:var(--orange);display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:1.1rem;font-weight:700;flex-shrink:0;box-shadow:0 2px 6px rgba(0,0,0,0.08)}
+.verbal-act.active .verbal-act-num{background:#fff;color:var(--orange)}
+.verbal-act-title-wrap{flex:1}
+.verbal-act-eyebrow{font-size:.6rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
+.verbal-act.active .verbal-act-eyebrow{color:rgba(255,255,255,0.85)}
+.verbal-act-name{font-family:'DM Serif Display',serif;font-size:1.05rem;color:var(--navy);line-height:1.1}
+.verbal-act.active .verbal-act-name{color:#fff}
+.verbal-act-time{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--orange);font-weight:700;background:var(--orange-glow);padding:.2rem .5rem;border-radius:50px}
+.verbal-act.active .verbal-act-time{background:rgba(255,255,255,0.2);color:#fff}
+.verbal-act-body{padding:1rem 1.2rem;flex:1;display:flex;flex-direction:column;gap:.7rem}
+.verbal-act-purpose{font-size:.75rem;color:var(--text-secondary);font-style:italic;padding-bottom:.6rem;border-bottom:1px dashed var(--border);line-height:1.5}
+.verbal-bad{background:var(--red-light);border-left:3px solid var(--red);padding:.6rem .8rem;border-radius:0 6px 6px 0}
+.verbal-bad-label{font-size:.58rem;font-weight:800;color:var(--red);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.25rem;display:flex;align-items:center;gap:.3rem}
+.verbal-bad-label::before{content:'✕';font-size:.8rem}
+.verbal-bad-text{font-size:.75rem;color:var(--text-primary);line-height:1.5;font-style:italic}
+.verbal-good{background:var(--green-light);border-left:3px solid var(--green);padding:.6rem .8rem;border-radius:0 6px 6px 0}
+.verbal-good-label{font-size:.58rem;font-weight:800;color:var(--green);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.25rem;display:flex;align-items:center;gap:.3rem}
+.verbal-good-label::before{content:'✓';font-size:.8rem}
+.verbal-good-text{font-size:.78rem;color:var(--text-primary);line-height:1.5}
+.verbal-good-text strong{color:var(--navy);background:#fff;padding:.05rem .25rem;border-radius:3px}
+
+.code-block{background:#1a1b2e;border-radius:var(--radius);padding:1.4rem 1.5rem;font-family:'JetBrains Mono',monospace;font-size:.85rem;line-height:1.7;color:#E8E8F0;overflow-x:auto;position:relative;margin-bottom:1rem}
+.code-header{display:flex;align-items:center;gap:.5rem;margin-bottom:1rem;padding-bottom:.8rem;border-bottom:1px solid rgba(255,255,255,0.08)}
+.code-dot{width:11px;height:11px;border-radius:50%}.code-dot.r{background:#FF5F57}.code-dot.y{background:#FEBC2E}.code-dot.g{background:#28C840}
+.code-filename{margin-left:.6rem;font-size:.72rem;color:rgba(255,255,255,0.5);font-family:'JetBrains Mono',monospace}
+.code-keyword{color:#FF7B72}.code-string{color:#A5D6FF}.code-num{color:#79C0FF}.code-fn{color:#D2A8FF}.code-comment{color:#8B949E;font-style:italic}.code-var{color:#79C0FF}.code-builtin{color:#FFA657}
+
+.output-block{background:#0d1117;border-radius:var(--radius);padding:1.2rem 1.5rem;font-family:'JetBrains Mono',monospace;font-size:.82rem;color:#7EE787;border:1px solid rgba(126,231,135,0.2);position:relative;overflow-x:auto;white-space:pre}
+.output-label{font-size:.65rem;color:var(--text-muted);font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem;display:flex;align-items:center;gap:.4rem}
+.output-label::before{content:'▶';color:var(--green);font-size:.6rem}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1rem}
+
+.takeaway{background:linear-gradient(135deg,var(--navy-dark),var(--navy));color:#fff;border-radius:var(--radius);padding:1.5rem 1.8rem;margin-top:1.5rem;position:relative;overflow:hidden}
+.takeaway::before{content:'';position:absolute;top:-30px;right:-30px;width:120px;height:120px;border-radius:50%;background:rgba(232,122,46,0.15)}
+.takeaway-label{font-size:.7rem;font-weight:800;color:var(--orange-light);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem;position:relative}
+.takeaway-text{font-size:.95rem;line-height:1.6;color:rgba(255,255,255,0.95);position:relative}
+.takeaway-text strong{color:var(--orange-light)}
+
+footer{background:var(--navy-dark);color:#fff;padding:3rem 2rem;text-align:center}
+.footer-inner{max-width:800px;margin:0 auto}
+.footer-title{font-family:'DM Serif Display',serif;font-size:1.5rem;margin-bottom:.5rem}
+.footer-title em{color:var(--orange);font-style:normal}
+.footer-sub{color:rgba(255,255,255,0.6);font-size:.9rem;line-height:1.6;margin-bottom:1.5rem}
+.footer-nav{display:flex;justify-content:center;gap:.6rem;flex-wrap:wrap}
+.footer-nav a{padding:.5rem 1.1rem;background:rgba(255,255,255,0.06);color:#fff;text-decoration:none;border-radius:8px;font-size:.82rem;font-weight:500;transition:all .2s;border:1px solid rgba(255,255,255,0.08)}
+.footer-nav a:hover{background:var(--orange);border-color:var(--orange);transform:translateY(-2px)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(0.9)}}
+
+@media(max-width:760px){
+  .topbar{padding:0 1rem;height:60px}
+  .topbar-logo{height:40px}
+  .topbar-title{font-size:.95rem}
+  .hero{padding:2.5rem 1.2rem 2rem}
+  .lesson{padding:2.5rem 1.2rem}
+  .lesson-header{flex-direction:column;gap:1rem}
+  .lesson-num{width:52px;height:52px;font-size:1.5rem}
+  .viz-container{padding:1.2rem}
+  .stage{padding:1rem;min-height:300px}
+  .two-col{grid-template-columns:1fr}
+  .story-flow{grid-template-columns:1fr 1fr;gap:1.2rem}
+  .story-arrow{display:none}
+  .verbal-acts{grid-template-columns:1fr;gap:1.2rem}
+}
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="topbar-left">
+    <div class="topbar-title-wrap">
+      <span class="topbar-eyebrow">Lesson 09</span>
+      <span class="topbar-title">EDA Narrative</span>
+    </div>
+  </div>
+  <img src="hero.svg" alt="MokshPath" class="topbar-logo">
+</nav>
+
+<section class="hero">
+  <div class="hero-shape hero-shape-1"></div>
+  <div class="hero-shape hero-shape-2"></div>
+  <div class="hero-inner">
+    <div class="hero-badge"><span class="dot"></span><span>Module 09 · Story Over Statistics</span></div>
+    <h1>Numbers don't persuade. <em>Stories</em> do.</h1>
+    <p class="hero-sub">You found the insight in the data. Now the harder part: getting a non-analyst to <em>believe it, remember it, and act on it</em>. Three skills — story structure, chart annotation, and verbal delivery — separate analysts whose findings move the company from those whose decks gather dust.</p>
+    <div class="topic-pills">
+      <a class="topic-pill" href="#l1"><span class="num">1</span>Story structure</a>
+      <a class="topic-pill" href="#l2"><span class="num">2</span>Charts that speak</a>
+      <a class="topic-pill" href="#l3"><span class="num">3</span>Verbal delivery</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ LESSON 1: Story structure ════════════════════ -->
+<section id="l1" class="lesson">
+  <div class="lesson-inner">
+    <div class="lesson-header">
+      <div class="lesson-num">1</div>
+      <div class="lesson-header-text">
+        <div class="lesson-eyebrow">The 4-block spine</div>
+        <h2 class="lesson-title">Structuring a data story — Question, Data, Finding, Action</h2>
+        <p class="lesson-sub">Every data story that lands has the same four-part spine: <strong>a question</strong> someone cared enough to ask, <strong>the data</strong> you brought to bear, <strong>the finding</strong> that emerged, and <strong>the action</strong> it implies. Skip any one of these and the audience disengages.</p>
+      </div>
+    </div>
+
+    <div class="scenario">
+      <div class="scenario-label">Scenario</div>
+      <div class="scenario-text"><strong>Myntra</strong> COO meeting, Tuesday 10 AM. Product returns are up 18% this quarter and category heads are nervous. You did 3 weeks of EDA. You have exactly 10 minutes and one chart. How do you structure the story?</div>
+    </div>
+
+    <div class="viz-container">
+      <div class="viz-controls">
+        <div class="viz-title"><span class="viz-title-dot"></span>The 4-block narrative spine</div>
+        <div class="viz-btn-group">
+          <button class="viz-btn" onclick="playStory()">▶ Build the story</button>
+          <button class="viz-btn secondary" onclick="resetStory()">Reset</button>
+        </div>
+      </div>
+      <div class="step-explainer" id="storyExplainer">
+        <div class="step-explainer-label">Idea</div>
+        <div class="step-explainer-text">Press play. Four blocks slide in one by one — each is one slide (or one paragraph) in your deck. Get the order right and the COO follows you without effort.</div>
+      </div>
+      <div class="stage" style="padding:2.5rem 1.5rem">
+        <div class="story-flow" id="storyFlow">
+          <div class="story-block" id="storyB1">
+            <div class="story-block-icon">?</div>
+            <div class="story-block-eyebrow">Block 1</div>
+            <div class="story-block-title">The Question</div>
+            <div class="story-block-text"><strong>"Why are returns up 18% this quarter?"</strong> Name the question your audience cared enough about to call this meeting. Anchor everything else to it.</div>
+            <div class="story-arrow" id="storyA1">→</div>
+          </div>
+          <div class="story-block" id="storyB2">
+            <div class="story-block-icon">📊</div>
+            <div class="story-block-eyebrow">Block 2</div>
+            <div class="story-block-title">The Data</div>
+            <div class="story-block-text"><strong>"2.4M orders, Apr–Jun, joined with size charts and reason codes."</strong> One sentence of provenance. Builds trust without burning time.</div>
+            <div class="story-arrow" id="storyA2">→</div>
+          </div>
+          <div class="story-block" id="storyB3">
+            <div class="story-block-icon">💡</div>
+            <div class="story-block-eyebrow">Block 3</div>
+            <div class="story-block-title">The Finding</div>
+            <div class="story-block-text"><strong>"68% of the spike is from one category — Women's Western Wear — driven by size mismatch on 4 specific brands."</strong> The single sentence the audience must remember.</div>
+            <div class="story-arrow" id="storyA3">→</div>
+          </div>
+          <div class="story-block" id="storyB4">
+            <div class="story-block-icon">→</div>
+            <div class="story-block-eyebrow">Block 4</div>
+            <div class="story-block-title">The Action</div>
+            <div class="story-block-text"><strong>"Update size charts for those 4 brands within 2 weeks; expected return-rate impact: −9%."</strong> A specific, owned, time-boxed ask. This is what the meeting was actually for.</div>
+          </div>
+        </div>
+        <div class="story-question-card" id="storyQ">
+          <div class="story-question-label">The boss test</div>
+          <div class="story-question-text">If your COO can repeat your Block 3 sentence verbatim to her CEO the next morning, you've succeeded. If she has to dig through your deck — you've buried the story.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header"><span class="code-dot r"></span><span class="code-dot y"></span><span class="code-dot g"></span><span class="code-filename">story_template.md</span></div>
+<span class="code-comment"># Use this as a one-page outline before opening PowerPoint</span>
+
+<span class="code-keyword">## 1 · QUESTION</span>
+&nbsp;&nbsp;<span class="code-string">"Why are returns up 18% in Q1?"</span>
+&nbsp;&nbsp;<span class="code-comment">(the exact question your stakeholder asked — not your own framing)</span>
+
+<span class="code-keyword">## 2 · DATA</span>
+&nbsp;&nbsp;<span class="code-string">"2.4M orders, Apr–Jun 2024, joined with brand size charts</span>
+&nbsp;&nbsp;<span class="code-string"> and customer-stated return reasons. Excluded: B2B bulk."</span>
+&nbsp;&nbsp;<span class="code-comment">(scope + caveats — anchors trust in 1 sentence)</span>
+
+<span class="code-keyword">## 3 · FINDING</span>
+&nbsp;&nbsp;<span class="code-string">"68% of the 18-point rise comes from Women's Western Wear,</span>
+&nbsp;&nbsp;<span class="code-string"> concentrated in 4 brands where the size chart hasn't</span>
+&nbsp;&nbsp;<span class="code-string"> been updated since 2022."</span>
+&nbsp;&nbsp;<span class="code-comment">(one sentence — the line the COO will repeat upstairs)</span>
+
+<span class="code-keyword">## 4 · ACTION</span>
+&nbsp;&nbsp;<span class="code-string">"Refresh size charts for those 4 brands within 2 weeks.</span>
+&nbsp;&nbsp;<span class="code-string"> Owner: Category Ops · Lakshmi. Expected impact: −9% returns,</span>
+&nbsp;&nbsp;<span class="code-string"> measurable by end-Q2."</span>
+&nbsp;&nbsp;<span class="code-comment">(specific · owned · time-boxed · measurable)</span>
+    </div>
+
+    <div class="takeaway">
+      <div class="takeaway-label">The headline mistake</div>
+      <div class="takeaway-text">Most analysts open with the <em>data</em> ("I pulled 2.4 million orders…") because that's where their work began. But the audience cares about the <strong>question</strong> first, then the <strong>finding</strong>. The data is just plumbing. <strong>Open with the question. Close with the action.</strong> Everything in between is plumbing.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ LESSON 2: Chart annotation ════════════════════ -->
+<section id="l2" class="lesson">
+  <div class="lesson-inner">
+    <div class="lesson-header">
+      <div class="lesson-num">2</div>
+      <div class="lesson-header-text">
+        <div class="lesson-eyebrow">Make charts read themselves</div>
+        <h2 class="lesson-title">Annotating with business context — bare chart → speaks for itself</h2>
+        <p class="lesson-sub">A bare chart shows trends. An annotated chart explains causes and points at decisions. The same data, six layers of context: <strong>title, target line, event markers, regions, callouts, action arrows</strong>. Watch a flat line transform.</p>
+      </div>
+    </div>
+
+    <div class="scenario">
+      <div class="scenario-label">Scenario</div>
+      <div class="scenario-text">Same Myntra returns story — but now you need one chart that <em>tells the entire narrative</em>. The COO will glance at it for 10 seconds in your deck. By the end, it must answer: "what happened, when, why, and what now?"</div>
+    </div>
+
+    <div class="viz-container">
+      <div class="viz-controls">
+        <div class="viz-title"><span class="viz-title-dot"></span>From bare data → annotated narrative</div>
+        <div class="viz-btn-group">
+          <button class="viz-btn" onclick="playCBA()">▶ Layer in context</button>
+          <button class="viz-btn secondary" onclick="resetCBA()">Reset</button>
+        </div>
+      </div>
+      <div class="step-explainer" id="cbaExplainer">
+        <div class="step-explainer-label">Idea</div>
+        <div class="step-explainer-text">Watch one chart get six layers of context. Each layer maps to one annotation choice — and one moment the COO's eye can land on.</div>
+      </div>
+      <div class="stage" style="padding:2rem 1rem 1.5rem">
+        <div class="cba-stage">
+          <div class="cba-chart" id="cbaChart">
+            <div class="cba-title" id="cbaTitle">Returns rate spiked in Q1 — driven by 1 category</div>
+            <div class="cba-sub" id="cbaSub">Myntra · weekly returns % · Jan–Jun 2024 · Source: ops dashboard</div>
+            <svg viewBox="0 0 700 220" class="cba-svg" preserveAspectRatio="none" id="cbaSvg">
+              <line class="cba-grid-l" x1="40" y1="40" x2="700" y2="40"></line>
+              <line class="cba-grid-l" x1="40" y1="80" x2="700" y2="80"></line>
+              <line class="cba-grid-l" x1="40" y1="120" x2="700" y2="120"></line>
+              <line class="cba-grid-l" x1="40" y1="160" x2="700" y2="160"></line>
+              <text class="cba-axis-text" x="6" y="44">28%</text>
+              <text class="cba-axis-text" x="6" y="84">24%</text>
+              <text class="cba-axis-text" x="6" y="124">20%</text>
+              <text class="cba-axis-text" x="6" y="164">16%</text>
+              <line x1="40" y1="180" x2="700" y2="180" stroke="#9597A6" stroke-width="1"></line>
+              <line x1="40" y1="10" x2="40" y2="180" stroke="#9597A6" stroke-width="1"></line>
+              <text class="cba-axis-text" x="50" y="196">Jan</text>
+              <text class="cba-axis-text" x="150" y="196">Feb</text>
+              <text class="cba-axis-text" x="250" y="196">Mar</text>
+              <text class="cba-axis-text" x="350" y="196">Apr</text>
+              <text class="cba-axis-text" x="450" y="196">May</text>
+              <text class="cba-axis-text" x="550" y="196">Jun</text>
+              <text class="cba-axis-text" x="650" y="196">Jul</text>
+              <!-- highlight region for Q1 -->
+              <rect id="cbaHl" class="cba-hl-rect" x="280" y="10" width="240" height="170"></rect>
+              <!-- area + line -->
+              <polygon id="cbaArea" class="cba-area" points="40,130 90,128 140,125 190,130 240,125 290,118 340,100 390,70 440,60 490,55 540,90 590,100 640,105 690,108 690,180 40,180"></polygon>
+              <polyline id="cbaLine" class="cba-line" points="40,130 90,128 140,125 190,130 240,125 290,118 340,100 390,70 440,60 490,55 540,90 590,100 640,105 690,108"></polyline>
+              <!-- target line at 20% returns -->
+              <line id="cbaTarget" class="cba-target-line" x1="40" y1="120" x2="700" y2="120"></line>
+              <text id="cbaTargetLbl" class="cba-target-label" x="600" y="116">Target ≤ 20%</text>
+              <!-- event dots -->
+              <circle id="cbaEvt1" class="cba-event-dot" cx="390" cy="70" r="6"></circle>
+              <circle id="cbaEvt2" class="cba-event-dot" cx="540" cy="90" r="6"></circle>
+            </svg>
+            <!-- callouts -->
+            <div class="cba-callout top-arrow" id="cbaCallEvt" style="top:8%;left:50%;transform:translateX(-50%)">
+              <div class="cba-callout-label">Peak · Apr 22</div>
+              26.4% returns — highest since launch
+            </div>
+            <div class="cba-callout left-arrow" id="cbaCallCause" style="top:38%;right:8%">
+              <div class="cba-callout-label">Why?</div>
+              4 brands in Women's Western Wear ran outdated size charts
+            </div>
+            <div class="cba-callout bottom-arrow" id="cbaCallAction" style="bottom:14%;left:70%">
+              <div class="cba-callout-label">Action taken</div>
+              Charts refreshed May 12 — returns dropped within 3 weeks
+            </div>
+          </div>
+          <div class="cba-mode-tabs">
+            <div class="cba-mode-tab" id="cbaTabBare">Bare chart</div>
+            <div class="cba-mode-tab active" id="cbaTabAnno">Annotated</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="code-block">
+        <div class="code-header"><span class="code-dot r"></span><span class="code-dot y"></span><span class="code-dot g"></span><span class="code-filename">narrative_chart.py</span></div>
+fig, ax = plt.<span class="code-fn">subplots</span>(figsize=(<span class="code-num">12</span>, <span class="code-num">5</span>))
+ax.<span class="code-fn">plot</span>(weeks, returns_pct, color=<span class="code-string">"#4285F4"</span>, lw=<span class="code-num">2.5</span>)
+ax.<span class="code-fn">fill_between</span>(weeks, returns_pct, alpha=<span class="code-num">0.1</span>, color=<span class="code-string">"#4285F4"</span>)
+
+<span class="code-comment"># Title carries the finding, not just the metric</span>
+ax.<span class="code-fn">set_title</span>(<span class="code-string">"Returns rate spiked in Q1 — driven by 1 category"</span>,
+             loc=<span class="code-string">"left"</span>, fontweight=<span class="code-string">"bold"</span>)
+
+<span class="code-comment"># Target line — gives the chart a baseline to react against</span>
+ax.<span class="code-fn">axhline</span>(<span class="code-num">20</span>, color=<span class="code-string">"#4CAF50"</span>, linestyle=<span class="code-string">"--"</span>, alpha=<span class="code-num">0.7</span>)
+ax.<span class="code-fn">text</span>(weeks[-<span class="code-num">2</span>], <span class="code-num">20.4</span>, <span class="code-string">"Target ≤ 20%"</span>, color=<span class="code-string">"#4CAF50"</span>)
+
+<span class="code-comment"># Highlight the problem region</span>
+ax.<span class="code-fn">axvspan</span>(<span class="code-string">"2024-03-15"</span>, <span class="code-string">"2024-05-20"</span>,
+           color=<span class="code-string">"#F4B400"</span>, alpha=<span class="code-num">0.18</span>)
+      </div>
+      <div class="code-block">
+        <div class="code-header"><span class="code-dot r"></span><span class="code-dot y"></span><span class="code-dot g"></span><span class="code-filename">annotations.py</span></div>
+<span class="code-comment"># Event marker + cause callout — answers "why"</span>
+ax.<span class="code-fn">annotate</span>(
+    <span class="code-string">"Peak 26.4% on Apr 22\n4 brands · outdated size charts"</span>,
+    xy=(peak_date, <span class="code-num">26.4</span>), xytext=(<span class="code-num">-80</span>, <span class="code-num">40</span>),
+    textcoords=<span class="code-string">"offset points"</span>,
+    fontweight=<span class="code-string">"bold"</span>,
+    arrowprops=<span class="code-builtin">dict</span>(arrowstyle=<span class="code-string">"->"</span>),
+)
+
+<span class="code-comment"># Action callout — answers "what now"</span>
+ax.<span class="code-fn">annotate</span>(
+    <span class="code-string">"Size charts refreshed May 12\n→ returns normalised in 3 wks"</span>,
+    xy=(action_date, <span class="code-num">22</span>), xytext=(<span class="code-num">20</span>, <span class="code-num">-30</span>),
+    textcoords=<span class="code-string">"offset points"</span>, color=<span class="code-string">"#4CAF50"</span>,
+    arrowprops=<span class="code-builtin">dict</span>(arrowstyle=<span class="code-string">"->"</span>, color=<span class="code-string">"#4CAF50"</span>),
+)
+      </div>
+    </div>
+
+    <div class="takeaway">
+      <div class="takeaway-label">The annotation hierarchy</div>
+      <div class="takeaway-text"><strong>Title</strong> answers <em>what</em>. <strong>Target line</strong> answers <em>compared to what</em>. <strong>Event marker + callout</strong> answers <em>why</em>. <strong>Action callout</strong> answers <em>what now</em>. A chart with all four needs <em>zero verbal explanation</em> — and that's the chart you put in the email everyone forwards.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ LESSON 3: Verbal presentation ════════════════════ -->
+<section id="l3" class="lesson">
+  <div class="lesson-inner">
+    <div class="lesson-header">
+      <div class="lesson-num">3</div>
+      <div class="lesson-header-text">
+        <div class="lesson-eyebrow">2 minutes that land vs 10 that don't</div>
+        <h2 class="lesson-title">Presenting findings verbally — the 3-act talk-track</h2>
+        <p class="lesson-sub">In meetings you rarely get to walk through your full deck. You get 2 minutes to set the room up, deliver the finding, and ask for the decision. <strong>Context (30s) → Finding (60s) → Action (30s)</strong>. Memorise the script. Don't read it.</p>
+      </div>
+    </div>
+
+    <div class="scenario">
+      <div class="scenario-label">Scenario</div>
+      <div class="scenario-text">Same Myntra returns story. Tuesday 10 AM, you have 2 minutes before the COO checks her phone. Here are the three acts of the talk-track, with the wrong way to say it (in red) next to the right way (in green) for each act.</div>
+    </div>
+
+    <div class="viz-container">
+      <div class="viz-controls">
+        <div class="viz-title"><span class="viz-title-dot"></span>The 3-act verbal script</div>
+        <div class="viz-btn-group">
+          <button class="viz-btn" onclick="playVerbal()">▶ Walk through</button>
+          <button class="viz-btn secondary" onclick="resetVerbal()">Reset</button>
+        </div>
+      </div>
+      <div class="step-explainer" id="verbalExplainer">
+        <div class="step-explainer-label">Idea</div>
+        <div class="step-explainer-text">Three acts light up in sequence — Context, Finding, Action. Each shows the failure mode (red) and the version that works (green). Press play.</div>
+      </div>
+      <div class="stage" style="padding:2rem 1rem">
+        <div class="verbal-acts">
+          <div class="verbal-act" id="verbalA1">
+            <div class="verbal-act-header">
+              <div class="verbal-act-num">1</div>
+              <div class="verbal-act-title-wrap">
+                <div class="verbal-act-eyebrow">Act 1</div>
+                <div class="verbal-act-name">Context</div>
+              </div>
+              <div class="verbal-act-time">30s</div>
+            </div>
+            <div class="verbal-act-body">
+              <div class="verbal-act-purpose">Anchor the room in the question you're answering — and the scope.</div>
+              <div class="verbal-bad">
+                <div class="verbal-bad-label">What NOT to say</div>
+                <div class="verbal-bad-text">"So I pulled the data from Snowflake, joined three tables, ran a few iterations of cleaning, and here are the results…"</div>
+              </div>
+              <div class="verbal-good">
+                <div class="verbal-good-label">What to say</div>
+                <div class="verbal-good-text">"You asked me to figure out why <strong>returns are up 18% this quarter</strong>. I looked at <strong>2.4 million orders from April to June</strong>, joined with size charts and reason codes. Here's what's driving it."</div>
+              </div>
+            </div>
+          </div>
+          <div class="verbal-act" id="verbalA2">
+            <div class="verbal-act-header">
+              <div class="verbal-act-num">2</div>
+              <div class="verbal-act-title-wrap">
+                <div class="verbal-act-eyebrow">Act 2</div>
+                <div class="verbal-act-name">Finding</div>
+              </div>
+              <div class="verbal-act-time">60s</div>
+            </div>
+            <div class="verbal-act-body">
+              <div class="verbal-act-purpose">Deliver the one sentence the audience must remember — then show the chart.</div>
+              <div class="verbal-bad">
+                <div class="verbal-bad-label">What NOT to say</div>
+                <div class="verbal-bad-text">"There are several factors at play. Categories vary, brands vary, customer segments vary. The signal is somewhat mixed but generally…"</div>
+              </div>
+              <div class="verbal-good">
+                <div class="verbal-good-label">What to say</div>
+                <div class="verbal-good-text"><strong>"68% of the spike is one category — Women's Western Wear.</strong> Inside it, four brands are responsible — they've been running 2022 size charts on 2024 inventory. The mismatch shows up as size-related returns three days after delivery." <em>[show the chart now]</em></div>
+              </div>
+            </div>
+          </div>
+          <div class="verbal-act" id="verbalA3">
+            <div class="verbal-act-header">
+              <div class="verbal-act-num">3</div>
+              <div class="verbal-act-title-wrap">
+                <div class="verbal-act-eyebrow">Act 3</div>
+                <div class="verbal-act-name">Action</div>
+              </div>
+              <div class="verbal-act-time">30s</div>
+            </div>
+            <div class="verbal-act-body">
+              <div class="verbal-act-purpose">Ask for a specific, owned, time-boxed decision. End the meeting on a verb.</div>
+              <div class="verbal-bad">
+                <div class="verbal-bad-label">What NOT to say</div>
+                <div class="verbal-bad-text">"There might be a few things we could potentially explore. Maybe size charts? Maybe a workshop with the brands? Open to thoughts…"</div>
+              </div>
+              <div class="verbal-good">
+                <div class="verbal-good-label">What to say</div>
+                <div class="verbal-good-text">"I'd like <strong>Category Ops to refresh the size charts for those four brands by May 12</strong> — that's two weeks. Expected impact: <strong>−9% on returns rate, measurable by end-Q2</strong>. Lakshmi can own it; I'll track. Are you OK to greenlight today?"</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="output-block">
+<span class="output-label">the meeting that happens after a clean delivery</span>
+COO  →  "Greenlit. Lakshmi, run with it.
+         Aarav, send me a one-line update Monday.
+         Next item on the agenda?"
+
+[meeting moves on · decision made in 2 minutes 14 seconds]
+
+vs.
+
+COO  →  "Hmm, interesting. Can you send me the deck?
+         Let's set up a follow-up next week to discuss further."
+
+[meeting moves on · decision deferred · momentum lost]
+    </div>
+
+    <div class="takeaway">
+      <div class="takeaway-label">The discipline</div>
+      <div class="takeaway-text"><strong>Write your 2-minute script the night before.</strong> Read it out loud — if any sentence sounds like it belongs in your Jupyter notebook, cut it. The good news: this skill compounds faster than any technical one. The analyst who can answer "what did you find?" in 30 seconds, with conviction, gets the next big project. The one who can't, doesn't.</div>
+    </div>
+
+    <div class="takeaway" style="background:linear-gradient(135deg,#7E57C2,#9C77D8);margin-top:1rem">
+      <div class="takeaway-label" style="color:#FFE5A0">You've completed the MokshPath data fundamentals track</div>
+      <div class="takeaway-text">Nine lessons. From Python basics to telling data stories that move companies. The technical pieces are necessary — but it's the <strong>narrative</strong> at the end that turns insight into impact. Now go find a real dataset and tell its story.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-title">Revisit any lesson on the <em>MokshPath</em></div>
+    <div class="footer-sub">The path is complete. Each lesson stands alone — come back to brush up any topic when you need it.</div>
+    <div class="footer-nav">
+      <a href="01-python-review.html">01 · Python review</a>
+      <a href="02-pandas-essentials.html">02 · Pandas</a>
+      <a href="03-data-cleaning.html">03 · Data cleaning</a>
+      <a href="04-numpy-aggregation.html">04 · NumPy aggregation</a>
+      <a href="05-matplotlib-fundamentals.html">05 · Matplotlib</a>
+      <a href="06-seaborn-statistical.html">06 · Seaborn</a>
+      <a href="07-numpy-analysis.html">07 · NumPy analysis</a>
+      <a href="08-automated-reporting.html">08 · Reporting</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+/* ─── LESSON 1: Story structure ─── */
+const storyMsgs = [
+  {label:'Block 1 · The Question', text:'Always lead with the <strong>exact question your stakeholder asked</strong>. Not your reframing of it. This signals you listened. The COO leans in because you\'re solving her problem, not showing off your analysis.'},
+  {label:'Block 2 · The Data', text:'One sentence about <strong>scope and provenance</strong>. <em>"2.4M orders, Apr–Jun, joined with size charts and reason codes."</em> Enough to build trust. Less is suspicious. More is boring.'},
+  {label:'Block 3 · The Finding', text:'The <strong>single sentence</strong> the COO will repeat upstairs tomorrow. Specific, quantified, attributed: <em>"68% of the spike is from one category, driven by 4 brands."</em> Not a discussion — a verdict.'},
+  {label:'Block 4 · The Action', text:'A <strong>specific, owned, time-boxed</strong> ask. <em>"Refresh size charts in 2 weeks, owner Lakshmi, expected impact −9%."</em> This is what the meeting exists for — don\'t leave it implicit.'}
+];
+
+async function playStory(){
+  resetStory();
+  await sleep(300);
+  for(let i = 0; i < 4; i++){
+    const block = document.getElementById('storyB' + (i+1));
+    block.classList.add('show');
+    block.classList.add('glow');
+    document.getElementById('storyExplainer').innerHTML = `<div class="step-explainer-label">${storyMsgs[i].label}</div><div class="step-explainer-text">${storyMsgs[i].text}</div>`;
+    if(i < 3){
+      await sleep(900);
+      document.getElementById('storyA' + (i+1)).classList.add('show');
+    }
+    await sleep(900);
+    block.classList.remove('glow');
+  }
+  document.getElementById('storyQ').classList.add('show');
+  document.getElementById('storyExplainer').innerHTML = '<div class="step-explainer-label">The spine</div><div class="step-explainer-text">All four blocks fit on a single index card. <strong>Write the index card first</strong> — then build the deck. Decks built around the 4-block spine take half the time and land twice as hard.</div>';
+}
+function resetStory(){
+  ['storyB1','storyB2','storyB3','storyB4'].forEach(id => document.getElementById(id).classList.remove('show','glow'));
+  ['storyA1','storyA2','storyA3'].forEach(id => document.getElementById(id).classList.remove('show'));
+  document.getElementById('storyQ').classList.remove('show');
+  document.getElementById('storyExplainer').innerHTML = '<div class="step-explainer-label">Idea</div><div class="step-explainer-text">Press play. Four blocks slide in one by one — each is one slide (or one paragraph) in your deck. Get the order right and the COO follows you without effort.</div>';
+}
+
+/* ─── LESSON 2: Chart annotation ─── */
+const cbaLayers = [
+  {label:'Layer 0 · Bare line', text:'A blue line. The COO sees numbers go up, numbers come down. <strong>Zero context.</strong> She has to ask "wait, what am I looking at?" — and you\'ve already lost 20 seconds.'},
+  {label:'Layer 1 · Narrative title', text:'<strong>Replace generic title with the finding.</strong> "Returns rate spiked in Q1 — driven by 1 category." The title already tells the story. The chart now just proves it.'},
+  {label:'Layer 2 · Target line', text:'A dashed green line at 20% — the company\'s return-rate target. <strong>Every business metric needs a benchmark.</strong> Now the eye knows when to be alarmed.'},
+  {label:'Layer 3 · Highlight the problem region', text:'Yellow band over Q1. <code>axvspan(start, end, alpha=0.18)</code>. The viewer\'s eye is pulled to the relevant window without you saying a word.'},
+  {label:'Layer 4 · Mark the event', text:'Orange dot at the peak (Apr 22 · 26.4%). The event becomes a specific point, not a vague region. Pulse animation here = active attention magnet in your slide.'},
+  {label:'Layer 5 · Cause callout', text:'"Why?" callout names the root cause. The chart now answers the question your COO would have asked next. <strong>One layer of follow-up handled in advance.</strong>'},
+  {label:'Layer 6 · Action callout', text:'Green callout shows what you already did about it. The chart now <strong>tells the whole 4-block story</strong>: question → data → finding → action — in one image.'}
+];
+const cbaElems = {
+  line:'cbaLine', area:'cbaArea', title:'cbaTitle', sub:'cbaSub',
+  target:'cbaTarget', targetLbl:'cbaTargetLbl',
+  hl:'cbaHl', evt1:'cbaEvt1', evt2:'cbaEvt2',
+  cEvt:'cbaCallEvt', cCause:'cbaCallCause', cAction:'cbaCallAction'
+};
+
+async function playCBA(){
+  resetCBA();
+  await sleep(300);
+
+  // Layer 0 — bare line
+  document.getElementById(cbaElems.line).classList.add('show');
+  document.getElementById(cbaElems.area).classList.add('show');
+  document.getElementById(cbaElems.sub).classList.add('show');
+  document.getElementById('cbaExplainer').innerHTML = `<div class="step-explainer-label">${cbaLayers[0].label}</div><div class="step-explainer-text">${cbaLayers[0].text}</div>`;
+  await sleep(1500);
+
+  // Layer 1 — title
+  document.getElementById(cbaElems.title).classList.add('show');
+  document.getElementById('cbaExplainer').innerHTML = `<div class="step-explainer-label">${cbaLayers[1].label}</div><div class="step-explainer-text">${cbaLayers[1].text}</div>`;
+  await sleep(1300);
+
+  // Layer 2 — target line
+  document.getElementById(cbaElems.target).classList.add('show');
+  document.getElementById(cbaElems.targetLbl).classList.add('show');
+  document.getElementById('cbaExplainer').innerHTML = `<div class="step-explainer-label">${cbaLayers[2].label}</div><div class="step-explainer-text">${cbaLayers[2].text}</div>`;
+  await sleep(1300);
+
+  // Layer 3 — highlight Q1 region
+  document.getElementById(cbaElems.hl).classList.add('show');
+  document.getElementById('cbaExplainer').innerHTML = `<div class="step-explainer-label">${cbaLayers[3].label}</div><div class="step-explainer-text">${cbaLayers[3].text}</div>`;
+  await sleep(1300);
+
+  // Layer 4 — event dots
+  document.getElementById(cbaElems.evt1).classList.add('show');
+  document.getElementById(cbaElems.evt1).classList.add('pulse');
+  document.getElementById('cbaExplainer').innerHTML = `<div class="step-explainer-label">${cbaLayers[4].label}</div><div class="step-explainer-text">${cbaLayers[4].text}</div>`;
+  await sleep(700);
+  document.getElementById(cbaElems.cEvt).classList.add('show');
+  await sleep(1300);
+
+  // Layer 5 — cause callout
+  document.getElementById(cbaElems.cCause).classList.add('show');
+  document.getElementById('cbaExplainer').innerHTML = `<div class="step-explainer-label">${cbaLayers[5].label}</div><div class="step-explainer-text">${cbaLayers[5].text}</div>`;
+  await sleep(1500);
+
+  // Layer 6 — action callout
+  document.getElementById(cbaElems.evt2).classList.add('show');
+  document.getElementById(cbaElems.cAction).classList.add('show');
+  document.getElementById('cbaExplainer').innerHTML = `<div class="step-explainer-label">${cbaLayers[6].label}</div><div class="step-explainer-text">${cbaLayers[6].text}</div>`;
+  await sleep(800);
+  document.getElementById(cbaElems.evt1).classList.remove('pulse');
+  document.getElementById('cbaTabAnno').classList.add('active');
+  document.getElementById('cbaTabBare').classList.remove('active');
+}
+function resetCBA(){
+  Object.values(cbaElems).forEach(id => {
+    const el = document.getElementById(id);
+    el.classList.remove('show','pulse');
+  });
+  document.getElementById(cbaElems.line).style.strokeDashoffset = '800';
+  document.getElementById('cbaExplainer').innerHTML = '<div class="step-explainer-label">Idea</div><div class="step-explainer-text">Watch one chart get six layers of context. Each layer maps to one annotation choice — and one moment the COO\'s eye can land on.</div>';
+}
+
+document.getElementById('cbaTabBare').addEventListener('click', () => {
+  document.getElementById('cbaTabBare').classList.add('active');
+  document.getElementById('cbaTabAnno').classList.remove('active');
+  ['cbaTitle','cbaSub','cbaTarget','cbaTargetLbl','cbaHl','cbaEvt1','cbaEvt2','cbaCallEvt','cbaCallCause','cbaCallAction'].forEach(id => document.getElementById(id).classList.remove('show'));
+  // keep line visible
+  document.getElementById(cbaElems.line).style.strokeDashoffset = '0';
+  document.getElementById(cbaElems.line).classList.add('show');
+});
+document.getElementById('cbaTabAnno').addEventListener('click', () => {
+  playCBA();
+});
+
+/* ─── LESSON 3: Verbal ─── */
+const verbalMsgs = [
+  {label:'Act 1 · Context (30s)', text:'Most analysts open with their <strong>process</strong>. The audience doesn\'t care about Snowflake. They care that you understood the question and the scope. Pin both in 2 sentences and move on.'},
+  {label:'Act 2 · Finding (60s)', text:'This is the <strong>headline</strong>. One sentence. Quantified. Specific. Attribute-able. If your audience can repeat this sentence verbatim 24 hours later, you\'ve won. Hedging language ("somewhat", "potentially") is your enemy here.'},
+  {label:'Act 3 · Action (30s)', text:'The whole meeting exists for this moment. <strong>Specific verb · clear owner · time-boxed · measurable outcome.</strong> "We should explore X" is a non-ask. "Lakshmi to refresh the 4 size charts by May 12, expected −9%" is a decision you can leave the room with.'}
+];
+
+async function playVerbal(){
+  resetVerbal();
+  await sleep(300);
+  for(let i = 1; i <= 3; i++){
+    document.getElementById('verbalA' + i).classList.add('active');
+    document.getElementById('verbalExplainer').innerHTML = `<div class="step-explainer-label">${verbalMsgs[i-1].label}</div><div class="step-explainer-text">${verbalMsgs[i-1].text}</div>`;
+    await sleep(2400);
+    if(i < 3) document.getElementById('verbalA' + i).classList.remove('active');
+  }
+  document.getElementById('verbalA1').classList.remove('active');
+  document.getElementById('verbalA2').classList.remove('active');
+  document.getElementById('verbalA3').classList.remove('active');
+  document.getElementById('verbalExplainer').innerHTML = '<div class="step-explainer-label">2 minutes flat</div><div class="step-explainer-text">Context 30s. Finding 60s. Action 30s. Two minutes total. Rehearse it out loud the night before. The COO will be in 6 meetings before yours — give her the gift of brevity and the decision lands.</div>';
+}
+function resetVerbal(){
+  document.querySelectorAll('.verbal-act').forEach(a => a.classList.remove('active'));
+  document.getElementById('verbalExplainer').innerHTML = '<div class="step-explainer-label">Idea</div><div class="step-explainer-text">Three acts light up in sequence — Context, Finding, Action. Each shows the failure mode (red) and the version that works (green). Press play.</div>';
+}
+
+/* Auto-play first lesson */
+window.addEventListener('load', () => {
+  setTimeout(playStory, 1200);
+});
+</script>
+</body>
+</html>

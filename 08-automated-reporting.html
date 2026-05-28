@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Automated Reporting — MokshPath Learning</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --orange:#E87A2E;--orange-dark:#D06A20;--orange-light:#F5943E;--orange-glow:rgba(232,122,46,0.12);
+  --navy:#2B2D42;--navy-dark:#1A1B2E;
+  --bg:#F3EDE7;--bg-card:#FFFFFF;--bg-light:#F9F5F0;
+  --text-primary:#2B2D42;--text-secondary:#6B6D7B;--text-muted:#9597A6;
+  --border:#E5DDD4;--green:#4CAF50;--green-light:#E8F5E9;--blue:#4285F4;--blue-light:#E3F2FD;--red:#E74C3C;--red-light:#FFEDED;--purple:#7E57C2;--purple-light:#EDE7F6;--teal:#26A69A;--teal-light:#E0F2F1;--yellow:#F4B400;--yellow-light:#FFF4D6;
+  --excel-green:#107C41;--excel-bg:#F9F9F9;--excel-border:#D0D7DE;
+  --shadow-sm:0 2px 8px rgba(43,45,66,0.06);--shadow-md:0 8px 24px rgba(43,45,66,0.08);--shadow-lg:0 16px 48px rgba(43,45,66,0.12);
+  --radius:14px;--radius-sm:8px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text-primary);overflow-x:hidden;-webkit-font-smoothing:antialiased;line-height:1.5}
+
+.topbar{background:var(--bg-card);border-bottom:1px solid var(--border);padding:0 2rem;height:72px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:var(--shadow-sm)}
+.topbar-left{display:flex;align-items:center;gap:.8rem}
+.topbar-title-wrap{display:flex;flex-direction:column;line-height:1.2}
+.topbar-eyebrow{font-size:.7rem;font-weight:700;color:var(--orange);letter-spacing:.1em;text-transform:uppercase}
+.topbar-title{font-family:'DM Serif Display',serif;font-size:1.15rem;color:var(--navy)}
+.topbar-logo{height:48px;width:auto}
+
+.hero{padding:4rem 2rem 3rem;position:relative;overflow:hidden;background:linear-gradient(135deg,#FFFAF3 0%,#F3EDE7 100%)}
+.hero-inner{max-width:1160px;margin:0 auto;text-align:center;position:relative;z-index:2}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;padding:.45rem 1.1rem;border-radius:50px;background:var(--orange-glow);color:var(--orange);font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:1.2rem;animation:fadeUp .7s ease}
+.hero-badge .dot{width:7px;height:7px;border-radius:50%;background:var(--orange);animation:pulse 2s infinite}
+.hero h1{font-family:'DM Serif Display',serif;font-size:clamp(2.2rem,4.5vw,3.4rem);line-height:1.13;color:var(--navy);margin-bottom:1rem;animation:fadeUp .7s ease .1s both}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.hero-sub{font-size:1.05rem;color:var(--text-secondary);line-height:1.7;max-width:680px;margin:0 auto 2rem;animation:fadeUp .7s ease .2s both}
+.topic-pills{display:flex;justify-content:center;gap:.6rem;flex-wrap:wrap;animation:fadeUp .7s ease .3s both}
+.topic-pill{padding:.5rem 1.1rem;background:var(--bg-card);border:1.5px solid var(--border);border-radius:50px;font-size:.78rem;font-weight:600;color:var(--text-secondary);text-decoration:none;transition:all .25s;cursor:pointer;display:inline-flex;align-items:center;gap:.4rem}
+.topic-pill:hover{border-color:var(--orange);color:var(--orange);transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.topic-pill .num{width:20px;height:20px;border-radius:50%;background:var(--orange);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700}
+.hero-shape{position:absolute;border-radius:50%;opacity:.4;filter:blur(40px)}
+.hero-shape-1{top:-80px;left:-60px;width:280px;height:280px;background:var(--orange-light)}
+.hero-shape-2{bottom:-80px;right:-60px;width:300px;height:300px;background:#FFDFA8}
+
+.lesson{padding:4rem 2rem;border-bottom:1px solid var(--border)}
+.lesson:nth-child(odd){background:var(--bg-card)}
+.lesson-inner{max-width:1100px;margin:0 auto}
+.lesson-header{margin-bottom:2.5rem;display:flex;gap:1.5rem;align-items:flex-start}
+.lesson-num{width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,var(--orange),var(--orange-light));color:#fff;display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:1.8rem;flex-shrink:0;box-shadow:0 8px 20px rgba(232,122,46,0.25)}
+.lesson-header-text{flex:1}
+.lesson-eyebrow{font-size:.72rem;font-weight:700;color:var(--orange);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.4rem}
+.lesson-title{font-family:'DM Serif Display',serif;font-size:clamp(1.6rem,3vw,2.2rem);color:var(--navy);line-height:1.2;margin-bottom:.6rem}
+.lesson-sub{font-size:.98rem;color:var(--text-secondary);line-height:1.65;max-width:760px}
+
+.scenario{background:var(--bg-light);border-left:4px solid var(--orange);padding:1.2rem 1.5rem;border-radius:0 var(--radius-sm) var(--radius-sm) 0;margin-bottom:2rem}
+.scenario-label{font-size:.68rem;font-weight:800;color:var(--orange);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.35rem;display:flex;align-items:center;gap:.4rem}
+.scenario-label::before{content:'🏢';font-size:.85rem}
+.scenario-text{font-size:.92rem;color:var(--text-primary);line-height:1.6}
+
+.viz-container{background:#FAFAFA;border:1px solid var(--border);border-radius:var(--radius);padding:2rem;margin-bottom:1.5rem;position:relative;overflow:hidden}
+.viz-controls{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;gap:1rem;flex-wrap:wrap}
+.viz-title{font-family:'DM Serif Display',serif;font-size:1.1rem;color:var(--navy);display:flex;align-items:center;gap:.5rem}
+.viz-title-dot{width:8px;height:8px;background:var(--orange);border-radius:50%;animation:pulse 2s infinite}
+.viz-btn{padding:.55rem 1.1rem;border-radius:8px;border:1.5px solid var(--orange);background:var(--orange);color:#fff;font-family:inherit;font-size:.8rem;font-weight:600;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:.4rem}
+.viz-btn:hover{background:var(--orange-dark);transform:translateY(-1px);box-shadow:0 4px 12px rgba(232,122,46,0.3)}
+.viz-btn.secondary{background:transparent;color:var(--orange)}
+.viz-btn.secondary:hover{background:var(--orange-glow);color:var(--orange-dark)}
+.viz-btn-group{display:flex;gap:.4rem;flex-wrap:wrap}
+
+.steps-indicator{display:flex;gap:.4rem;margin-bottom:1.2rem;flex-wrap:wrap}
+.step-dot{padding:.35rem .85rem;border-radius:50px;font-size:.7rem;font-weight:600;background:var(--bg-card);border:1.5px solid var(--border);color:var(--text-muted);transition:all .3s}
+.step-dot.active{background:var(--orange);color:#fff;border-color:var(--orange);transform:scale(1.05)}
+.step-dot.done{background:var(--green-light);color:var(--green);border-color:var(--green)}
+
+.step-explainer{background:var(--bg-card);border-radius:var(--radius-sm);padding:1rem 1.2rem;margin-bottom:1.2rem;border:1px solid var(--border);min-height:60px;transition:all .3s}
+.step-explainer-label{font-size:.65rem;font-weight:800;color:var(--orange);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.3rem}
+.step-explainer-text{font-size:.92rem;color:var(--text-primary);line-height:1.55}
+.step-explainer-text code{font-family:'JetBrains Mono',monospace;background:var(--orange-glow);color:var(--orange-dark);padding:.1rem .4rem;border-radius:4px;font-size:.85rem}
+
+.stage{background:#fff;border:1px dashed var(--border);border-radius:var(--radius-sm);min-height:380px;position:relative;overflow:hidden;padding:1.5rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem}
+
+/* ─── Excel mockup styles ─── */
+.xls-window{width:100%;max-width:720px;background:#fff;border:1px solid var(--excel-border);border-radius:6px;overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,0.08)}
+.xls-titlebar{background:var(--excel-green);color:#fff;padding:.5rem .8rem;font-size:.78rem;font-weight:600;display:flex;align-items:center;gap:.5rem}
+.xls-titlebar::before{content:'📊';filter:grayscale(0.5)}
+.xls-ribbon{background:#F3F3F3;border-bottom:1px solid var(--excel-border);padding:.3rem .8rem;font-size:.7rem;color:#444;display:flex;gap:1rem}
+.xls-ribbon span{padding:.15rem .5rem;border-radius:3px}
+.xls-ribbon span.active{background:#fff;border:1px solid var(--excel-border);font-weight:600}
+.xls-sheet{min-height:280px;background:#fff;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.xls-sheet-content{flex:1;padding:0;display:none;flex-direction:column;background:#fff}
+.xls-sheet-content.active{display:flex}
+.xls-name-box{display:flex;align-items:center;padding:.3rem .8rem;border-bottom:1px solid var(--excel-border);font-family:'JetBrains Mono',monospace;font-size:.72rem;color:#444;background:#FAFAFA;gap:.5rem}
+.xls-name-box span:first-child{font-weight:700;background:#fff;padding:.15rem .5rem;border:1px solid var(--excel-border);border-radius:3px;min-width:60px;text-align:center}
+.xls-table{display:grid;font-family:'Calibri','Plus Jakarta Sans',sans-serif;font-size:.82rem;color:#333;width:100%}
+.xls-col-headers{display:grid;background:#F3F3F3;border-bottom:1px solid var(--excel-border)}
+.xls-col-headers div{padding:.3rem;text-align:center;font-weight:600;color:#666;font-size:.7rem;border-right:1px solid var(--excel-border)}
+.xls-row{display:grid;border-bottom:1px solid var(--excel-border)}
+.xls-row .xls-row-num{background:#F3F3F3;padding:.35rem;text-align:center;font-weight:600;color:#666;font-size:.7rem;border-right:1px solid var(--excel-border)}
+.xls-cell{padding:.35rem .6rem;border-right:1px solid var(--excel-border);transition:background .4s,color .4s;display:flex;align-items:center;justify-content:flex-start;position:relative;overflow:hidden}
+.xls-cell.num{justify-content:flex-end;font-family:'JetBrains Mono',monospace;font-size:.78rem}
+.xls-cell.head{background:#FAFAFA;font-weight:700;color:#222}
+.xls-cell.green{background:#C6EFCE;color:#006100}
+.xls-cell.yellow{background:#FFEB9C;color:#9C5700}
+.xls-cell.red{background:#FFC7CE;color:#9C0006}
+.xls-cell .bar{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#5B9BD5,#90C5F0);opacity:0.55;z-index:0;transition:width .8s ease}
+.xls-cell .bar-val{position:relative;z-index:1}
+.xls-tab-bar{display:flex;background:#F3F3F3;border-top:1px solid var(--excel-border);padding:.3rem .5rem 0;gap:.15rem;align-items:flex-end;font-family:'Calibri','Plus Jakarta Sans',sans-serif}
+.xls-tab{padding:.4rem .8rem;background:#E8E8E8;color:#666;border:1px solid var(--excel-border);border-bottom:none;border-radius:4px 4px 0 0;font-size:.74rem;font-weight:600;cursor:pointer;transition:all .3s;opacity:0;transform:translateY(8px);position:relative}
+.xls-tab.created{opacity:1;transform:translateY(0)}
+.xls-tab.active{background:#fff;color:#107C41;border-top:2px solid #107C41;z-index:2}
+.xls-tab.appearing{animation:tabPop .4s ease}
+@keyframes tabPop{0%{transform:scale(0.6);opacity:0}60%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+.xls-tab-add{padding:.4rem .55rem;color:#999;font-size:.95rem;line-height:1;cursor:default}
+
+/* ─── PDF mockup styles ─── */
+.pdf-wrap{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;align-items:flex-start}
+.pdf-page{width:170px;background:#fff;border:1px solid var(--border);border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,0.08);padding:1rem .85rem;position:relative;opacity:0;transform:translateY(20px);transition:opacity .5s,transform .5s;aspect-ratio:1/1.414}
+.pdf-page.show{opacity:1;transform:translateY(0)}
+.pdf-page-num{position:absolute;bottom:.4rem;right:.6rem;font-size:.6rem;color:var(--text-muted);font-family:'JetBrains Mono',monospace}
+.pdf-page-name{position:absolute;top:-1.4rem;left:.4rem;font-size:.65rem;color:var(--orange);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.pdf-skel{height:6px;border-radius:3px;background:var(--bg-light);margin-bottom:6px;opacity:0;transition:opacity .4s,background .4s,width .4s}
+.pdf-skel.show{opacity:1}
+.pdf-skel.title{background:var(--navy);height:10px;width:80%;margin-bottom:8px}
+.pdf-skel.sub{background:var(--text-muted);width:60%;height:5px}
+.pdf-skel.body{width:100%}
+.pdf-skel.body.short{width:75%}
+.pdf-skel.body.shorter{width:50%}
+.pdf-logo{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--orange),var(--orange-light));margin-bottom:.6rem;opacity:0;transition:opacity .4s}
+.pdf-logo.show{opacity:1}
+.pdf-kpi-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:6px 0}
+.pdf-kpi{background:var(--bg-light);border-radius:3px;padding:4px 5px;opacity:0;transition:opacity .4s}
+.pdf-kpi.show{opacity:1}
+.pdf-kpi .l{font-size:.42rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.04em;font-weight:700}
+.pdf-kpi .v{font-size:.62rem;font-weight:700;color:var(--navy);font-family:'JetBrains Mono',monospace}
+.pdf-chart-mini{width:100%;height:42px;background:var(--bg-light);border-radius:3px;margin:5px 0;opacity:0;transition:opacity .4s;position:relative;overflow:hidden;padding:3px}
+.pdf-chart-mini.show{opacity:1}
+.pdf-chart-mini svg{width:100%;height:100%}
+.pdf-footer{position:absolute;left:.8rem;right:.8rem;bottom:1.4rem;border-top:1px solid var(--border);padding-top:4px;font-size:.5rem;color:var(--text-muted);opacity:0;transition:opacity .4s;display:flex;justify-content:space-between}
+.pdf-footer.show{opacity:1}
+
+.pdf-status{display:inline-flex;align-items:center;gap:.5rem;background:var(--navy-dark);color:#fff;padding:.5rem 1rem;border-radius:50px;font-family:'JetBrains Mono',monospace;font-size:.78rem;font-weight:700;min-height:32px}
+.pdf-status-dot{width:8px;height:8px;border-radius:50%;background:var(--orange);animation:pulse 1.5s infinite}
+.pdf-status-text{color:var(--orange-light)}
+
+.code-block{background:#1a1b2e;border-radius:var(--radius);padding:1.4rem 1.5rem;font-family:'JetBrains Mono',monospace;font-size:.85rem;line-height:1.7;color:#E8E8F0;overflow-x:auto;position:relative;margin-bottom:1rem}
+.code-header{display:flex;align-items:center;gap:.5rem;margin-bottom:1rem;padding-bottom:.8rem;border-bottom:1px solid rgba(255,255,255,0.08)}
+.code-dot{width:11px;height:11px;border-radius:50%}.code-dot.r{background:#FF5F57}.code-dot.y{background:#FEBC2E}.code-dot.g{background:#28C840}
+.code-filename{margin-left:.6rem;font-size:.72rem;color:rgba(255,255,255,0.5);font-family:'JetBrains Mono',monospace}
+.code-keyword{color:#FF7B72}.code-string{color:#A5D6FF}.code-num{color:#79C0FF}.code-fn{color:#D2A8FF}.code-comment{color:#8B949E;font-style:italic}.code-var{color:#79C0FF}.code-builtin{color:#FFA657}
+
+.output-block{background:#0d1117;border-radius:var(--radius);padding:1.2rem 1.5rem;font-family:'JetBrains Mono',monospace;font-size:.82rem;color:#7EE787;border:1px solid rgba(126,231,135,0.2);position:relative;overflow-x:auto;white-space:pre}
+.output-label{font-size:.65rem;color:var(--text-muted);font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem;display:flex;align-items:center;gap:.4rem}
+.output-label::before{content:'▶';color:var(--green);font-size:.6rem}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1rem}
+
+.takeaway{background:linear-gradient(135deg,var(--navy-dark),var(--navy));color:#fff;border-radius:var(--radius);padding:1.5rem 1.8rem;margin-top:1.5rem;position:relative;overflow:hidden}
+.takeaway::before{content:'';position:absolute;top:-30px;right:-30px;width:120px;height:120px;border-radius:50%;background:rgba(232,122,46,0.15)}
+.takeaway-label{font-size:.7rem;font-weight:800;color:var(--orange-light);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem;position:relative}
+.takeaway-text{font-size:.95rem;line-height:1.6;color:rgba(255,255,255,0.95);position:relative}
+.takeaway-text strong{color:var(--orange-light)}
+
+footer{background:var(--navy-dark);color:#fff;padding:3rem 2rem;text-align:center}
+.footer-inner{max-width:800px;margin:0 auto}
+.footer-title{font-family:'DM Serif Display',serif;font-size:1.5rem;margin-bottom:.5rem}
+.footer-title em{color:var(--orange);font-style:normal}
+.footer-sub{color:rgba(255,255,255,0.6);font-size:.9rem;line-height:1.6;margin-bottom:1.5rem}
+.footer-nav{display:flex;justify-content:center;gap:.6rem;flex-wrap:wrap}
+.footer-nav a{padding:.5rem 1.1rem;background:rgba(255,255,255,0.06);color:#fff;text-decoration:none;border-radius:8px;font-size:.82rem;font-weight:500;transition:all .2s;border:1px solid rgba(255,255,255,0.08)}
+.footer-nav a:hover{background:var(--orange);border-color:var(--orange);transform:translateY(-2px)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(0.9)}}
+
+@media(max-width:760px){
+  .topbar{padding:0 1rem;height:60px}
+  .topbar-logo{height:40px}
+  .topbar-title{font-size:.95rem}
+  .hero{padding:2.5rem 1.2rem 2rem}
+  .lesson{padding:2.5rem 1.2rem}
+  .lesson-header{flex-direction:column;gap:1rem}
+  .lesson-num{width:52px;height:52px;font-size:1.5rem}
+  .viz-container{padding:1.2rem}
+  .stage{padding:1rem;min-height:300px}
+  .two-col{grid-template-columns:1fr}
+  .pdf-page{width:140px}
+}
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="topbar-left">
+    <div class="topbar-title-wrap">
+      <span class="topbar-eyebrow">Lesson 08</span>
+      <span class="topbar-title">Automated Reporting</span>
+    </div>
+  </div>
+  <img src="hero.svg" alt="MokshPath" class="topbar-logo">
+</nav>
+
+<section class="hero">
+  <div class="hero-shape hero-shape-1"></div>
+  <div class="hero-shape hero-shape-2"></div>
+  <div class="hero-inner">
+    <div class="hero-badge"><span class="dot"></span><span>Module 08 · Pipelines for People</span></div>
+    <h1>The script that <em>writes the deck</em> while you sleep</h1>
+    <p class="hero-sub">Spending Sunday night assembling Monday's report by hand is a career bug, not a feature. Three Python tools let your script email a polished Excel and PDF on a schedule — exactly the way your boss wants it.</p>
+    <div class="topic-pills">
+      <a class="topic-pill" href="#l1"><span class="num">1</span>Multi-sheet Excel</a>
+      <a class="topic-pill" href="#l2"><span class="num">2</span>Conditional formatting</a>
+      <a class="topic-pill" href="#l3"><span class="num">3</span>PDF reports</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ LESSON 1: Multi-sheet Excel ════════════════════ -->
+<section id="l1" class="lesson">
+  <div class="lesson-inner">
+    <div class="lesson-header">
+      <div class="lesson-num">1</div>
+      <div class="lesson-header-text">
+        <div class="lesson-eyebrow">One workbook, many tabs</div>
+        <h2 class="lesson-title">pandas ExcelWriter — multiple sheets in one file</h2>
+        <p class="lesson-sub">Senior leaders don't want five Excel attachments. They want one workbook with tabs labelled <em>Summary</em>, <em>By region</em>, <em>By product</em>, <em>Raw data</em>. <code>pd.ExcelWriter</code> creates exactly that — three lines per sheet, one file at the end.</p>
+      </div>
+    </div>
+
+    <div class="scenario">
+      <div class="scenario-label">Scenario</div>
+      <div class="scenario-text"><strong>Britannia</strong> sales analytics: every Monday 9 AM, the regional sales head expects a workbook with four tabs covering pan-India sales the week before. Watch a Python script build it tab by tab.</div>
+    </div>
+
+    <div class="viz-container">
+      <div class="viz-controls">
+        <div class="viz-title"><span class="viz-title-dot"></span>Building <code>britannia_week32.xlsx</code></div>
+        <div class="viz-btn-group">
+          <button class="viz-btn" onclick="playXls()">▶ Run script</button>
+          <button class="viz-btn secondary" onclick="resetXls()">Reset</button>
+        </div>
+      </div>
+      <div class="step-explainer" id="xlsExplainer">
+        <div class="step-explainer-label">Idea</div>
+        <div class="step-explainer-text">Press play. Watch the tab bar at the bottom grow as each <code>df.to_excel(writer, sheet_name=...)</code> call lands. Then the active sheet shows the freshly-written data.</div>
+      </div>
+      <div class="stage" style="padding:2rem">
+        <div class="xls-window">
+          <div class="xls-titlebar">britannia_week32.xlsx — Excel</div>
+          <div class="xls-ribbon">
+            <span class="active">Home</span><span>Insert</span><span>Page Layout</span><span>Formulas</span><span>Data</span><span>Review</span>
+          </div>
+          <div class="xls-name-box">
+            <span id="xlsNameBox">A1</span>
+            <span style="color:#999">fx</span>
+            <span id="xlsFormulaBar" style="color:#222"></span>
+          </div>
+          <div class="xls-sheet">
+            <div class="xls-sheet-content" id="xlsSheet0">
+              <div class="xls-table" style="grid-template-columns:30px repeat(3,1fr)">
+                <div class="xls-col-headers" style="grid-template-columns:30px repeat(3,1fr);grid-column:span 4">
+                  <div></div><div>A</div><div>B</div><div>C</div>
+                </div>
+                <div class="xls-row" style="grid-template-columns:30px repeat(3,1fr)"><div class="xls-row-num">1</div><div class="xls-cell head">Metric</div><div class="xls-cell head">Week 32</div><div class="xls-cell head">WoW Δ</div></div>
+                <div class="xls-row" style="grid-template-columns:30px repeat(3,1fr)"><div class="xls-row-num">2</div><div class="xls-cell">Total revenue</div><div class="xls-cell num">₹ 184.6 Cr</div><div class="xls-cell num">+6.2%</div></div>
+                <div class="xls-row" style="grid-template-columns:30px repeat(3,1fr)"><div class="xls-row-num">3</div><div class="xls-cell">Units sold</div><div class="xls-cell num">42.1 L</div><div class="xls-cell num">+3.8%</div></div>
+                <div class="xls-row" style="grid-template-columns:30px repeat(3,1fr)"><div class="xls-row-num">4</div><div class="xls-cell">ASP per pack</div><div class="xls-cell num">₹ 43.80</div><div class="xls-cell num">+2.3%</div></div>
+                <div class="xls-row" style="grid-template-columns:30px repeat(3,1fr)"><div class="xls-row-num">5</div><div class="xls-cell">Active SKUs</div><div class="xls-cell num">127</div><div class="xls-cell num">+2</div></div>
+                <div class="xls-row" style="grid-template-columns:30px repeat(3,1fr)"><div class="xls-row-num">6</div><div class="xls-cell">Stockout %</div><div class="xls-cell num">2.4 %</div><div class="xls-cell num">−0.5 pp</div></div>
+              </div>
+            </div>
+            <div class="xls-sheet-content" id="xlsSheet1">
+              <div class="xls-table" style="grid-template-columns:30px repeat(3,1fr)">
+                <div class="xls-col-headers" style="grid-template-columns:30px repeat(3,1fr);grid-column:span 4">
+                  <div></div><div>A</div><div>B</div><div>C</div>
+                </div>
+                <div class="xls-row" style="grid-template-columns:30px repeat(3,1fr)"><div class="xls-row-num">1</div><div class="xls-cell head">Region</div><div class="xls-cell head">Revenue ₹Cr</div><div class="xls-cell head">Share</div></div>
+                <div class="xls-row" style="grid-template-columns:30px repeat(3,1fr)"><div class="xls-row-num">2</div><div class="xls-cell">North</div><div class="xls-cell num">58.4</div><div class="xls-cell num">31.6 %</div></div>
+                <div class="xls-row" style="grid-template-columns:30px repeat(3,1fr)"><div class="xls-row-num">3</div><div class="xls-cell">West</div><div class="xls-cell num">52.1</div><div class="xls-cell num">28.2 %</div></div>
+                <div class="xls-row" style="grid-template-columns:30px repeat(3,1fr)"><div class="xls-row-num">4</div><div class="xls-cell">South</div><div class="xls-cell num">44.9</div><div class="xls-cell num">24.3 %</div></div>
+                <div class="xls-row" style="grid-template-columns:30px repeat(3,1fr)"><div class="xls-row-num">5</div><div class="xls-cell">East</div><div class="xls-cell num">22.7</div><div class="xls-cell num">12.3 %</div></div>
+                <div class="xls-row" style="grid-template-columns:30px repeat(3,1fr)"><div class="xls-row-num">6</div><div class="xls-cell">North-East</div><div class="xls-cell num">6.5</div><div class="xls-cell num">3.6 %</div></div>
+              </div>
+            </div>
+            <div class="xls-sheet-content" id="xlsSheet2">
+              <div class="xls-table" style="grid-template-columns:30px repeat(3,1fr)">
+                <div class="xls-col-headers" style="grid-template-columns:30px repeat(3,1fr);grid-column:span 4">
+                  <div></div><div>A</div><div>B</div><div>C</div>
+                </div>
+                <div class="xls-row" style="grid-template-columns:30px repeat(3,1fr)"><div class="xls-row-num">1</div><div class="xls-cell head">Product</div><div class="xls-cell head">Units (L)</div><div class="xls-cell head">YoY %</div></div>
+                <div class="xls-row" style="grid-template-columns:30px repeat(3,1fr)"><div class="xls-row-num">2</div><div class="xls-cell">Good Day Cashew</div><div class="xls-cell num">8.4</div><div class="xls-cell num">+12 %</div></div>
+                <div class="xls-row" style="grid-template-columns:30px repeat(3,1fr)"><div class="xls-row-num">3</div><div class="xls-cell">Marie Gold</div><div class="xls-cell num">7.2</div><div class="xls-cell num">+4 %</div></div>
+                <div class="xls-row" style="grid-template-columns:30px repeat(3,1fr)"><div class="xls-row-num">4</div><div class="xls-cell">NutriChoice</div><div class="xls-cell num">5.8</div><div class="xls-cell num">+18 %</div></div>
+                <div class="xls-row" style="grid-template-columns:30px repeat(3,1fr)"><div class="xls-row-num">5</div><div class="xls-cell">Tiger Krunch</div><div class="xls-cell num">4.9</div><div class="xls-cell num">−2 %</div></div>
+                <div class="xls-row" style="grid-template-columns:30px repeat(3,1fr)"><div class="xls-row-num">6</div><div class="xls-cell">Bourbon</div><div class="xls-cell num">3.6</div><div class="xls-cell num">+6 %</div></div>
+              </div>
+            </div>
+            <div class="xls-sheet-content" id="xlsSheet3">
+              <div class="xls-table" style="grid-template-columns:30px repeat(4,1fr)">
+                <div class="xls-col-headers" style="grid-template-columns:30px repeat(4,1fr);grid-column:span 5">
+                  <div></div><div>A</div><div>B</div><div>C</div><div>D</div>
+                </div>
+                <div class="xls-row" style="grid-template-columns:30px repeat(4,1fr)"><div class="xls-row-num">1</div><div class="xls-cell head">Date</div><div class="xls-cell head">SKU</div><div class="xls-cell head">Region</div><div class="xls-cell head">Units</div></div>
+                <div class="xls-row" style="grid-template-columns:30px repeat(4,1fr)"><div class="xls-row-num">2</div><div class="xls-cell">04-Aug</div><div class="xls-cell">BIS001</div><div class="xls-cell">North</div><div class="xls-cell num">12,408</div></div>
+                <div class="xls-row" style="grid-template-columns:30px repeat(4,1fr)"><div class="xls-row-num">3</div><div class="xls-cell">04-Aug</div><div class="xls-cell">BIS002</div><div class="xls-cell">North</div><div class="xls-cell num">8,945</div></div>
+                <div class="xls-row" style="grid-template-columns:30px repeat(4,1fr)"><div class="xls-row-num">4</div><div class="xls-cell">04-Aug</div><div class="xls-cell">BIS003</div><div class="xls-cell">West</div><div class="xls-cell num">10,236</div></div>
+                <div class="xls-row" style="grid-template-columns:30px repeat(4,1fr)"><div class="xls-row-num">5</div><div class="xls-cell">05-Aug</div><div class="xls-cell">BIS001</div><div class="xls-cell">South</div><div class="xls-cell num">9,742</div></div>
+                <div class="xls-row" style="grid-template-columns:30px repeat(4,1fr)"><div class="xls-row-num">6</div><div class="xls-cell">…</div><div class="xls-cell">…</div><div class="xls-cell">…</div><div class="xls-cell num">…</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="xls-tab-bar">
+            <div class="xls-tab" id="xlsTab0" onclick="switchXlsTab(0)">Summary</div>
+            <div class="xls-tab" id="xlsTab1" onclick="switchXlsTab(1)">By Region</div>
+            <div class="xls-tab" id="xlsTab2" onclick="switchXlsTab(2)">By Product</div>
+            <div class="xls-tab" id="xlsTab3" onclick="switchXlsTab(3)">Raw Data</div>
+            <div class="xls-tab-add">+</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header"><span class="code-dot r"></span><span class="code-dot y"></span><span class="code-dot g"></span><span class="code-filename">britannia_weekly.py</span></div>
+<span class="code-keyword">import</span> pandas <span class="code-keyword">as</span> pd
+<span class="code-keyword">from</span> datetime <span class="code-keyword">import</span> date
+
+<span class="code-comment"># A single context-manager block creates the file; closing it writes to disk.</span>
+<span class="code-keyword">with</span> pd.<span class="code-fn">ExcelWriter</span>(<span class="code-string">f"britannia_week</span>{week_no}<span class="code-string">.xlsx"</span>, engine=<span class="code-string">"openpyxl"</span>) <span class="code-keyword">as</span> writer:
+
+    summary_df.<span class="code-fn">to_excel</span>(writer, sheet_name=<span class="code-string">"Summary"</span>,    index=<span class="code-builtin">False</span>)
+    by_region_df.<span class="code-fn">to_excel</span>(writer, sheet_name=<span class="code-string">"By Region"</span>,  index=<span class="code-builtin">False</span>)
+    by_prod_df.<span class="code-fn">to_excel</span>(writer, sheet_name=<span class="code-string">"By Product"</span>, index=<span class="code-builtin">False</span>)
+    raw_df.<span class="code-fn">to_excel</span>(writer, sheet_name=<span class="code-string">"Raw Data"</span>,   index=<span class="code-builtin">False</span>)
+
+    <span class="code-comment"># Optional: freeze the header row on each sheet</span>
+    <span class="code-keyword">for</span> sheet_name <span class="code-keyword">in</span> writer.sheets:
+        writer.sheets[sheet_name].freeze_panes = <span class="code-string">"A2"</span>
+
+print(<span class="code-string">f"✔ Workbook generated · "</span>, date.<span class="code-fn">today</span>())
+    </div>
+
+    <div class="takeaway">
+      <div class="takeaway-label">The mental model</div>
+      <div class="takeaway-text">An <code style="font-family:'JetBrains Mono',monospace;background:rgba(255,255,255,0.1);padding:.1rem .4rem;border-radius:4px">ExcelWriter</code> object is the workbook itself; every <code style="font-family:'JetBrains Mono',monospace;background:rgba(255,255,255,0.1);padding:.1rem .4rem;border-radius:4px">df.to_excel(writer, sheet_name=...)</code> adds one tab. The <code style="font-family:'JetBrains Mono',monospace;background:rgba(255,255,255,0.1);padding:.1rem .4rem;border-radius:4px">with</code> block is critical — the file only writes when the block closes, so don't try to email it from inside.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ LESSON 2: Conditional Formatting ════════════════════ -->
+<section id="l2" class="lesson">
+  <div class="lesson-inner">
+    <div class="lesson-header">
+      <div class="lesson-num">2</div>
+      <div class="lesson-header-text">
+        <div class="lesson-eyebrow">Cells that paint themselves</div>
+        <h2 class="lesson-title">openpyxl — conditional formatting & data bars</h2>
+        <p class="lesson-sub">A wall of numbers takes 5 minutes to read. The same numbers with <strong>green for good</strong>, <strong>red for bad</strong>, and data bars showing magnitude — readable in 5 seconds. openpyxl lets your Python script paint cells exactly the way an analyst would by hand.</p>
+      </div>
+    </div>
+
+    <div class="scenario">
+      <div class="scenario-label">Scenario</div>
+      <div class="scenario-text"><strong>ABFRL</strong> (Pantaloons / Allen Solly) regional dashboard: 16 store clusters × 4 KPIs. Cluster managers should see at a glance which stores hit target (green), which need attention (yellow), and which are failing (red). All applied via Python, refreshed weekly.</div>
+    </div>
+
+    <div class="viz-container">
+      <div class="viz-controls">
+        <div class="viz-title"><span class="viz-title-dot"></span>Painting cells based on rules</div>
+        <div class="viz-btn-group">
+          <button class="viz-btn" onclick="playCF()">▶ Apply rules</button>
+          <button class="viz-btn secondary" onclick="resetCF()">Reset</button>
+        </div>
+      </div>
+      <div class="steps-indicator" id="cfSteps">
+        <div class="step-dot" data-i="0">1 · Plain numbers</div>
+        <div class="step-dot" data-i="1">2 · Traffic-light rule</div>
+        <div class="step-dot" data-i="2">3 · Data bars</div>
+        <div class="step-dot" data-i="3">4 · Top-N highlight</div>
+      </div>
+      <div class="step-explainer" id="cfExplainer">
+        <div class="step-explainer-label">Idea</div>
+        <div class="step-explainer-text">Press play. The script reopens the workbook with openpyxl, then applies three layers of formatting — traffic-light colours, data bars, and a top-3 highlight — without rewriting a single number.</div>
+      </div>
+      <div class="stage" style="padding:1.5rem">
+        <div class="xls-window" style="max-width:680px">
+          <div class="xls-titlebar">abfrl_clusters.xlsx — Excel</div>
+          <div class="xls-table" id="cfTable" style="grid-template-columns:30px 100px repeat(4,1fr);font-size:.78rem">
+            <!-- header row -->
+            <div class="xls-col-headers" style="grid-template-columns:30px 100px repeat(4,1fr);grid-column:span 6">
+              <div></div><div>A</div><div>B</div><div>C</div><div>D</div><div>E</div>
+            </div>
+            <div class="xls-row" style="grid-template-columns:30px 100px repeat(4,1fr)">
+              <div class="xls-row-num">1</div>
+              <div class="xls-cell head">Cluster</div>
+              <div class="xls-cell head">Sales ₹L</div>
+              <div class="xls-cell head">% to target</div>
+              <div class="xls-cell head">Conv. rate</div>
+              <div class="xls-cell head">Stock days</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="code-block">
+        <div class="code-header"><span class="code-dot r"></span><span class="code-dot y"></span><span class="code-dot g"></span><span class="code-filename">abfrl_format.py</span></div>
+<span class="code-keyword">from</span> openpyxl <span class="code-keyword">import</span> load_workbook
+<span class="code-keyword">from</span> openpyxl.formatting.rule <span class="code-keyword">import</span> CellIsRule, DataBarRule
+<span class="code-keyword">from</span> openpyxl.styles <span class="code-keyword">import</span> PatternFill, Font
+
+wb = <span class="code-fn">load_workbook</span>(<span class="code-string">"abfrl_clusters.xlsx"</span>)
+ws = wb.active
+
+green = <span class="code-fn">PatternFill</span>(<span class="code-string">"solid"</span>, fgColor=<span class="code-string">"C6EFCE"</span>)
+red   = <span class="code-fn">PatternFill</span>(<span class="code-string">"solid"</span>, fgColor=<span class="code-string">"FFC7CE"</span>)
+amber = <span class="code-fn">PatternFill</span>(<span class="code-string">"solid"</span>, fgColor=<span class="code-string">"FFEB9C"</span>)
+
+<span class="code-comment"># Traffic-light rule on % to target (column C)</span>
+ws.conditional_formatting.<span class="code-fn">add</span>(<span class="code-string">"C2:C17"</span>,
+    <span class="code-fn">CellIsRule</span>(operator=<span class="code-string">"greaterThanOrEqual"</span>,
+               formula=[<span class="code-string">"100"</span>], fill=green))
+
+ws.conditional_formatting.<span class="code-fn">add</span>(<span class="code-string">"C2:C17"</span>,
+    <span class="code-fn">CellIsRule</span>(operator=<span class="code-string">"between"</span>,
+               formula=[<span class="code-string">"85"</span>, <span class="code-string">"99.99"</span>], fill=amber))
+
+ws.conditional_formatting.<span class="code-fn">add</span>(<span class="code-string">"C2:C17"</span>,
+    <span class="code-fn">CellIsRule</span>(operator=<span class="code-string">"lessThan"</span>,
+               formula=[<span class="code-string">"85"</span>], fill=red))
+      </div>
+      <div class="code-block">
+        <div class="code-header"><span class="code-dot r"></span><span class="code-dot y"></span><span class="code-dot g"></span><span class="code-filename">data_bars.py</span></div>
+<span class="code-comment"># Data bar on Sales column — bar length scales with value</span>
+ws.conditional_formatting.<span class="code-fn">add</span>(<span class="code-string">"B2:B17"</span>,
+    <span class="code-fn">DataBarRule</span>(start_type=<span class="code-string">"min"</span>,
+                end_type=<span class="code-string">"max"</span>,
+                color=<span class="code-string">"5B9BD5"</span>,
+                showValue=<span class="code-builtin">True</span>))
+
+<span class="code-comment"># Top-3 conversion rates get bold orange text</span>
+<span class="code-keyword">from</span> openpyxl.formatting.rule <span class="code-keyword">import</span> Rule
+<span class="code-keyword">from</span> openpyxl.styles.differential <span class="code-keyword">import</span> DifferentialStyle
+
+orange_font = <span class="code-fn">Font</span>(color=<span class="code-string">"E87A2E"</span>, bold=<span class="code-builtin">True</span>)
+top3 = <span class="code-fn">Rule</span>(type=<span class="code-string">"top10"</span>, rank=<span class="code-num">3</span>,
+            dxf=<span class="code-fn">DifferentialStyle</span>(font=orange_font))
+ws.conditional_formatting.<span class="code-fn">add</span>(<span class="code-string">"D2:D17"</span>, top3)
+
+wb.<span class="code-fn">save</span>(<span class="code-string">"abfrl_clusters.xlsx"</span>)
+      </div>
+    </div>
+
+    <div class="takeaway">
+      <div class="takeaway-label">Why bother automating this</div>
+      <div class="takeaway-text">Manual conditional formatting in Excel takes 4 minutes per sheet and breaks when ranges change. The Python version takes 30 seconds to write, then runs forever — even when next week's report has 800 rows instead of 16. <strong>The rule lives in code, not in someone's memory.</strong></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ LESSON 3: PDF Generation ════════════════════ -->
+<section id="l3" class="lesson">
+  <div class="lesson-inner">
+    <div class="lesson-header">
+      <div class="lesson-num">3</div>
+      <div class="lesson-header-text">
+        <div class="lesson-eyebrow">Board-ready, on a schedule</div>
+        <h2 class="lesson-title">PDF generation — assembling a multi-page report</h2>
+        <p class="lesson-sub">An Excel is for analysts. A PDF is for the board. Watch a Python script assemble a four-page report — cover, KPIs, charts, narrative — into a single shareable PDF, ready to attach to an 8 AM email.</p>
+      </div>
+    </div>
+
+    <div class="scenario">
+      <div class="scenario-label">Scenario</div>
+      <div class="scenario-text"><strong>L&T</strong> month-end board pack: cover page → KPI dashboard → 2 trend charts → narrative & footer. Generated the 1st of every month at 06:00 from a cron job; emailed to 14 board members at 07:00. Zero human steps.</div>
+    </div>
+
+    <div class="viz-container">
+      <div class="viz-controls">
+        <div class="viz-title"><span class="viz-title-dot"></span>Pages building in sequence</div>
+        <div class="viz-btn-group">
+          <button class="viz-btn" onclick="playPDF()">▶ Generate PDF</button>
+          <button class="viz-btn secondary" onclick="resetPDF()">Reset</button>
+        </div>
+      </div>
+      <div class="pdf-status" style="margin-bottom:1rem">
+        <span class="pdf-status-dot" id="pdfStatusDot"></span>
+        <span class="pdf-status-text" id="pdfStatusText">Idle — press Generate</span>
+      </div>
+      <div class="step-explainer" id="pdfExplainer">
+        <div class="step-explainer-label">Idea</div>
+        <div class="step-explainer-text">Four pages appear one-by-one as the script assembles them. <code>PdfPages</code> from <code>matplotlib.backends.backend_pdf</code> stitches multiple matplotlib figures into one PDF — no LaTeX required.</div>
+      </div>
+      <div class="stage" style="padding:3rem 1.5rem 1.5rem;justify-content:flex-start;align-items:center">
+        <div class="pdf-wrap">
+          <!-- Page 1: cover -->
+          <div class="pdf-page" id="pdfP1">
+            <div class="pdf-page-name">Page 1 · Cover</div>
+            <div class="pdf-logo" id="pdfP1Logo"></div>
+            <div class="pdf-skel title" id="pdfP1T"></div>
+            <div class="pdf-skel sub" id="pdfP1S"></div>
+            <div style="height:30px"></div>
+            <div class="pdf-skel body" id="pdfP1B1"></div>
+            <div class="pdf-skel body short" id="pdfP1B2"></div>
+            <div class="pdf-skel body shorter" id="pdfP1B3"></div>
+            <div class="pdf-footer" id="pdfP1F"><span>L&T · Board pack</span><span>Aug 2024</span></div>
+            <div class="pdf-page-num">1</div>
+          </div>
+          <!-- Page 2: KPI table -->
+          <div class="pdf-page" id="pdfP2">
+            <div class="pdf-page-name">Page 2 · KPIs</div>
+            <div class="pdf-skel title" id="pdfP2T" style="width:65%"></div>
+            <div class="pdf-skel sub" id="pdfP2S"></div>
+            <div class="pdf-kpi-grid">
+              <div class="pdf-kpi" id="pdfP2K1"><div class="l">Revenue</div><div class="v">₹52,890 Cr</div></div>
+              <div class="pdf-kpi" id="pdfP2K2"><div class="l">EBITDA</div><div class="v">₹6,148 Cr</div></div>
+              <div class="pdf-kpi" id="pdfP2K3"><div class="l">PAT</div><div class="v">₹3,221 Cr</div></div>
+              <div class="pdf-kpi" id="pdfP2K4"><div class="l">Order book</div><div class="v">₹4.96 L Cr</div></div>
+            </div>
+            <div class="pdf-skel body" id="pdfP2B1"></div>
+            <div class="pdf-skel body" id="pdfP2B2"></div>
+            <div class="pdf-skel body short" id="pdfP2B3"></div>
+            <div class="pdf-skel body shorter" id="pdfP2B4"></div>
+            <div class="pdf-footer" id="pdfP2F"><span>L&T · Board pack</span><span>Aug 2024</span></div>
+            <div class="pdf-page-num">2</div>
+          </div>
+          <!-- Page 3: Charts -->
+          <div class="pdf-page" id="pdfP3">
+            <div class="pdf-page-name">Page 3 · Charts</div>
+            <div class="pdf-skel title" id="pdfP3T" style="width:55%"></div>
+            <div class="pdf-skel sub" id="pdfP3S"></div>
+            <div class="pdf-chart-mini" id="pdfP3C1">
+              <svg viewBox="0 0 100 40" preserveAspectRatio="none"><polyline fill="none" stroke="#E87A2E" stroke-width="2" stroke-linejoin="round" points="3,30 15,28 27,22 39,24 51,18 63,14 75,16 87,8 97,5"/></svg>
+            </div>
+            <div class="pdf-chart-mini" id="pdfP3C2">
+              <svg viewBox="0 0 100 40" preserveAspectRatio="none"><rect x="5" y="22" width="10" height="16" fill="#4285F4"/><rect x="20" y="18" width="10" height="20" fill="#4285F4"/><rect x="35" y="12" width="10" height="26" fill="#4285F4"/><rect x="50" y="20" width="10" height="18" fill="#4285F4"/><rect x="65" y="8" width="10" height="30" fill="#4285F4"/><rect x="80" y="6" width="10" height="32" fill="#4285F4"/></svg>
+            </div>
+            <div class="pdf-skel body" id="pdfP3B1"></div>
+            <div class="pdf-skel body short" id="pdfP3B2"></div>
+            <div class="pdf-footer" id="pdfP3F"><span>L&T · Board pack</span><span>Aug 2024</span></div>
+            <div class="pdf-page-num">3</div>
+          </div>
+          <!-- Page 4: Narrative -->
+          <div class="pdf-page" id="pdfP4">
+            <div class="pdf-page-name">Page 4 · Outlook</div>
+            <div class="pdf-skel title" id="pdfP4T" style="width:60%"></div>
+            <div class="pdf-skel sub" id="pdfP4S"></div>
+            <div class="pdf-skel body" id="pdfP4B1"></div>
+            <div class="pdf-skel body" id="pdfP4B2"></div>
+            <div class="pdf-skel body short" id="pdfP4B3"></div>
+            <div class="pdf-skel body" id="pdfP4B4"></div>
+            <div class="pdf-skel body shorter" id="pdfP4B5"></div>
+            <div class="pdf-skel body" id="pdfP4B6"></div>
+            <div class="pdf-skel body short" id="pdfP4B7"></div>
+            <div class="pdf-footer" id="pdfP4F"><span>L&T · Board pack</span><span>Aug 2024</span></div>
+            <div class="pdf-page-num">4</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header"><span class="code-dot r"></span><span class="code-dot y"></span><span class="code-dot g"></span><span class="code-filename">lt_board_pack.py</span></div>
+<span class="code-keyword">import</span> matplotlib.pyplot <span class="code-keyword">as</span> plt
+<span class="code-keyword">from</span> matplotlib.backends.backend_pdf <span class="code-keyword">import</span> PdfPages
+
+<span class="code-keyword">with</span> <span class="code-fn">PdfPages</span>(<span class="code-string">"lt_board_aug2024.pdf"</span>) <span class="code-keyword">as</span> pdf:
+
+    <span class="code-comment"># Page 1 — cover</span>
+    fig, ax = plt.<span class="code-fn">subplots</span>(figsize=(<span class="code-num">8.5</span>, <span class="code-num">11</span>))
+    ax.<span class="code-fn">text</span>(<span class="code-num">0.5</span>, <span class="code-num">0.65</span>, <span class="code-string">"L&amp;T Monthly Board Pack"</span>, ha=<span class="code-string">"center"</span>, fontsize=<span class="code-num">24</span>, fontweight=<span class="code-string">"bold"</span>)
+    ax.<span class="code-fn">text</span>(<span class="code-num">0.5</span>, <span class="code-num">0.58</span>, <span class="code-string">"August 2024"</span>, ha=<span class="code-string">"center"</span>, fontsize=<span class="code-num">14</span>, color=<span class="code-string">"#888"</span>)
+    ax.<span class="code-fn">axis</span>(<span class="code-string">"off"</span>)
+    pdf.<span class="code-fn">savefig</span>(fig); plt.<span class="code-fn">close</span>(fig)
+
+    <span class="code-comment"># Page 2 — KPI grid (using ax.table or a list of text boxes)</span>
+    fig = build_kpi_page(kpis)
+    pdf.<span class="code-fn">savefig</span>(fig); plt.<span class="code-fn">close</span>(fig)
+
+    <span class="code-comment"># Page 3 — revenue trend + segment bars (2 axes on one figure)</span>
+    fig, (ax1, ax2) = plt.<span class="code-fn">subplots</span>(<span class="code-num">2</span>, <span class="code-num">1</span>, figsize=(<span class="code-num">8.5</span>, <span class="code-num">11</span>))
+    ax1.<span class="code-fn">plot</span>(months, revenue); ax2.<span class="code-fn">bar</span>(segments, sales)
+    pdf.<span class="code-fn">savefig</span>(fig); plt.<span class="code-fn">close</span>(fig)
+
+    <span class="code-comment"># Page 4 — narrative commentary</span>
+    fig = build_narrative_page(commentary_text)
+    pdf.<span class="code-fn">savefig</span>(fig); plt.<span class="code-fn">close</span>(fig)
+
+    <span class="code-comment"># Optional: PDF metadata</span>
+    pdf.infodict()[<span class="code-string">"Title"</span>]  = <span class="code-string">"L&amp;T Board Pack — Aug 2024"</span>
+    pdf.infodict()[<span class="code-string">"Author"</span>] = <span class="code-string">"FP&amp;A Automation"</span>
+    </div>
+
+    <div class="output-block">
+<span class="output-label">cron job · runs 1st of every month, 06:00 IST</span>
+[2024-08-01 06:00:01] starting lt_board_pack.py
+[2024-08-01 06:00:04] ✔ page 1 — cover
+[2024-08-01 06:00:09] ✔ page 2 — KPIs (data from postgres)
+[2024-08-01 06:00:18] ✔ page 3 — charts (matplotlib)
+[2024-08-01 06:00:22] ✔ page 4 — narrative (templated)
+[2024-08-01 06:00:23] PDF saved → /reports/lt_board_aug2024.pdf
+[2024-08-01 07:00:00] emailed to 14 recipients · CC FP&amp;A team
+    </div>
+
+    <div class="takeaway">
+      <div class="takeaway-label">The endgame</div>
+      <div class="takeaway-text">A report you build by hand is a report you have to build forever. A report wrapped in Python + cron + a 5-line email script is built <strong>once and lives forever</strong>. The first version takes a day; every version after takes 5 seconds. That asymmetry is the entire ROI of analytics engineering.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-title">Continue your <em>MokshPath</em> journey</div>
+    <div class="footer-sub">Your reports now build themselves. Last step: tell the story the numbers point to.</div>
+    <div class="footer-nav">
+      <a href="01-python-review.html">01 · Python review</a>
+      <a href="02-pandas-essentials.html">02 · Pandas</a>
+      <a href="03-data-cleaning.html">03 · Data cleaning</a>
+      <a href="04-numpy-aggregation.html">04 · NumPy aggregation</a>
+      <a href="05-matplotlib-fundamentals.html">05 · Matplotlib</a>
+      <a href="06-seaborn-statistical.html">06 · Seaborn</a>
+      <a href="07-numpy-analysis.html">07 · NumPy analysis</a>
+      <a href="09-eda-narrative.html">09 · EDA narrative →</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+/* ─── LESSON 1: ExcelWriter ─── */
+const xlsSheets = ['Summary','By Region','By Product','Raw Data'];
+function switchXlsTab(idx){
+  document.querySelectorAll('.xls-tab').forEach((t, i) => t.classList.toggle('active', i === idx));
+  document.querySelectorAll('.xls-sheet-content').forEach((s, i) => s.classList.toggle('active', i === idx));
+}
+
+async function playXls(){
+  resetXls();
+  await sleep(300);
+  const msgs = [
+    'Step 1 · <code>summary_df.to_excel(writer, "Summary")</code> — first tab appears at the bottom and the cells fill instantly with weekly KPIs.',
+    'Step 2 · <code>by_region_df.to_excel(writer, "By Region")</code> — second tab. Each region\'s revenue and share, sorted by size.',
+    'Step 3 · <code>by_prod_df.to_excel(writer, "By Product")</code> — top SKUs and their YoY growth. Good Day Cashew is killing it (+12%).',
+    'Step 4 · <code>raw_df.to_excel(writer, "Raw Data")</code> — 25,000 transactions for any analyst who wants to drill. <code>with</code> block closes; file written to disk.'
+  ];
+  for(let i = 0; i < 4; i++){
+    const tab = document.getElementById('xlsTab' + i);
+    tab.classList.add('created','appearing');
+    setTimeout(() => tab.classList.remove('appearing'), 500);
+    switchXlsTab(i);
+    document.getElementById('xlsFormulaBar').textContent = `Sheet: "${xlsSheets[i]}"`;
+    document.getElementById('xlsExplainer').innerHTML = `<div class="step-explainer-label">Sheet ${i+1} of 4</div><div class="step-explainer-text">${msgs[i]}</div>`;
+    await sleep(1600);
+  }
+  document.getElementById('xlsExplainer').innerHTML = '<div class="step-explainer-label">Done · file saved</div><div class="step-explainer-text">All 4 tabs created and populated. <code>britannia_week32.xlsx</code> is on disk, 86 KB, ready to email. Click tabs to switch sheets.</div>';
+}
+function resetXls(){
+  document.querySelectorAll('.xls-tab').forEach(t => t.classList.remove('created','active','appearing'));
+  document.querySelectorAll('.xls-sheet-content').forEach(s => s.classList.remove('active'));
+  document.getElementById('xlsFormulaBar').textContent = '';
+  document.getElementById('xlsExplainer').innerHTML = '<div class="step-explainer-label">Idea</div><div class="step-explainer-text">Press play. Watch the tab bar at the bottom grow as each <code>df.to_excel(writer, sheet_name=...)</code> call lands. Then the active sheet shows the freshly-written data.</div>';
+}
+
+/* ─── LESSON 2: Conditional formatting ─── */
+const cfData = [
+  {cluster:'Mumbai-South',  sales:182,  pct:114, conv:8.4, stock:14},
+  {cluster:'Mumbai-North',  sales:165,  pct:108, conv:7.9, stock:16},
+  {cluster:'Delhi-NCR',     sales:158,  pct:104, conv:8.2, stock:18},
+  {cluster:'Bangalore-City',sales:142,  pct: 98, conv:7.1, stock:22},
+  {cluster:'Hyderabad',     sales:128,  pct: 92, conv:6.8, stock:26},
+  {cluster:'Pune',          sales:118,  pct: 88, conv:6.4, stock:28},
+  {cluster:'Chennai',       sales:108,  pct: 85, conv:6.2, stock:30},
+  {cluster:'Kolkata',       sales: 96,  pct: 78, conv:5.4, stock:36},
+  {cluster:'Ahmedabad',     sales: 86,  pct: 72, conv:5.1, stock:42},
+  {cluster:'Jaipur',        sales: 72,  pct: 68, conv:4.8, stock:48},
+  {cluster:'Indore',        sales: 64,  pct: 65, conv:4.4, stock:52},
+  {cluster:'Lucknow',       sales: 54,  pct: 58, conv:4.0, stock:58}
+];
+function buildCFTable(){
+  const t = document.getElementById('cfTable');
+  t.querySelectorAll('.xls-row:not(:first-child)').forEach(r => r.remove());
+  // remove old rows except headers — headers are already in HTML
+  cfData.forEach((row, i) => {
+    const tr = document.createElement('div');
+    tr.className = 'xls-row';
+    tr.style.gridTemplateColumns = '30px 100px repeat(4,1fr)';
+    tr.dataset.i = i;
+    tr.innerHTML = `
+      <div class="xls-row-num">${i + 2}</div>
+      <div class="xls-cell" data-col="cluster">${row.cluster}</div>
+      <div class="xls-cell num" data-col="sales"><span class="bar" style="width:0"></span><span class="bar-val">${row.sales.toFixed(1)}</span></div>
+      <div class="xls-cell num" data-col="pct">${row.pct.toFixed(1)}%</div>
+      <div class="xls-cell num" data-col="conv">${row.conv.toFixed(1)}%</div>
+      <div class="xls-cell num" data-col="stock">${row.stock}</div>`;
+    t.appendChild(tr);
+  });
+}
+const cfStepsArr = [
+  'Plain numbers, no formatting. Hardest to read — your eye has nowhere to land first.',
+  'Traffic-light on % to target: <strong>≥100%</strong> green, <strong>85-99%</strong> amber, <strong>&lt;85%</strong> red. <code>CellIsRule(operator="greaterThanOrEqual", formula=["100"], fill=green)</code>.',
+  '<code>DataBarRule</code> on the Sales column. Bar length scales with value so you see magnitude at a glance — no mental ranking required.',
+  '<code>Rule(type="top10", rank=3)</code> highlights the top 3 conversion rates in bold orange. Notice how the report now <em>reads itself</em>.'
+];
+async function playCF(){
+  resetCF();
+  await sleep(300);
+  document.querySelectorAll('#cfSteps .step-dot').forEach(d => d.classList.remove('active','done'));
+
+  // Step 1
+  document.querySelector('#cfSteps .step-dot[data-i="0"]').classList.add('active');
+  document.getElementById('cfExplainer').innerHTML = `<div class="step-explainer-label">Step 1 · Plain</div><div class="step-explainer-text">${cfStepsArr[0]}</div>`;
+  await sleep(1100);
+  document.querySelector('#cfSteps .step-dot[data-i="0"]').classList.add('done');
+  document.querySelector('#cfSteps .step-dot[data-i="0"]').classList.remove('active');
+
+  // Step 2 — traffic light on pct column
+  document.querySelector('#cfSteps .step-dot[data-i="1"]').classList.add('active');
+  document.getElementById('cfExplainer').innerHTML = `<div class="step-explainer-label">Step 2 · Traffic lights</div><div class="step-explainer-text">${cfStepsArr[1]}</div>`;
+  for(let i = 0; i < cfData.length; i++){
+    const cell = document.querySelector(`.xls-row[data-i="${i}"] [data-col="pct"]`);
+    const v = cfData[i].pct;
+    if(v >= 100) cell.classList.add('green');
+    else if(v >= 85) cell.classList.add('yellow');
+    else cell.classList.add('red');
+    await sleep(90);
+  }
+  await sleep(700);
+  document.querySelector('#cfSteps .step-dot[data-i="1"]').classList.add('done');
+  document.querySelector('#cfSteps .step-dot[data-i="1"]').classList.remove('active');
+
+  // Step 3 — data bars on sales
+  document.querySelector('#cfSteps .step-dot[data-i="2"]').classList.add('active');
+  document.getElementById('cfExplainer').innerHTML = `<div class="step-explainer-label">Step 3 · Data bars</div><div class="step-explainer-text">${cfStepsArr[2]}</div>`;
+  const max = Math.max(...cfData.map(d => d.sales));
+  for(let i = 0; i < cfData.length; i++){
+    const bar = document.querySelector(`.xls-row[data-i="${i}"] [data-col="sales"] .bar`);
+    bar.style.width = (cfData[i].sales / max * 100) + '%';
+    await sleep(75);
+  }
+  await sleep(700);
+  document.querySelector('#cfSteps .step-dot[data-i="2"]').classList.add('done');
+  document.querySelector('#cfSteps .step-dot[data-i="2"]').classList.remove('active');
+
+  // Step 4 — top 3 conversion
+  document.querySelector('#cfSteps .step-dot[data-i="3"]').classList.add('active');
+  document.getElementById('cfExplainer').innerHTML = `<div class="step-explainer-label">Step 4 · Top-3</div><div class="step-explainer-text">${cfStepsArr[3]}</div>`;
+  const sortedConv = [...cfData].map((d, i) => ({...d, i})).sort((a,b) => b.conv - a.conv).slice(0,3);
+  for(const item of sortedConv){
+    const cell = document.querySelector(`.xls-row[data-i="${item.i}"] [data-col="conv"]`);
+    cell.style.color = '#E87A2E';
+    cell.style.fontWeight = '800';
+    await sleep(220);
+  }
+  await sleep(500);
+  document.querySelector('#cfSteps .step-dot[data-i="3"]').classList.add('done');
+  document.querySelector('#cfSteps .step-dot[data-i="3"]').classList.remove('active');
+  document.getElementById('cfExplainer').innerHTML = '<div class="step-explainer-label">Read the dashboard</div><div class="step-explainer-text">Your eye now finds the answer in 3 seconds: <strong>4 clusters in red</strong> need urgent intervention. <strong>Bangalore-City has the longest data bar</strong> but conversion rate isn\'t top-3 — possibly heavy footfall but weak closure.</div>';
+}
+function resetCF(){
+  buildCFTable();
+  document.querySelectorAll('#cfSteps .step-dot').forEach(d => d.classList.remove('active','done'));
+  document.getElementById('cfExplainer').innerHTML = '<div class="step-explainer-label">Idea</div><div class="step-explainer-text">Press play. The script reopens the workbook with openpyxl, then applies three layers of formatting — traffic-light colours, data bars, and a top-3 highlight — without rewriting a single number.</div>';
+}
+
+/* ─── LESSON 3: PDF ─── */
+const pdfPlan = [
+  // page 1
+  {page:1, msg:'Step 1 · <strong>Cover page</strong>. <code>fig, ax = plt.subplots()</code>, drop title text, hide axes, <code>pdf.savefig(fig)</code>. One page committed.', elems:['pdfP1Logo','pdfP1T','pdfP1S','pdfP1B1','pdfP1B2','pdfP1B3','pdfP1F']},
+  // page 2
+  {page:2, msg:'Step 2 · <strong>KPI page</strong>. 4 metrics in a 2×2 grid using <code>ax.table()</code> or plain text boxes. Same <code>pdf.savefig(fig)</code> call.', elems:['pdfP2T','pdfP2S','pdfP2K1','pdfP2K2','pdfP2K3','pdfP2K4','pdfP2B1','pdfP2B2','pdfP2B3','pdfP2B4','pdfP2F']},
+  // page 3
+  {page:3, msg:'Step 3 · <strong>Charts page</strong>. Two stacked axes — revenue trend + segment bars — saved as the third page.', elems:['pdfP3T','pdfP3S','pdfP3C1','pdfP3C2','pdfP3B1','pdfP3B2','pdfP3F']},
+  // page 4
+  {page:4, msg:'Step 4 · <strong>Narrative</strong>. Commentary text from a Jinja template + footer. PDF closes; metadata written; file saved.', elems:['pdfP4T','pdfP4S','pdfP4B1','pdfP4B2','pdfP4B3','pdfP4B4','pdfP4B5','pdfP4B6','pdfP4B7','pdfP4F']}
+];
+async function playPDF(){
+  resetPDF();
+  await sleep(300);
+  document.getElementById('pdfStatusText').textContent = 'Opening PdfPages context…';
+  await sleep(700);
+  for(const p of pdfPlan){
+    const pg = document.getElementById('pdfP' + p.page);
+    document.getElementById('pdfStatusText').textContent = `Generating page ${p.page} of 4`;
+    document.getElementById('pdfExplainer').innerHTML = `<div class="step-explainer-label">Page ${p.page}</div><div class="step-explainer-text">${p.msg}</div>`;
+    pg.classList.add('show');
+    await sleep(350);
+    for(let i = 0; i < p.elems.length; i++){
+      document.getElementById(p.elems[i]).classList.add('show');
+      await sleep(80);
+    }
+    await sleep(600);
+  }
+  document.getElementById('pdfStatusText').textContent = '✔ PDF saved (4 pages · 312 KB)';
+  document.getElementById('pdfStatusDot').style.background = 'var(--green)';
+  document.getElementById('pdfStatusDot').style.animation = 'none';
+  document.getElementById('pdfExplainer').innerHTML = '<div class="step-explainer-label">Done</div><div class="step-explainer-text">Four pages stitched into <code>lt_board_aug2024.pdf</code>. The cron job now hands it to the email script, which sends it to 14 board members. Your Sunday night just freed up.</div>';
+}
+function resetPDF(){
+  ['pdfP1','pdfP2','pdfP3','pdfP4'].forEach(id => document.getElementById(id).classList.remove('show'));
+  document.querySelectorAll('.pdf-skel, .pdf-logo, .pdf-kpi, .pdf-chart-mini, .pdf-footer').forEach(e => e.classList.remove('show'));
+  document.getElementById('pdfStatusText').textContent = 'Idle — press Generate';
+  document.getElementById('pdfStatusDot').style.background = 'var(--orange)';
+  document.getElementById('pdfStatusDot').style.animation = 'pulse 1.5s infinite';
+  document.getElementById('pdfExplainer').innerHTML = '<div class="step-explainer-label">Idea</div><div class="step-explainer-text">Four pages appear one-by-one as the script assembles them. <code>PdfPages</code> from <code>matplotlib.backends.backend_pdf</code> stitches multiple matplotlib figures into one PDF — no LaTeX required.</div>';
+}
+
+/* Auto-play first lesson */
+window.addEventListener('load', () => {
+  buildCFTable();
+  setTimeout(playXls, 1200);
+});
+</script>
+</body>
+</html>

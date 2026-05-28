@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matplotlib Fundamentals — MokshPath Learning</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --orange:#E87A2E;--orange-dark:#D06A20;--orange-light:#F5943E;--orange-glow:rgba(232,122,46,0.12);
+  --navy:#2B2D42;--navy-dark:#1A1B2E;
+  --bg:#F3EDE7;--bg-card:#FFFFFF;--bg-light:#F9F5F0;
+  --text-primary:#2B2D42;--text-secondary:#6B6D7B;--text-muted:#9597A6;
+  --border:#E5DDD4;--green:#4CAF50;--green-light:#E8F5E9;--blue:#4285F4;--blue-light:#E3F2FD;--red:#E74C3C;--red-light:#FFEDED;--purple:#7E57C2;--purple-light:#EDE7F6;--yellow:#F4B400;--yellow-light:#FFF4D6;
+  --shadow-sm:0 2px 8px rgba(43,45,66,0.06);--shadow-md:0 8px 24px rgba(43,45,66,0.08);--shadow-lg:0 16px 48px rgba(43,45,66,0.12);
+  --radius:14px;--radius-sm:8px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text-primary);overflow-x:hidden;-webkit-font-smoothing:antialiased;line-height:1.5}
+
+.topbar{background:var(--bg-card);border-bottom:1px solid var(--border);padding:0 2rem;height:72px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:var(--shadow-sm)}
+.topbar-left{display:flex;align-items:center;gap:.8rem}
+.topbar-title-wrap{display:flex;flex-direction:column;line-height:1.2}
+.topbar-eyebrow{font-size:.7rem;font-weight:700;color:var(--orange);letter-spacing:.1em;text-transform:uppercase}
+.topbar-title{font-family:'DM Serif Display',serif;font-size:1.15rem;color:var(--navy)}
+.topbar-logo{height:48px;width:auto}
+
+.hero{padding:4rem 2rem 3rem;position:relative;overflow:hidden;background:linear-gradient(135deg,#FFFAF3 0%,#F3EDE7 100%)}
+.hero-inner{max-width:1160px;margin:0 auto;text-align:center;position:relative;z-index:2}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;padding:.45rem 1.1rem;border-radius:50px;background:var(--orange-glow);color:var(--orange);font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:1.2rem;animation:fadeUp .7s ease}
+.hero-badge .dot{width:7px;height:7px;border-radius:50%;background:var(--orange);animation:pulse 2s infinite}
+.hero h1{font-family:'DM Serif Display',serif;font-size:clamp(2.2rem,4.5vw,3.4rem);line-height:1.13;color:var(--navy);margin-bottom:1rem;animation:fadeUp .7s ease .1s both}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.hero-sub{font-size:1.05rem;color:var(--text-secondary);line-height:1.7;max-width:680px;margin:0 auto 2rem;animation:fadeUp .7s ease .2s both}
+.topic-pills{display:flex;justify-content:center;gap:.6rem;flex-wrap:wrap;animation:fadeUp .7s ease .3s both}
+.topic-pill{padding:.5rem 1.1rem;background:var(--bg-card);border:1.5px solid var(--border);border-radius:50px;font-size:.78rem;font-weight:600;color:var(--text-secondary);text-decoration:none;transition:all .25s;cursor:pointer;display:inline-flex;align-items:center;gap:.4rem}
+.topic-pill:hover{border-color:var(--orange);color:var(--orange);transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.topic-pill .num{width:20px;height:20px;border-radius:50%;background:var(--orange);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700}
+.hero-shape{position:absolute;border-radius:50%;opacity:.4;filter:blur(40px)}
+.hero-shape-1{top:-80px;left:-60px;width:280px;height:280px;background:var(--orange-light)}
+.hero-shape-2{bottom:-80px;right:-60px;width:300px;height:300px;background:#FFDFA8}
+
+.lesson{padding:4rem 2rem;border-bottom:1px solid var(--border)}
+.lesson:nth-child(odd){background:var(--bg-card)}
+.lesson-inner{max-width:1100px;margin:0 auto}
+.lesson-header{margin-bottom:2.5rem;display:flex;gap:1.5rem;align-items:flex-start}
+.lesson-num{width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,var(--orange),var(--orange-light));color:#fff;display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:1.8rem;flex-shrink:0;box-shadow:0 8px 20px rgba(232,122,46,0.25)}
+.lesson-header-text{flex:1}
+.lesson-eyebrow{font-size:.72rem;font-weight:700;color:var(--orange);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.4rem}
+.lesson-title{font-family:'DM Serif Display',serif;font-size:clamp(1.6rem,3vw,2.2rem);color:var(--navy);line-height:1.2;margin-bottom:.6rem}
+.lesson-sub{font-size:.98rem;color:var(--text-secondary);line-height:1.65;max-width:760px}
+
+.scenario{background:var(--bg-light);border-left:4px solid var(--orange);padding:1.2rem 1.5rem;border-radius:0 var(--radius-sm) var(--radius-sm) 0;margin-bottom:2rem}
+.scenario-label{font-size:.68rem;font-weight:800;color:var(--orange);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.35rem;display:flex;align-items:center;gap:.4rem}
+.scenario-label::before{content:'🏢';font-size:.85rem}
+.scenario-text{font-size:.92rem;color:var(--text-primary);line-height:1.6}
+
+.viz-container{background:#FAFAFA;border:1px solid var(--border);border-radius:var(--radius);padding:2rem;margin-bottom:1.5rem;position:relative;overflow:hidden}
+.viz-controls{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;gap:1rem;flex-wrap:wrap}
+.viz-title{font-family:'DM Serif Display',serif;font-size:1.1rem;color:var(--navy);display:flex;align-items:center;gap:.5rem}
+.viz-title-dot{width:8px;height:8px;background:var(--orange);border-radius:50%;animation:pulse 2s infinite}
+.viz-btn{padding:.55rem 1.1rem;border-radius:8px;border:1.5px solid var(--orange);background:var(--orange);color:#fff;font-family:inherit;font-size:.8rem;font-weight:600;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:.4rem}
+.viz-btn:hover{background:var(--orange-dark);transform:translateY(-1px);box-shadow:0 4px 12px rgba(232,122,46,0.3)}
+.viz-btn.secondary{background:transparent;color:var(--orange)}
+.viz-btn.secondary:hover{background:var(--orange-glow);color:var(--orange-dark)}
+.viz-btn-group{display:flex;gap:.4rem;flex-wrap:wrap}
+.viz-btn-mini{padding:.5rem .95rem;border-radius:8px;border:1.5px solid var(--border);background:var(--bg-card);color:var(--text-secondary);font-family:inherit;font-size:.78rem;font-weight:600;cursor:pointer;transition:all .2s}
+.viz-btn-mini:hover{border-color:var(--orange);color:var(--orange)}
+.viz-btn-mini.active{background:var(--orange);color:#fff;border-color:var(--orange)}
+
+.steps-indicator{display:flex;gap:.4rem;margin-bottom:1.2rem;flex-wrap:wrap}
+.step-dot{padding:.35rem .85rem;border-radius:50px;font-size:.7rem;font-weight:600;background:var(--bg-card);border:1.5px solid var(--border);color:var(--text-muted);transition:all .3s}
+.step-dot.active{background:var(--orange);color:#fff;border-color:var(--orange);transform:scale(1.05)}
+.step-dot.done{background:var(--green-light);color:var(--green);border-color:var(--green)}
+
+.step-explainer{background:var(--bg-card);border-radius:var(--radius-sm);padding:1rem 1.2rem;margin-bottom:1.2rem;border:1px solid var(--border);min-height:60px;transition:all .3s}
+.step-explainer-label{font-size:.65rem;font-weight:800;color:var(--orange);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.3rem}
+.step-explainer-text{font-size:.92rem;color:var(--text-primary);line-height:1.55}
+.step-explainer-text code{font-family:'JetBrains Mono',monospace;background:var(--orange-glow);color:var(--orange-dark);padding:.1rem .4rem;border-radius:4px;font-size:.85rem}
+
+.stage{background:#fff;border:1px dashed var(--border);border-radius:var(--radius-sm);min-height:380px;position:relative;overflow:hidden;padding:1.5rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem}
+
+/* ─── LESSON 1: Figure/Axes ─── */
+.fa-wrap{width:100%;display:flex;flex-direction:column;align-items:center;gap:1rem}
+.fa-figure{width:560px;max-width:100%;height:340px;background:#fff;border:2px solid var(--text-muted);border-radius:6px;position:relative;transition:all .5s;box-shadow:0 4px 16px rgba(0,0,0,0.04)}
+.fa-figure.show-label::after{content:'Figure (the canvas)';position:absolute;top:-26px;left:0;font-size:.72rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;animation:fadeUp .4s ease}
+.fa-axes{position:absolute;background:var(--bg-light);border:1.5px solid var(--orange);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700;color:var(--orange);transition:all .6s ease;opacity:0;transform:scale(0.6)}
+.fa-axes.show{opacity:1;transform:scale(1)}
+.fa-axes-1{left:6%;top:12%;width:42%;height:76%}
+.fa-axes-full{left:6%;top:12%;width:88%;height:76%}
+.fa-axes-2{right:6%;top:12%;width:42%;height:35%}
+.fa-axes-3{right:6%;bottom:12%;width:42%;height:35%}
+.fa-axes-tl{left:6%;top:12%;width:42%;height:35%}
+.fa-axes-tr{right:6%;top:12%;width:42%;height:35%}
+.fa-axes-bl{left:6%;bottom:12%;width:42%;height:35%}
+.fa-axes-br{right:6%;bottom:12%;width:42%;height:35%}
+.fa-axes-tick{position:absolute;background:var(--orange);opacity:0;transition:opacity .3s}
+.fa-axes-tick.show{opacity:0.5}
+.fa-line{position:absolute;height:2px;background:var(--orange);opacity:0;transition:opacity .4s,width .6s}
+.fa-line.show{opacity:1}
+.fa-mini-chart{width:100%;height:100%;position:relative;padding:8px}
+.fa-mini-line{stroke:var(--orange);stroke-width:2;fill:none;stroke-dasharray:500;stroke-dashoffset:500;transition:stroke-dashoffset 1s ease}
+.fa-mini-line.show{stroke-dashoffset:0}
+.fa-mini-bar{fill:var(--blue);opacity:0;transition:opacity .4s}
+.fa-mini-bar.show{opacity:.85}
+.fa-mini-scatter{fill:var(--purple);opacity:0;transition:opacity .4s}
+.fa-mini-scatter.show{opacity:.8}
+.fa-callout{position:absolute;background:var(--navy-dark);color:#fff;padding:.35rem .65rem;border-radius:6px;font-size:.65rem;font-weight:700;opacity:0;transition:opacity .4s;white-space:nowrap;pointer-events:none}
+.fa-callout.show{opacity:1}
+.fa-callout::after{content:'';position:absolute;border:5px solid transparent}
+.fa-callout.top::after{bottom:-9px;left:50%;transform:translateX(-50%);border-top-color:var(--navy-dark)}
+
+/* ─── LESSON 2: Subplots ─── */
+.sub-grid{display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,140px);gap:.8rem;width:480px;max-width:100%;padding:1rem;background:#fff;border:2px solid var(--text-muted);border-radius:6px}
+.sub-cell{background:var(--bg-light);border:1.5px solid var(--border);border-radius:6px;position:relative;display:flex;align-items:center;justify-content:center;transition:all .5s;overflow:hidden;padding:6px}
+.sub-cell.placeholder{color:var(--text-muted);font-size:.75rem;font-weight:600}
+.sub-cell.active{border-color:var(--orange);box-shadow:0 0 0 3px var(--orange-glow);transform:scale(1.02)}
+.sub-cell-title{position:absolute;top:4px;left:6px;font-size:.62rem;font-weight:700;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.05em;opacity:0;transition:opacity .3s}
+.sub-cell-title.show{opacity:1}
+.sub-cell svg{width:100%;height:100%}
+
+/* ─── LESSON 3: Annotations ─── */
+.anno-chart{width:560px;max-width:100%;background:#fff;border:1.5px solid var(--border);border-radius:6px;padding:1.2rem 1.4rem 1.4rem;position:relative;box-shadow:0 4px 16px rgba(0,0,0,0.04)}
+.anno-title{font-family:'DM Serif Display',serif;font-size:1.05rem;color:var(--navy);margin-bottom:.3rem;opacity:0;transition:opacity .4s}
+.anno-title.show{opacity:1}
+.anno-sub{font-size:.72rem;color:var(--text-muted);margin-bottom:1rem;opacity:0;transition:opacity .4s}
+.anno-sub.show{opacity:1}
+.anno-svg{width:100%;height:200px;display:block}
+.anno-line{stroke:var(--blue);stroke-width:2.5;fill:none;stroke-dasharray:600;stroke-dashoffset:600;transition:stroke-dashoffset 1s ease}
+.anno-line.show{stroke-dashoffset:0}
+.anno-area{fill:var(--blue);opacity:0;transition:opacity .4s}
+.anno-area.show{opacity:.12}
+.anno-dot{fill:var(--orange);opacity:0;transition:opacity .3s,r .3s}
+.anno-dot.show{opacity:1}
+.anno-arrow-line{stroke:var(--navy);stroke-width:1.5;fill:none;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .5s ease}
+.anno-arrow-line.show{stroke-dashoffset:0}
+.anno-text{font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:700;fill:var(--navy);opacity:0;transition:opacity .4s}
+.anno-text.show{opacity:1}
+.anno-text.sec{font-weight:500;fill:var(--text-secondary);font-size:10px}
+.anno-hl-rect{fill:var(--yellow);opacity:0;transition:opacity .4s}
+.anno-hl-rect.show{opacity:.25}
+.anno-axis-text{font-size:9px;fill:var(--text-muted);font-family:'JetBrains Mono',monospace}
+.anno-grid-line{stroke:var(--border);stroke-width:1;stroke-dasharray:2,3}
+
+/* ─── LESSON 4: Professional Formatting ─── */
+.fmt-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;width:100%;align-items:start}
+.fmt-card{background:#fff;border:1.5px solid var(--border);border-radius:8px;padding:1rem;transition:all .4s}
+.fmt-card.before{border-color:var(--red-light)}
+.fmt-card.after{border-color:var(--green-light)}
+.fmt-card-label{display:inline-flex;align-items:center;gap:.4rem;padding:.3rem .7rem;border-radius:50px;font-size:.65rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.6rem}
+.fmt-card.before .fmt-card-label{background:var(--red-light);color:var(--red)}
+.fmt-card.after .fmt-card-label{background:var(--green-light);color:var(--green)}
+.fmt-chart{width:100%;height:200px;border:1px solid var(--border);border-radius:4px;position:relative;overflow:hidden;padding:8px;background:#fff}
+.fmt-chart.styled{padding:14px 14px 28px 36px}
+.fmt-title{font-family:'DM Serif Display',serif;font-size:.92rem;color:var(--navy);margin-bottom:.2rem;opacity:0;transition:opacity .5s}
+.fmt-title.show{opacity:1}
+.fmt-subtitle{font-size:.65rem;color:var(--text-muted);margin-bottom:.4rem;opacity:0;transition:opacity .5s}
+.fmt-subtitle.show{opacity:1}
+.fmt-checklist{margin-top:.8rem;display:flex;flex-direction:column;gap:.35rem}
+.fmt-check{display:flex;align-items:center;gap:.5rem;font-size:.78rem;color:var(--text-secondary);transition:all .3s;opacity:.4}
+.fmt-check.done{opacity:1;color:var(--green);font-weight:600}
+.fmt-check .box{width:16px;height:16px;border-radius:4px;border:1.5px solid var(--border);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .3s}
+.fmt-check.done .box{background:var(--green);border-color:var(--green);color:#fff;font-size:.65rem;font-weight:800}
+.fmt-check.done .box::after{content:'✓'}
+
+/* ─── LESSON 5: Saving Print Quality ─── */
+.save-wrap{width:100%;display:flex;flex-direction:column;align-items:center;gap:1.2rem}
+.save-canvas{display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap;justify-content:center}
+.save-img-card{background:#fff;border:1.5px solid var(--border);border-radius:6px;padding:1rem;width:200px;text-align:center;transition:all .4s;position:relative}
+.save-img-card.active{border-color:var(--orange);box-shadow:0 8px 20px rgba(232,122,46,0.15)}
+.save-img-preview{width:100%;height:130px;background:linear-gradient(135deg,var(--bg-light),#fff);border-radius:4px;margin-bottom:.6rem;position:relative;overflow:hidden;border:1px solid var(--border)}
+.save-pixel{position:absolute;background:var(--orange);border-radius:1px}
+.save-img-name{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--navy);font-weight:700;margin-bottom:.2rem}
+.save-img-meta{font-size:.7rem;color:var(--text-muted)}
+.save-img-badge{position:absolute;top:6px;right:6px;padding:.18rem .45rem;border-radius:50px;font-size:.6rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.save-img-badge.low{background:var(--red-light);color:var(--red)}
+.save-img-badge.hi{background:var(--green-light);color:var(--green)}
+.save-table{width:100%;max-width:560px;display:grid;grid-template-columns:auto 1fr auto;gap:.5rem 1rem;background:#fff;border:1px solid var(--border);border-radius:8px;padding:1rem;font-size:.85rem;align-items:center}
+.save-table .h{font-size:.7rem;font-weight:800;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em}
+.save-table .fmt{font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--orange-dark);background:var(--orange-glow);padding:.2rem .5rem;border-radius:4px;justify-self:start}
+.save-table .desc{color:var(--text-primary)}
+.save-table .use{font-size:.72rem;color:var(--text-secondary);font-style:italic;justify-self:end}
+
+.code-block{background:#1a1b2e;border-radius:var(--radius);padding:1.4rem 1.5rem;font-family:'JetBrains Mono',monospace;font-size:.85rem;line-height:1.7;color:#E8E8F0;overflow-x:auto;position:relative;margin-bottom:1rem}
+.code-header{display:flex;align-items:center;gap:.5rem;margin-bottom:1rem;padding-bottom:.8rem;border-bottom:1px solid rgba(255,255,255,0.08)}
+.code-dot{width:11px;height:11px;border-radius:50%}.code-dot.r{background:#FF5F57}.code-dot.y{background:#FEBC2E}.code-dot.g{background:#28C840}
+.code-filename{margin-left:.6rem;font-size:.72rem;color:rgba(255,255,255,0.5);font-family:'JetBrains Mono',monospace}
+.code-keyword{color:#FF7B72}.code-string{color:#A5D6FF}.code-num{color:#79C0FF}.code-fn{color:#D2A8FF}.code-comment{color:#8B949E;font-style:italic}.code-var{color:#79C0FF}.code-builtin{color:#FFA657}
+
+.output-block{background:#0d1117;border-radius:var(--radius);padding:1.2rem 1.5rem;font-family:'JetBrains Mono',monospace;font-size:.82rem;color:#7EE787;border:1px solid rgba(126,231,135,0.2);position:relative;overflow-x:auto;white-space:pre}
+.output-label{font-size:.65rem;color:var(--text-muted);font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem;display:flex;align-items:center;gap:.4rem}
+.output-label::before{content:'▶';color:var(--green);font-size:.6rem}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1rem}
+
+.takeaway{background:linear-gradient(135deg,var(--navy-dark),var(--navy));color:#fff;border-radius:var(--radius);padding:1.5rem 1.8rem;margin-top:1.5rem;position:relative;overflow:hidden}
+.takeaway::before{content:'';position:absolute;top:-30px;right:-30px;width:120px;height:120px;border-radius:50%;background:rgba(232,122,46,0.15)}
+.takeaway-label{font-size:.7rem;font-weight:800;color:var(--orange-light);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem;position:relative}
+.takeaway-text{font-size:.95rem;line-height:1.6;color:rgba(255,255,255,0.95);position:relative}
+.takeaway-text strong{color:var(--orange-light)}
+
+footer{background:var(--navy-dark);color:#fff;padding:3rem 2rem;text-align:center}
+.footer-inner{max-width:800px;margin:0 auto}
+.footer-title{font-family:'DM Serif Display',serif;font-size:1.5rem;margin-bottom:.5rem}
+.footer-title em{color:var(--orange);font-style:normal}
+.footer-sub{color:rgba(255,255,255,0.6);font-size:.9rem;line-height:1.6;margin-bottom:1.5rem}
+.footer-nav{display:flex;justify-content:center;gap:.6rem;flex-wrap:wrap}
+.footer-nav a{padding:.5rem 1.1rem;background:rgba(255,255,255,0.06);color:#fff;text-decoration:none;border-radius:8px;font-size:.82rem;font-weight:500;transition:all .2s;border:1px solid rgba(255,255,255,0.08)}
+.footer-nav a:hover{background:var(--orange);border-color:var(--orange);transform:translateY(-2px)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(0.9)}}
+@keyframes fillPop{0%{transform:scale(0.7);opacity:0}60%{transform:scale(1.05)}100%{transform:scale(1);opacity:1}}
+
+@media(max-width:760px){
+  .topbar{padding:0 1rem;height:60px}
+  .topbar-logo{height:40px}
+  .topbar-title{font-size:.95rem}
+  .hero{padding:2.5rem 1.2rem 2rem}
+  .lesson{padding:2.5rem 1.2rem}
+  .lesson-header{flex-direction:column;gap:1rem}
+  .lesson-num{width:52px;height:52px;font-size:1.5rem}
+  .viz-container{padding:1.2rem}
+  .stage{padding:1rem;min-height:300px}
+  .two-col{grid-template-columns:1fr}
+  .fmt-grid{grid-template-columns:1fr}
+  .fa-figure{width:100%;height:280px}
+  .sub-grid{width:100%;grid-template-rows:repeat(2,110px)}
+}
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="topbar-left">
+    <div class="topbar-title-wrap">
+      <span class="topbar-eyebrow">Lesson 05</span>
+      <span class="topbar-title">Matplotlib Fundamentals</span>
+    </div>
+  </div>
+  <img src="hero.svg" alt="MokshPath" class="topbar-logo">
+</nav>
+
+<section class="hero">
+  <div class="hero-shape hero-shape-1"></div>
+  <div class="hero-shape hero-shape-2"></div>
+  <div class="hero-inner">
+    <div class="hero-badge"><span class="dot"></span><span>Module 05 · Visualisation Toolkit</span></div>
+    <h1>From scribble to <em>publication-grade</em> charts</h1>
+    <p class="hero-sub">Matplotlib is the bedrock of every Python chart you've seen in a research paper, an annual report, or a newspaper data story. Master its grammar — Figures, Axes, ticks, annotations, DPI — and you can produce any chart you can imagine.</p>
+    <div class="topic-pills">
+      <a class="topic-pill" href="#l1"><span class="num">1</span>Figure & Axes</a>
+      <a class="topic-pill" href="#l2"><span class="num">2</span>Subplots</a>
+      <a class="topic-pill" href="#l3"><span class="num">3</span>Annotations</a>
+      <a class="topic-pill" href="#l4"><span class="num">4</span>Pro formatting</a>
+      <a class="topic-pill" href="#l5"><span class="num">5</span>Print quality</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ LESSON 1: Figure & Axes ════════════════════ -->
+<section id="l1" class="lesson">
+  <div class="lesson-inner">
+    <div class="lesson-header">
+      <div class="lesson-num">1</div>
+      <div class="lesson-header-text">
+        <div class="lesson-eyebrow">The mental model</div>
+        <h2 class="lesson-title">Figure & Axes — the two objects that run everything</h2>
+        <p class="lesson-sub">Every Matplotlib chart, no matter how complex, is made of two things: a <strong>Figure</strong> (the paper you draw on) and one or more <strong>Axes</strong> (each individual chart on that paper). Once this clicks, the API stops feeling random.</p>
+      </div>
+    </div>
+
+    <div class="scenario">
+      <div class="scenario-label">Scenario</div>
+      <div class="scenario-text">You're a BI analyst at <strong>Tata Power</strong>. The CFO wants one dashboard image showing four KPIs together: monthly demand, peak load, outage hours, and revenue. You need a single Figure with four Axes — not four separate images glued in PowerPoint.</div>
+    </div>
+
+    <div class="viz-container">
+      <div class="viz-controls">
+        <div class="viz-title"><span class="viz-title-dot"></span>Building a Figure from scratch</div>
+        <div class="viz-btn-group">
+          <button class="viz-btn" onclick="playFA()">▶ Play</button>
+          <button class="viz-btn secondary" onclick="resetFA()">Reset</button>
+        </div>
+      </div>
+      <div class="steps-indicator" id="faSteps">
+        <div class="step-dot" data-i="0">1 · Empty figure</div>
+        <div class="step-dot" data-i="1">2 · Add Axes</div>
+        <div class="step-dot" data-i="2">3 · Plot data</div>
+        <div class="step-dot" data-i="3">4 · Two axes side-by-side</div>
+      </div>
+      <div class="step-explainer" id="faExplainer">
+        <div class="step-explainer-label">Idea</div>
+        <div class="step-explainer-text">Hit <strong>Play</strong> to build a chart the way Matplotlib actually builds it under the hood.</div>
+      </div>
+      <div class="stage">
+        <div class="fa-wrap">
+          <div class="fa-figure" id="faFigure">
+            <!-- axes added dynamically -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="code-block">
+        <div class="code-header"><span class="code-dot r"></span><span class="code-dot y"></span><span class="code-dot g"></span><span class="code-filename">tata_power_dashboard.py</span></div>
+<span class="code-keyword">import</span> matplotlib.pyplot <span class="code-keyword">as</span> plt
+
+<span class="code-comment"># 1 · Create the Figure (the paper)</span>
+fig = plt.<span class="code-fn">figure</span>(figsize=(<span class="code-num">10</span>, <span class="code-num">6</span>))
+
+<span class="code-comment"># 2 · Add one Axes (the chart area)</span>
+ax = fig.<span class="code-fn">add_subplot</span>(<span class="code-num">1</span>, <span class="code-num">1</span>, <span class="code-num">1</span>)
+
+<span class="code-comment"># 3 · Plot data onto that Axes</span>
+ax.<span class="code-fn">plot</span>(months, demand_mw, color=<span class="code-string">"#E87A2E"</span>)
+ax.<span class="code-fn">set_title</span>(<span class="code-string">"Monthly demand — Maharashtra grid"</span>)
+ax.<span class="code-fn">set_ylabel</span>(<span class="code-string">"MW"</span>)
+      </div>
+      <div class="code-block">
+        <div class="code-header"><span class="code-dot r"></span><span class="code-dot y"></span><span class="code-dot g"></span><span class="code-filename">shortcut.py</span></div>
+<span class="code-comment"># Same thing, one-liner shortcut</span>
+fig, ax = plt.<span class="code-fn">subplots</span>(figsize=(<span class="code-num">10</span>, <span class="code-num">6</span>))
+
+<span class="code-comment"># Two charts in one row</span>
+fig, (ax1, ax2) = plt.<span class="code-fn">subplots</span>(
+    <span class="code-num">1</span>, <span class="code-num">2</span>, figsize=(<span class="code-num">12</span>, <span class="code-num">5</span>)
+)
+ax1.<span class="code-fn">plot</span>(demand)
+ax2.<span class="code-fn">bar</span>(regions, outages)
+      </div>
+    </div>
+
+    <div class="takeaway">
+      <div class="takeaway-label">Remember</div>
+      <div class="takeaway-text"><strong>Figure</strong> = the whole image you'll save to disk. <strong>Axes</strong> = each individual chart inside it. When you call <code style="font-family:'JetBrains Mono',monospace;background:rgba(255,255,255,0.1);padding:.1rem .4rem;border-radius:4px">ax.plot(...)</code> you're drawing on one Axes — not on the Figure. This distinction makes everything else (legends, titles, saving) click.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ LESSON 2: Subplots ════════════════════ -->
+<section id="l2" class="lesson">
+  <div class="lesson-inner">
+    <div class="lesson-header">
+      <div class="lesson-num">2</div>
+      <div class="lesson-header-text">
+        <div class="lesson-eyebrow">Multiple charts in one image</div>
+        <h2 class="lesson-title">Subplots — grid layouts for dashboards</h2>
+        <p class="lesson-sub">Real dashboards almost never have one chart. <code>plt.subplots(rows, cols)</code> hands you a Figure and a grid of Axes you can index like a list. Watch a 2×2 dashboard build itself, panel by panel.</p>
+      </div>
+    </div>
+
+    <div class="scenario">
+      <div class="scenario-label">Scenario</div>
+      <div class="scenario-text"><strong>Reliance Retail</strong> ops team wants a weekly health snapshot: revenue trend (top-left), top categories bar (top-right), basket-size histogram (bottom-left), price-vs-units scatter (bottom-right) — one PNG, four panels.</div>
+    </div>
+
+    <div class="viz-container">
+      <div class="viz-controls">
+        <div class="viz-title"><span class="viz-title-dot"></span>Filling a 2×2 subplot grid</div>
+        <div class="viz-btn-group">
+          <button class="viz-btn" onclick="playSub()">▶ Play</button>
+          <button class="viz-btn secondary" onclick="resetSub()">Reset</button>
+        </div>
+      </div>
+      <div class="steps-indicator" id="subSteps">
+        <div class="step-dot" data-i="0">1 · Create grid</div>
+        <div class="step-dot" data-i="1">2 · axes[0,0] line</div>
+        <div class="step-dot" data-i="2">3 · axes[0,1] bars</div>
+        <div class="step-dot" data-i="3">4 · axes[1,0] hist</div>
+        <div class="step-dot" data-i="4">5 · axes[1,1] scatter</div>
+      </div>
+      <div class="step-explainer" id="subExplainer">
+        <div class="step-explainer-label">Idea</div>
+        <div class="step-explainer-text">Press <strong>Play</strong> to watch each cell of a 2×2 grid get filled with a different chart type.</div>
+      </div>
+      <div class="stage">
+        <div class="sub-grid" id="subGrid">
+          <div class="sub-cell placeholder" data-i="0">[0, 0]<div class="sub-cell-title" data-i="0">Revenue trend</div><svg viewBox="0 0 200 100" preserveAspectRatio="none"><polyline class="sub-line" data-i="0" fill="none" stroke="#E87A2E" stroke-width="2.5" points="10,80 35,70 60,75 85,55 110,45 135,30 160,35 185,18" style="stroke-dasharray:300;stroke-dashoffset:300;transition:stroke-dashoffset 1s ease"></polyline></svg></div>
+          <div class="sub-cell placeholder" data-i="1">[0, 1]<div class="sub-cell-title" data-i="1">Top categories</div><svg viewBox="0 0 200 100" preserveAspectRatio="none"><rect class="sub-bar" data-i="1" x="15" y="20" width="22" height="70" fill="#4285F4" style="opacity:0;transition:opacity .4s"></rect><rect class="sub-bar" data-i="1" x="50" y="35" width="22" height="55" fill="#4285F4" style="opacity:0;transition:opacity .4s .1s"></rect><rect class="sub-bar" data-i="1" x="85" y="48" width="22" height="42" fill="#4285F4" style="opacity:0;transition:opacity .4s .2s"></rect><rect class="sub-bar" data-i="1" x="120" y="55" width="22" height="35" fill="#4285F4" style="opacity:0;transition:opacity .4s .3s"></rect><rect class="sub-bar" data-i="1" x="155" y="65" width="22" height="25" fill="#4285F4" style="opacity:0;transition:opacity .4s .4s"></rect></svg></div>
+          <div class="sub-cell placeholder" data-i="2">[1, 0]<div class="sub-cell-title" data-i="2">Basket size dist.</div><svg viewBox="0 0 200 100" preserveAspectRatio="none"><rect class="sub-hist" data-i="2" x="15" y="65" width="18" height="25" fill="#7E57C2" style="opacity:0;transition:opacity .3s"></rect><rect class="sub-hist" data-i="2" x="36" y="40" width="18" height="50" fill="#7E57C2" style="opacity:0;transition:opacity .3s .08s"></rect><rect class="sub-hist" data-i="2" x="57" y="20" width="18" height="70" fill="#7E57C2" style="opacity:0;transition:opacity .3s .16s"></rect><rect class="sub-hist" data-i="2" x="78" y="30" width="18" height="60" fill="#7E57C2" style="opacity:0;transition:opacity .3s .24s"></rect><rect class="sub-hist" data-i="2" x="99" y="50" width="18" height="40" fill="#7E57C2" style="opacity:0;transition:opacity .3s .32s"></rect><rect class="sub-hist" data-i="2" x="120" y="60" width="18" height="30" fill="#7E57C2" style="opacity:0;transition:opacity .3s .40s"></rect><rect class="sub-hist" data-i="2" x="141" y="72" width="18" height="18" fill="#7E57C2" style="opacity:0;transition:opacity .3s .48s"></rect><rect class="sub-hist" data-i="2" x="162" y="80" width="18" height="10" fill="#7E57C2" style="opacity:0;transition:opacity .3s .56s"></rect></svg></div>
+          <div class="sub-cell placeholder" data-i="3">[1, 1]<div class="sub-cell-title" data-i="3">Price vs units</div><svg viewBox="0 0 200 100" preserveAspectRatio="none"><circle class="sub-scat" data-i="3" cx="20" cy="80" r="3" fill="#4CAF50" style="opacity:0;transition:opacity .25s"></circle><circle class="sub-scat" data-i="3" cx="35" cy="72" r="3" fill="#4CAF50" style="opacity:0;transition:opacity .25s .05s"></circle><circle class="sub-scat" data-i="3" cx="50" cy="65" r="3" fill="#4CAF50" style="opacity:0;transition:opacity .25s .1s"></circle><circle class="sub-scat" data-i="3" cx="65" cy="58" r="3" fill="#4CAF50" style="opacity:0;transition:opacity .25s .15s"></circle><circle class="sub-scat" data-i="3" cx="80" cy="52" r="3" fill="#4CAF50" style="opacity:0;transition:opacity .25s .2s"></circle><circle class="sub-scat" data-i="3" cx="95" cy="45" r="3" fill="#4CAF50" style="opacity:0;transition:opacity .25s .25s"></circle><circle class="sub-scat" data-i="3" cx="110" cy="38" r="3" fill="#4CAF50" style="opacity:0;transition:opacity .25s .3s"></circle><circle class="sub-scat" data-i="3" cx="125" cy="32" r="3" fill="#4CAF50" style="opacity:0;transition:opacity .25s .35s"></circle><circle class="sub-scat" data-i="3" cx="140" cy="28" r="3" fill="#4CAF50" style="opacity:0;transition:opacity .25s .4s"></circle><circle class="sub-scat" data-i="3" cx="155" cy="22" r="3" fill="#4CAF50" style="opacity:0;transition:opacity .25s .45s"></circle><circle class="sub-scat" data-i="3" cx="170" cy="18" r="3" fill="#4CAF50" style="opacity:0;transition:opacity .25s .5s"></circle><circle class="sub-scat" data-i="3" cx="180" cy="14" r="3" fill="#4CAF50" style="opacity:0;transition:opacity .25s .55s"></circle></svg></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header"><span class="code-dot r"></span><span class="code-dot y"></span><span class="code-dot g"></span><span class="code-filename">reliance_dashboard.py</span></div>
+fig, axes = plt.<span class="code-fn">subplots</span>(<span class="code-num">2</span>, <span class="code-num">2</span>, figsize=(<span class="code-num">12</span>, <span class="code-num">8</span>))   <span class="code-comment"># 2 rows × 2 cols → axes is a 2D array</span>
+
+axes[<span class="code-num">0</span>, <span class="code-num">0</span>].<span class="code-fn">plot</span>(weeks, revenue, color=<span class="code-string">"#E87A2E"</span>)
+axes[<span class="code-num">0</span>, <span class="code-num">0</span>].<span class="code-fn">set_title</span>(<span class="code-string">"Revenue trend"</span>)
+
+axes[<span class="code-num">0</span>, <span class="code-num">1</span>].<span class="code-fn">bar</span>(categories, sales)
+axes[<span class="code-num">0</span>, <span class="code-num">1</span>].<span class="code-fn">set_title</span>(<span class="code-string">"Top categories"</span>)
+
+axes[<span class="code-num">1</span>, <span class="code-num">0</span>].<span class="code-fn">hist</span>(basket_size, bins=<span class="code-num">20</span>, color=<span class="code-string">"#7E57C2"</span>)
+axes[<span class="code-num">1</span>, <span class="code-num">0</span>].<span class="code-fn">set_title</span>(<span class="code-string">"Basket size distribution"</span>)
+
+axes[<span class="code-num">1</span>, <span class="code-num">1</span>].<span class="code-fn">scatter</span>(price, units, color=<span class="code-string">"#4CAF50"</span>, alpha=<span class="code-num">0.6</span>)
+axes[<span class="code-num">1</span>, <span class="code-num">1</span>].<span class="code-fn">set_title</span>(<span class="code-string">"Price vs units"</span>)
+
+fig.<span class="code-fn">suptitle</span>(<span class="code-string">"Weekly ops snapshot — Week 32"</span>, fontsize=<span class="code-num">14</span>, fontweight=<span class="code-string">"bold"</span>)
+plt.<span class="code-fn">tight_layout</span>()   <span class="code-comment"># auto-spaces panels so titles don't overlap</span>
+    </div>
+
+    <div class="takeaway">
+      <div class="takeaway-label">Pro tip</div>
+      <div class="takeaway-text">If you have a single row or column, <code style="font-family:'JetBrains Mono',monospace;background:rgba(255,255,255,0.1);padding:.1rem .4rem;border-radius:4px">axes</code> is a <strong>1D array</strong> — index it with <code style="font-family:'JetBrains Mono',monospace;background:rgba(255,255,255,0.1);padding:.1rem .4rem;border-radius:4px">axes[0]</code>. For 2D grids it's <code style="font-family:'JetBrains Mono',monospace;background:rgba(255,255,255,0.1);padding:.1rem .4rem;border-radius:4px">axes[row, col]</code>. Always call <code style="font-family:'JetBrains Mono',monospace;background:rgba(255,255,255,0.1);padding:.1rem .4rem;border-radius:4px">plt.tight_layout()</code> at the end to stop labels overlapping.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ LESSON 3: Annotations ════════════════════ -->
+<section id="l3" class="lesson">
+  <div class="lesson-inner">
+    <div class="lesson-header">
+      <div class="lesson-num">3</div>
+      <div class="lesson-header-text">
+        <div class="lesson-eyebrow">Making charts speak</div>
+        <h2 class="lesson-title">Annotations — arrows, labels, highlights that tell the story</h2>
+        <p class="lesson-sub">A naked chart shows numbers. An annotated chart tells a story. Watch a flat line chart transform into something a CEO can read in 10 seconds, layer by layer.</p>
+      </div>
+    </div>
+
+    <div class="scenario">
+      <div class="scenario-label">Scenario</div>
+      <div class="scenario-text"><strong>Zomato</strong> Q3 deck: daily order volume dropped 18% mid-October. You need one chart that doesn't just show the drop but circles the dip, labels the cause (Diwali holiday), and marks the recovery point. The audience is the board — they read for 8 seconds.</div>
+    </div>
+
+    <div class="viz-container">
+      <div class="viz-controls">
+        <div class="viz-title"><span class="viz-title-dot"></span>Building an annotated chart</div>
+        <div class="viz-btn-group">
+          <button class="viz-btn" onclick="playAnno()">▶ Play</button>
+          <button class="viz-btn secondary" onclick="resetAnno()">Reset</button>
+        </div>
+      </div>
+      <div class="steps-indicator" id="annoSteps">
+        <div class="step-dot" data-i="0">1 · Bare line</div>
+        <div class="step-dot" data-i="1">2 · Title & axes</div>
+        <div class="step-dot" data-i="2">3 · Highlight dip</div>
+        <div class="step-dot" data-i="3">4 · Arrow + label</div>
+        <div class="step-dot" data-i="4">5 · Recovery marker</div>
+      </div>
+      <div class="step-explainer" id="annoExplainer">
+        <div class="step-explainer-label">Idea</div>
+        <div class="step-explainer-text">Press <strong>Play</strong>. Each layer maps to one Matplotlib call (<code>axvspan</code>, <code>annotate</code>, <code>axvline</code>) — watch them stack.</div>
+      </div>
+      <div class="stage">
+        <div class="anno-chart">
+          <div class="anno-title" id="annoTitle">Daily orders — Oct 2024</div>
+          <div class="anno-sub" id="annoSub">Source: internal ops dashboard · Zomato</div>
+          <svg viewBox="0 0 540 200" class="anno-svg" preserveAspectRatio="none" id="annoSvg">
+            <!-- grid lines -->
+            <line class="anno-grid-line" x1="0" y1="40" x2="540" y2="40"></line>
+            <line class="anno-grid-line" x1="0" y1="80" x2="540" y2="80"></line>
+            <line class="anno-grid-line" x1="0" y1="120" x2="540" y2="120"></line>
+            <line class="anno-grid-line" x1="0" y1="160" x2="540" y2="160"></line>
+            <!-- y axis labels -->
+            <text class="anno-axis-text" x="2" y="44">3.5M</text>
+            <text class="anno-axis-text" x="2" y="84">3.0M</text>
+            <text class="anno-axis-text" x="2" y="124">2.5M</text>
+            <text class="anno-axis-text" x="2" y="164">2.0M</text>
+            <!-- highlight rect (Diwali week) -->
+            <rect class="anno-hl-rect" id="annoHl" x="280" y="10" width="80" height="180"></rect>
+            <!-- main line -->
+            <polyline id="annoLine" class="anno-line" points="20,80 60,72 100,78 140,68 180,62 220,68 260,75 300,110 320,140 340,155 360,150 380,135 420,115 460,90 500,72 530,65"></polyline>
+            <!-- area under line -->
+            <polygon id="annoArea" class="anno-area" points="20,80 60,72 100,78 140,68 180,62 220,68 260,75 300,110 320,140 340,155 360,150 380,135 420,115 460,90 500,72 530,65 530,190 20,190"></polygon>
+            <!-- dip dot -->
+            <circle id="annoDipDot" class="anno-dot" cx="340" cy="155" r="6"></circle>
+            <!-- arrow to dip -->
+            <line id="annoArrow" class="anno-arrow-line" x1="400" y1="40" x2="350" y2="148" marker-end="url(#arrh)"></line>
+            <defs><marker id="arrh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#2B2D42"/></marker></defs>
+            <!-- annotation label -->
+            <text id="annoLabel" class="anno-text" x="405" y="35">Diwali holiday: −18%</text>
+            <text id="annoLabel2" class="anno-text sec" x="405" y="48">Oct 28 trough</text>
+            <!-- recovery line -->
+            <line id="annoRecLine" class="anno-arrow-line" x1="460" y1="20" x2="460" y2="190" stroke-dasharray="4,3" style="stroke:#4CAF50;stroke-dashoffset:0"></line>
+            <text id="annoRecLabel" class="anno-text" x="465" y="32" style="fill:#4CAF50">Back to baseline</text>
+            <!-- x axis labels -->
+            <text class="anno-axis-text" x="60" y="198">Oct 1</text>
+            <text class="anno-axis-text" x="180" y="198">Oct 8</text>
+            <text class="anno-axis-text" x="300" y="198">Oct 15</text>
+            <text class="anno-axis-text" x="420" y="198">Oct 22</text>
+            <text class="anno-axis-text" x="500" y="198">Oct 29</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header"><span class="code-dot r"></span><span class="code-dot y"></span><span class="code-dot g"></span><span class="code-filename">zomato_q3_chart.py</span></div>
+fig, ax = plt.<span class="code-fn">subplots</span>(figsize=(<span class="code-num">10</span>, <span class="code-num">5</span>))
+
+ax.<span class="code-fn">plot</span>(dates, orders, color=<span class="code-string">"#4285F4"</span>, linewidth=<span class="code-num">2.5</span>)
+ax.<span class="code-fn">fill_between</span>(dates, orders, alpha=<span class="code-num">0.12</span>, color=<span class="code-string">"#4285F4"</span>)
+
+<span class="code-comment"># 1 · Title & subtitle</span>
+ax.<span class="code-fn">set_title</span>(<span class="code-string">"Daily orders — Oct 2024"</span>, fontsize=<span class="code-num">14</span>, fontweight=<span class="code-string">"bold"</span>, loc=<span class="code-string">"left"</span>)
+ax.<span class="code-fn">text</span>(<span class="code-num">0</span>, <span class="code-num">1.02</span>, <span class="code-string">"Source: internal ops dashboard"</span>, transform=ax.transAxes, color=<span class="code-string">"#999"</span>, fontsize=<span class="code-num">9</span>)
+
+<span class="code-comment"># 2 · Highlight the Diwali week with a translucent band</span>
+ax.<span class="code-fn">axvspan</span>(<span class="code-string">"2024-10-22"</span>, <span class="code-string">"2024-10-28"</span>, color=<span class="code-string">"#F4B400"</span>, alpha=<span class="code-num">0.25</span>)
+
+<span class="code-comment"># 3 · Arrow + text pointing at the trough</span>
+ax.<span class="code-fn">annotate</span>(
+    <span class="code-string">"Diwali holiday: −18%\nOct 28 trough"</span>,
+    xy=(<span class="code-string">"2024-10-28"</span>, <span class="code-num">2_080_000</span>),         <span class="code-comment"># the point being labelled</span>
+    xytext=(<span class="code-string">"2024-10-15"</span>, <span class="code-num">3_400_000</span>),      <span class="code-comment"># where the text sits</span>
+    fontsize=<span class="code-num">10</span>, fontweight=<span class="code-string">"bold"</span>,
+    arrowprops=<span class="code-builtin">dict</span>(arrowstyle=<span class="code-string">"->"</span>, color=<span class="code-string">"#2B2D42"</span>),
+)
+
+<span class="code-comment"># 4 · Vertical line at recovery point</span>
+ax.<span class="code-fn">axvline</span>(<span class="code-string">"2024-10-30"</span>, color=<span class="code-string">"#4CAF50"</span>, linestyle=<span class="code-string">"--"</span>, alpha=<span class="code-num">0.7</span>)
+ax.<span class="code-fn">text</span>(<span class="code-string">"2024-10-30"</span>, <span class="code-num">3_300_000</span>, <span class="code-string">"  Back to baseline"</span>, color=<span class="code-string">"#4CAF50"</span>, fontweight=<span class="code-string">"bold"</span>)
+    </div>
+
+    <div class="takeaway">
+      <div class="takeaway-label">The rule</div>
+      <div class="takeaway-text">A chart should answer "<strong>so what?</strong>" without the viewer asking. Annotations turn data into narrative. Three workhorses cover 90% of cases: <strong>axvspan</strong> (highlight a region), <strong>annotate</strong> (arrow + label to a point), <strong>axvline / axhline</strong> (mark a threshold or event).</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ LESSON 4: Professional Formatting ════════════════════ -->
+<section id="l4" class="lesson">
+  <div class="lesson-inner">
+    <div class="lesson-header">
+      <div class="lesson-num">4</div>
+      <div class="lesson-header-text">
+        <div class="lesson-eyebrow">Default → publication grade</div>
+        <h2 class="lesson-title">Professional formatting — the 8 fixes that change everything</h2>
+        <p class="lesson-sub">Matplotlib's defaults are functional but ugly. Eight small changes turn a chart from "intern's first attempt" into something that belongs in The Economist.</p>
+      </div>
+    </div>
+
+    <div class="scenario">
+      <div class="scenario-label">Scenario</div>
+      <div class="scenario-text">Your chart is going into <strong>HDFC Bank's</strong> annual report — a PDF that 4 million shareholders will read. The default grey-on-grey Matplotlib look won't survive printing. Watch the side-by-side transformation.</div>
+    </div>
+
+    <div class="viz-container">
+      <div class="viz-controls">
+        <div class="viz-title"><span class="viz-title-dot"></span>Before vs After — 8 fixes applied one by one</div>
+        <div class="viz-btn-group">
+          <button class="viz-btn" onclick="playFmt()">▶ Apply fixes</button>
+          <button class="viz-btn secondary" onclick="resetFmt()">Reset</button>
+        </div>
+      </div>
+      <div class="step-explainer" id="fmtExplainer">
+        <div class="step-explainer-label">Watch the right panel</div>
+        <div class="step-explainer-text">Click <strong>Apply fixes</strong> to layer 8 improvements onto a basic chart, one per second. The left panel stays default for comparison.</div>
+      </div>
+      <div class="fmt-grid">
+        <div class="fmt-card before">
+          <div class="fmt-card-label">Default</div>
+          <div class="fmt-chart" id="fmtBefore">
+            <svg viewBox="0 0 280 200" preserveAspectRatio="none" width="100%" height="100%">
+              <rect x="0" y="0" width="280" height="200" fill="#E5E5E5" opacity="0.3"/>
+              <polyline fill="none" stroke="#1f77b4" stroke-width="1.2" points="20,160 50,140 80,120 110,130 140,90 170,75 200,60 230,50 260,30"/>
+              <line x1="20" y1="180" x2="260" y2="180" stroke="#666" stroke-width="0.5"/>
+              <line x1="20" y1="20" x2="20" y2="180" stroke="#666" stroke-width="0.5"/>
+              <text x="140" y="15" text-anchor="middle" font-size="9" fill="#333">Default chart</text>
+              <text x="40" y="195" font-size="7" fill="#666">0</text>
+              <text x="100" y="195" font-size="7" fill="#666">5</text>
+              <text x="160" y="195" font-size="7" fill="#666">10</text>
+              <text x="220" y="195" font-size="7" fill="#666">15</text>
+              <text x="260" y="195" font-size="7" fill="#666">20</text>
+            </svg>
+          </div>
+        </div>
+        <div class="fmt-card after">
+          <div class="fmt-card-label">Polished</div>
+          <div class="fmt-chart styled" id="fmtAfter">
+            <div class="fmt-title" id="fmtTitle">Net interest margin — quarterly</div>
+            <div class="fmt-subtitle" id="fmtSub">FY24 · HDFC Bank · % of avg. earning assets</div>
+            <svg viewBox="0 0 280 160" preserveAspectRatio="none" width="100%" height="78%" id="fmtSvg">
+              <defs><linearGradient id="fmtGrad" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#E87A2E" stop-opacity="0.25"/><stop offset="100%" stop-color="#E87A2E" stop-opacity="0"/></linearGradient></defs>
+              <line class="fmt-grid-l" x1="0" y1="40" x2="280" y2="40" stroke="#EEE" stroke-width="1" opacity="0" style="transition:opacity .4s"></line>
+              <line class="fmt-grid-l" x1="0" y1="80" x2="280" y2="80" stroke="#EEE" stroke-width="1" opacity="0" style="transition:opacity .4s"></line>
+              <line class="fmt-grid-l" x1="0" y1="120" x2="280" y2="120" stroke="#EEE" stroke-width="1" opacity="0" style="transition:opacity .4s"></line>
+              <polygon id="fmtArea" fill="url(#fmtGrad)" points="20,130 50,115 80,100 110,108 140,75 170,62 200,50 230,42 260,25 260,150 20,150" opacity="0" style="transition:opacity .5s"></polygon>
+              <polyline id="fmtLine" fill="none" stroke="#E87A2E" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="20,130 50,115 80,100 110,108 140,75 170,62 200,50 230,42 260,25" stroke-dasharray="450" stroke-dashoffset="450" style="transition:stroke-dashoffset 1.2s ease"></polyline>
+              <circle id="fmtDotEnd" cx="260" cy="25" r="4" fill="#E87A2E" opacity="0" style="transition:opacity .3s"></circle>
+              <text id="fmtEndLabel" x="245" y="18" font-size="9" font-weight="700" fill="#E87A2E" opacity="0" style="transition:opacity .3s">4.2%</text>
+              <text id="fmtX1" x="22" y="148" font-size="8" fill="#9597A6" font-family="JetBrains Mono" opacity="0" style="transition:opacity .3s">Q1</text>
+              <text id="fmtX2" x="82" y="148" font-size="8" fill="#9597A6" font-family="JetBrains Mono" opacity="0" style="transition:opacity .3s">Q2</text>
+              <text id="fmtX3" x="142" y="148" font-size="8" fill="#9597A6" font-family="JetBrains Mono" opacity="0" style="transition:opacity .3s">Q3</text>
+              <text id="fmtX4" x="202" y="148" font-size="8" fill="#9597A6" font-family="JetBrains Mono" opacity="0" style="transition:opacity .3s">Q4</text>
+            </svg>
+            <div style="font-size:.62rem;color:var(--text-muted);text-align:right;margin-top:.2rem;opacity:0;transition:opacity .4s" id="fmtCredit">Source: investor relations · Q4 FY24</div>
+          </div>
+          <div class="fmt-checklist" id="fmtChecks">
+            <div class="fmt-check" data-i="0"><span class="box"></span>Descriptive title & subtitle</div>
+            <div class="fmt-check" data-i="1"><span class="box"></span>Brand colour, not default blue</div>
+            <div class="fmt-check" data-i="2"><span class="box"></span>Soft grid lines (not heavy)</div>
+            <div class="fmt-check" data-i="3"><span class="box"></span>Remove top & right spines</div>
+            <div class="fmt-check" data-i="4"><span class="box"></span>End-point label + value</div>
+            <div class="fmt-check" data-i="5"><span class="box"></span>Source credit footer</div>
+            <div class="fmt-check" data-i="6"><span class="box"></span>Filled area for emphasis</div>
+            <div class="fmt-check" data-i="7"><span class="box"></span>Readable typeface & sizes</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header"><span class="code-dot r"></span><span class="code-dot y"></span><span class="code-dot g"></span><span class="code-filename">hdfc_polished.py</span></div>
+<span class="code-keyword">import</span> matplotlib.pyplot <span class="code-keyword">as</span> plt
+
+plt.rcParams[<span class="code-string">"font.family"</span>] = <span class="code-string">"DejaVu Sans"</span>      <span class="code-comment"># 8 · readable typeface</span>
+plt.rcParams[<span class="code-string">"axes.titlesize"</span>] = <span class="code-num">14</span>
+
+fig, ax = plt.<span class="code-fn">subplots</span>(figsize=(<span class="code-num">9</span>, <span class="code-num">5</span>))
+
+ax.<span class="code-fn">plot</span>(quarters, nim, color=<span class="code-string">"#E87A2E"</span>, linewidth=<span class="code-num">2.5</span>)               <span class="code-comment"># 2 · brand colour</span>
+ax.<span class="code-fn">fill_between</span>(quarters, nim, alpha=<span class="code-num">0.18</span>, color=<span class="code-string">"#E87A2E"</span>)      <span class="code-comment"># 7 · filled area</span>
+
+ax.<span class="code-fn">set_title</span>(<span class="code-string">"Net interest margin — quarterly"</span>, loc=<span class="code-string">"left"</span>, fontweight=<span class="code-string">"bold"</span>)  <span class="code-comment"># 1</span>
+ax.<span class="code-fn">text</span>(<span class="code-num">0</span>, <span class="code-num">1.04</span>, <span class="code-string">"FY24 · HDFC Bank · % of avg. earning assets"</span>,
+        transform=ax.transAxes, fontsize=<span class="code-num">9</span>, color=<span class="code-string">"#888"</span>)            <span class="code-comment"># 1 subtitle</span>
+
+ax.<span class="code-fn">grid</span>(<span class="code-builtin">True</span>, alpha=<span class="code-num">0.25</span>, linestyle=<span class="code-string">"-"</span>, linewidth=<span class="code-num">0.6</span>)               <span class="code-comment"># 3 · soft grid</span>
+ax.spines[[<span class="code-string">"top"</span>, <span class="code-string">"right"</span>]].<span class="code-fn">set_visible</span>(<span class="code-builtin">False</span>)                       <span class="code-comment"># 4 · remove clutter</span>
+
+ax.<span class="code-fn">annotate</span>(<span class="code-string">f"</span>{nim[<span class="code-num">-1</span>]}<span class="code-string">%"</span>, xy=(quarters[<span class="code-num">-1</span>], nim[<span class="code-num">-1</span>]),
+            xytext=(<span class="code-num">5</span>, <span class="code-num">0</span>), textcoords=<span class="code-string">"offset points"</span>,
+            color=<span class="code-string">"#E87A2E"</span>, fontweight=<span class="code-string">"bold"</span>)                                 <span class="code-comment"># 5 · end label</span>
+
+fig.<span class="code-fn">text</span>(<span class="code-num">0.99</span>, <span class="code-num">0.01</span>, <span class="code-string">"Source: investor relations · Q4 FY24"</span>,
+         ha=<span class="code-string">"right"</span>, fontsize=<span class="code-num">8</span>, color=<span class="code-string">"#999"</span>)                            <span class="code-comment"># 6 · credit</span>
+    </div>
+
+    <div class="takeaway">
+      <div class="takeaway-label">The 80/20 of chart polish</div>
+      <div class="takeaway-text">You don't need 50 tweaks. <strong>Title + subtitle, brand colour, no top/right spines, soft gridlines, end-point label, source credit</strong> — these six fixes alone separate amateur charts from professional ones. Save them in a shared <code style="font-family:'JetBrains Mono',monospace;background:rgba(255,255,255,0.1);padding:.1rem .4rem;border-radius:4px">rcParams</code> block and reuse across every project.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ LESSON 5: Saving Print Quality ════════════════════ -->
+<section id="l5" class="lesson">
+  <div class="lesson-inner">
+    <div class="lesson-header">
+      <div class="lesson-num">5</div>
+      <div class="lesson-header-text">
+        <div class="lesson-eyebrow">Save the right way</div>
+        <h2 class="lesson-title">Print-quality output — DPI, format, and the bbox gotcha</h2>
+        <p class="lesson-sub">A beautiful chart printed at 72 DPI looks like a 2008 PowerPoint. The same chart at 300 DPI in PDF format looks like it belongs in The Lancet. Same code, different export — wildly different result.</p>
+      </div>
+    </div>
+
+    <div class="scenario">
+      <div class="scenario-label">Scenario</div>
+      <div class="scenario-text"><strong>NIPER Mohali</strong> is submitting a research paper to a journal that demands 600 DPI vector artwork. Your manager just sent the same chart at 72 DPI screenshotted from Jupyter. You need to know which format wins where, and why.</div>
+    </div>
+
+    <div class="viz-container">
+      <div class="viz-controls">
+        <div class="viz-title"><span class="viz-title-dot"></span>Same chart, three exports</div>
+        <div class="viz-btn-group">
+          <button class="viz-btn" onclick="playSave()">▶ Show difference</button>
+          <button class="viz-btn secondary" onclick="resetSave()">Reset</button>
+        </div>
+      </div>
+      <div class="step-explainer" id="saveExplainer">
+        <div class="step-explainer-label">Idea</div>
+        <div class="step-explainer-text">Three previews build up at <strong>72 DPI</strong>, <strong>150 DPI</strong>, and <strong>300 DPI</strong>. Watch how pixel density changes what's visible.</div>
+      </div>
+      <div class="stage">
+        <div class="save-wrap">
+          <div class="save-canvas">
+            <div class="save-img-card" id="saveCard0">
+              <div class="save-img-badge low">Screen only</div>
+              <div class="save-img-preview" id="savePrev0"></div>
+              <div class="save-img-name">chart.png</div>
+              <div class="save-img-meta">72 DPI · 580 KB</div>
+            </div>
+            <div class="save-img-card" id="saveCard1">
+              <div class="save-img-badge low">Web · OK</div>
+              <div class="save-img-preview" id="savePrev1"></div>
+              <div class="save-img-name">chart.png</div>
+              <div class="save-img-meta">150 DPI · 1.8 MB</div>
+            </div>
+            <div class="save-img-card" id="saveCard2">
+              <div class="save-img-badge hi">Print ready</div>
+              <div class="save-img-preview" id="savePrev2"></div>
+              <div class="save-img-name">chart.pdf</div>
+              <div class="save-img-meta">vector · 320 KB</div>
+            </div>
+          </div>
+          <div class="save-table">
+            <div class="h">Format</div><div class="h">When to use</div><div class="h">Pros</div>
+            <div class="fmt">.png</div><div class="desc">Slack, web, slides, screenshots</div><div class="use">universal, easy</div>
+            <div class="fmt">.pdf</div><div class="desc">Reports, journals, print</div><div class="use">vector, scales</div>
+            <div class="fmt">.svg</div><div class="desc">Web with zooming, design files</div><div class="use">editable in Figma</div>
+            <div class="fmt">.jpg</div><div class="desc">Almost never for charts</div><div class="use">avoid · lossy</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header"><span class="code-dot r"></span><span class="code-dot y"></span><span class="code-dot g"></span><span class="code-filename">save_for_journal.py</span></div>
+<span class="code-comment"># Screen / Slack — 72-100 DPI is fine</span>
+fig.<span class="code-fn">savefig</span>(<span class="code-string">"chart.png"</span>, dpi=<span class="code-num">100</span>)
+
+<span class="code-comment"># Internal report or PowerPoint — bump to 150-200 DPI</span>
+fig.<span class="code-fn">savefig</span>(<span class="code-string">"chart_deck.png"</span>, dpi=<span class="code-num">200</span>, bbox_inches=<span class="code-string">"tight"</span>)
+
+<span class="code-comment"># Journal / annual report — vector PDF is gold standard (infinite zoom)</span>
+fig.<span class="code-fn">savefig</span>(
+    <span class="code-string">"figure_3.pdf"</span>,
+    bbox_inches=<span class="code-string">"tight"</span>,        <span class="code-comment"># crops away whitespace around the figure</span>
+    pad_inches=<span class="code-num">0.05</span>,             <span class="code-comment"># tiny breathing room</span>
+    facecolor=<span class="code-string">"white"</span>,          <span class="code-comment"># in case rcParams set transparent</span>
+)
+
+<span class="code-comment"># Need raster at print quality? 300 DPI is the standard</span>
+fig.<span class="code-fn">savefig</span>(<span class="code-string">"figure_3.png"</span>, dpi=<span class="code-num">300</span>, bbox_inches=<span class="code-string">"tight"</span>)
+
+<span class="code-comment"># SVG — best for the web because it stays sharp at any zoom level</span>
+fig.<span class="code-fn">savefig</span>(<span class="code-string">"chart.svg"</span>, bbox_inches=<span class="code-string">"tight"</span>)
+    </div>
+
+    <div class="output-block">
+<span class="output-label">file sizes on disk</span>
+chart_72.png   →  84 KB    blurry when zoomed, fine for Slack
+chart_200.png  →  640 KB   clean on PPT/printed at A4
+chart_300.png  →  1.8 MB   journal-ready raster
+figure.pdf     →  18 KB    vector, infinite zoom, tiny file
+chart.svg      →  22 KB    editable, web-friendly
+    </div>
+
+    <div class="takeaway">
+      <div class="takeaway-label">Three rules to remember</div>
+      <div class="takeaway-text"><strong>(1)</strong> For anything that will be printed or zoomed into, use <strong>PDF or SVG</strong> — they're vector, so they scale perfectly. <strong>(2)</strong> If you must use PNG for print, set <code style="font-family:'JetBrains Mono',monospace;background:rgba(255,255,255,0.1);padding:.1rem .4rem;border-radius:4px">dpi=300</code>. <strong>(3)</strong> Always pass <code style="font-family:'JetBrains Mono',monospace;background:rgba(255,255,255,0.1);padding:.1rem .4rem;border-radius:4px">bbox_inches="tight"</code> — without it, you get awkward white margins that break layouts.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-title">Continue your <em>MokshPath</em> journey</div>
+    <div class="footer-sub">You can plot anything now. Next: make it statistical, automated, and narrated.</div>
+    <div class="footer-nav">
+      <a href="01-python-review.html">01 · Python review</a>
+      <a href="02-pandas-essentials.html">02 · Pandas</a>
+      <a href="03-data-cleaning.html">03 · Data cleaning</a>
+      <a href="04-numpy-aggregation.html">04 · NumPy aggregation</a>
+      <a href="06-seaborn-statistical.html">06 · Seaborn →</a>
+      <a href="07-numpy-analysis.html">07 · NumPy analysis</a>
+      <a href="08-automated-reporting.html">08 · Reporting</a>
+      <a href="09-eda-narrative.html">09 · EDA narrative</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+/* ─── LESSON 1: Figure & Axes ─── */
+const faSteps = [
+  {label:'Step 1 · The Figure', text:'<code>fig = plt.figure()</code> creates the empty <strong>canvas</strong>. Nothing on it yet — just a sized rectangle. Think of it like buying a sheet of paper.'},
+  {label:'Step 2 · Add an Axes', text:'<code>fig.add_subplot(1,1,1)</code> drops one chart-area onto the Figure. <strong>1 row × 1 col, position 1</strong>. This is where data actually gets drawn.'},
+  {label:'Step 3 · Draw on the Axes', text:'<code>ax.plot(months, demand)</code> draws onto that Axes. The Figure is still the canvas — you never plot on the Figure, only on its Axes.'},
+  {label:'Step 4 · Two Axes side-by-side', text:'<code>plt.subplots(1, 2)</code> gives you one Figure with two Axes packed in. Different chart on each — same image file when you save.'}
+];
+function setStep(stepsId, explainerId, i, all){
+  const dots = document.querySelectorAll(`#${stepsId} .step-dot`);
+  dots.forEach((d, idx) => {
+    d.classList.toggle('active', idx === i);
+    d.classList.toggle('done', idx < i);
+  });
+  const e = document.getElementById(explainerId);
+  e.innerHTML = `<div class="step-explainer-label">${all[i].label}</div><div class="step-explainer-text">${all[i].text}</div>`;
+}
+
+async function playFA(){
+  resetFA();
+  await sleep(300);
+  const fig = document.getElementById('faFigure');
+
+  setStep('faSteps','faExplainer',0,faSteps);
+  fig.classList.add('show-label');
+  await sleep(1400);
+
+  setStep('faSteps','faExplainer',1,faSteps);
+  const a1 = document.createElement('div');
+  a1.className = 'fa-axes fa-axes-full';
+  a1.innerHTML = '<div style="opacity:0.4">Axes</div>';
+  fig.appendChild(a1);
+  await sleep(50);
+  a1.classList.add('show');
+  await sleep(1400);
+
+  setStep('faSteps','faExplainer',2,faSteps);
+  a1.innerHTML = `<svg viewBox="0 0 100 60" preserveAspectRatio="none" style="width:100%;height:100%;padding:6px"><polyline class="fa-mini-line show" points="5,50 15,45 25,40 35,38 45,30 55,28 65,22 75,18 85,12 95,8" /></svg>`;
+  const line = a1.querySelector('.fa-mini-line');
+  line.style.strokeDashoffset = '500';
+  await sleep(50);
+  line.style.strokeDashoffset = '0';
+  await sleep(1500);
+
+  setStep('faSteps','faExplainer',3,faSteps);
+  a1.remove();
+  const left = document.createElement('div');
+  left.className = 'fa-axes fa-axes-1';
+  left.innerHTML = `<svg viewBox="0 0 100 60" preserveAspectRatio="none" style="width:100%;height:100%;padding:6px"><polyline stroke="#E87A2E" stroke-width="2.5" fill="none" points="5,50 15,42 25,38 35,32 45,28 55,22 65,18 75,14 85,10 95,6"/></svg>`;
+  const right = document.createElement('div');
+  right.className = 'fa-axes fa-axes-2';
+  right.style.height = '76%';
+  right.innerHTML = `<svg viewBox="0 0 100 60" preserveAspectRatio="none" style="width:100%;height:100%;padding:6px"><rect x="5" y="20" width="12" height="38" fill="#4285F4" opacity="0.85"/><rect x="22" y="28" width="12" height="30" fill="#4285F4" opacity="0.85"/><rect x="39" y="34" width="12" height="24" fill="#4285F4" opacity="0.85"/><rect x="56" y="40" width="12" height="18" fill="#4285F4" opacity="0.85"/><rect x="73" y="46" width="12" height="12" fill="#4285F4" opacity="0.85"/></svg>`;
+  fig.appendChild(left);
+  fig.appendChild(right);
+  await sleep(50);
+  left.classList.add('show');
+  await sleep(200);
+  right.classList.add('show');
+  await sleep(500);
+  document.querySelectorAll('#faSteps .step-dot').forEach(d => d.classList.add('done'));
+}
+function resetFA(){
+  const fig = document.getElementById('faFigure');
+  fig.classList.remove('show-label');
+  fig.innerHTML = '';
+  document.querySelectorAll('#faSteps .step-dot').forEach(d => { d.classList.remove('active','done'); });
+  document.getElementById('faExplainer').innerHTML = '<div class="step-explainer-label">Idea</div><div class="step-explainer-text">Hit <strong>Play</strong> to build a chart the way Matplotlib actually builds it under the hood.</div>';
+}
+
+/* ─── LESSON 2: Subplots ─── */
+const subSteps = [
+  {label:'Step 1 · Create the grid', text:'<code>fig, axes = plt.subplots(2, 2)</code> hands you a Figure plus a 2×2 NumPy array of Axes. <strong>axes[0,0]</strong> is top-left, <strong>axes[1,1]</strong> is bottom-right.'},
+  {label:'Step 2 · axes[0, 0] → revenue trend', text:'<code>axes[0,0].plot(...)</code> draws the line chart in the <strong>top-left</strong> cell. The other three remain empty placeholders.'},
+  {label:'Step 3 · axes[0, 1] → top categories', text:'<code>axes[0,1].bar(...)</code> fills the <strong>top-right</strong> cell. Each Axes has its own ticks, title, and limits — independent.'},
+  {label:'Step 4 · axes[1, 0] → basket distribution', text:'<code>axes[1,0].hist(...)</code> draws the histogram in the <strong>bottom-left</strong>. Notice each panel handles a totally different chart type.'},
+  {label:'Step 5 · axes[1, 1] → price vs units', text:'<code>axes[1,1].scatter(...)</code> finishes the dashboard. Call <code>plt.tight_layout()</code> at the end so titles don\'t collide.'}
+];
+async function playSub(){
+  resetSub();
+  await sleep(300);
+  const order = [-1, 0, 1, 2, 3];
+  for(let i = 0; i < 5; i++){
+    setStep('subSteps','subExplainer', i, subSteps);
+    if(i > 0){
+      const target = i - 1;
+      const cell = document.querySelector(`.sub-cell[data-i="${target}"]`);
+      cell.classList.remove('placeholder');
+      cell.querySelector('.sub-cell-title').classList.add('show');
+      cell.classList.add('active');
+      cell.firstChild.textContent = '';
+      if(target === 0){
+        const line = cell.querySelector('.sub-line');
+        line.style.strokeDashoffset = '0';
+      } else if(target === 1){
+        cell.querySelectorAll('.sub-bar').forEach(b => b.style.opacity = '0.9');
+      } else if(target === 2){
+        cell.querySelectorAll('.sub-hist').forEach(b => b.style.opacity = '0.85');
+      } else if(target === 3){
+        cell.querySelectorAll('.sub-scat').forEach(s => s.style.opacity = '1');
+      }
+      await sleep(900);
+      cell.classList.remove('active');
+    }
+    await sleep(700);
+  }
+  document.querySelectorAll('#subSteps .step-dot').forEach(d => d.classList.add('done'));
+}
+function resetSub(){
+  document.querySelectorAll('#subSteps .step-dot').forEach(d => d.classList.remove('active','done'));
+  document.getElementById('subExplainer').innerHTML = '<div class="step-explainer-label">Idea</div><div class="step-explainer-text">Press <strong>Play</strong> to watch each cell of a 2×2 grid get filled with a different chart type.</div>';
+  document.querySelectorAll('.sub-cell').forEach((c, i) => {
+    c.classList.add('placeholder');
+    c.classList.remove('active');
+    c.querySelector('.sub-cell-title').classList.remove('show');
+    c.firstChild.textContent = `[${Math.floor(i/2)}, ${i%2}]`;
+    c.querySelectorAll('.sub-line').forEach(l => l.style.strokeDashoffset = '300');
+    c.querySelectorAll('.sub-bar, .sub-hist, .sub-scat').forEach(el => el.style.opacity = '0');
+  });
+}
+
+/* ─── LESSON 3: Annotations ─── */
+const annoSteps = [
+  {label:'Step 1 · Plot the bare data', text:'Just <code>ax.plot(dates, orders)</code>. No title, no axis labels, no story. The viewer has to work to figure out what they\'re looking at.'},
+  {label:'Step 2 · Title, subtitle, axes', text:'<code>ax.set_title("Daily orders — Oct 2024")</code> plus source text via <code>ax.text(...)</code>. Now the chart names itself.'},
+  {label:'Step 3 · Highlight the dip', text:'<code>ax.axvspan("2024-10-22", "2024-10-28", alpha=0.25)</code> shades the troubled week in soft yellow. The eye is now drawn to the problem.'},
+  {label:'Step 4 · Arrow + label', text:'<code>ax.annotate("Diwali holiday: −18%", xy=trough, xytext=above, arrowprops=...)</code>. The chart is now self-explaining.'},
+  {label:'Step 5 · Recovery marker', text:'<code>ax.axvline("2024-10-30", linestyle="--", color="green")</code> shows when orders returned to baseline. Story complete.'}
+];
+async function playAnno(){
+  resetAnno();
+  await sleep(300);
+
+  setStep('annoSteps','annoExplainer',0,annoSteps);
+  document.getElementById('annoLine').style.strokeDashoffset = '0';
+  document.getElementById('annoArea').classList.add('show');
+  await sleep(1400);
+
+  setStep('annoSteps','annoExplainer',1,annoSteps);
+  document.getElementById('annoTitle').classList.add('show');
+  document.getElementById('annoSub').classList.add('show');
+  await sleep(1300);
+
+  setStep('annoSteps','annoExplainer',2,annoSteps);
+  document.getElementById('annoHl').classList.add('show');
+  await sleep(1300);
+
+  setStep('annoSteps','annoExplainer',3,annoSteps);
+  document.getElementById('annoDipDot').classList.add('show');
+  await sleep(200);
+  document.getElementById('annoArrow').classList.add('show');
+  await sleep(400);
+  document.getElementById('annoLabel').classList.add('show');
+  document.getElementById('annoLabel2').classList.add('show');
+  await sleep(1300);
+
+  setStep('annoSteps','annoExplainer',4,annoSteps);
+  document.getElementById('annoRecLine').classList.add('show');
+  document.getElementById('annoRecLabel').classList.add('show');
+  await sleep(800);
+  document.querySelectorAll('#annoSteps .step-dot').forEach(d => d.classList.add('done'));
+}
+function resetAnno(){
+  document.querySelectorAll('#annoSteps .step-dot').forEach(d => d.classList.remove('active','done'));
+  document.getElementById('annoExplainer').innerHTML = '<div class="step-explainer-label">Idea</div><div class="step-explainer-text">Press <strong>Play</strong>. Each layer maps to one Matplotlib call (<code>axvspan</code>, <code>annotate</code>, <code>axvline</code>) — watch them stack.</div>';
+  document.getElementById('annoLine').style.strokeDashoffset = '600';
+  document.getElementById('annoArea').classList.remove('show');
+  document.getElementById('annoTitle').classList.remove('show');
+  document.getElementById('annoSub').classList.remove('show');
+  document.getElementById('annoHl').classList.remove('show');
+  document.getElementById('annoDipDot').classList.remove('show');
+  document.getElementById('annoArrow').classList.remove('show');
+  document.getElementById('annoLabel').classList.remove('show');
+  document.getElementById('annoLabel2').classList.remove('show');
+  document.getElementById('annoRecLine').classList.remove('show');
+  document.getElementById('annoRecLabel').classList.remove('show');
+}
+
+/* ─── LESSON 4: Pro formatting ─── */
+const fmtFixes = [
+  () => { document.getElementById('fmtTitle').classList.add('show'); document.getElementById('fmtSub').classList.add('show'); },
+  () => { document.getElementById('fmtLine').style.strokeDashoffset = '0'; },
+  () => { document.querySelectorAll('#fmtSvg .fmt-grid-l').forEach(l => l.style.opacity = '1'); },
+  () => { /* spines removed by design — visual cue: chart looks clean */ },
+  () => { document.getElementById('fmtDotEnd').style.opacity = '1'; document.getElementById('fmtEndLabel').style.opacity = '1'; },
+  () => { document.getElementById('fmtCredit').style.opacity = '1'; },
+  () => { document.getElementById('fmtArea').style.opacity = '1'; },
+  () => { ['fmtX1','fmtX2','fmtX3','fmtX4'].forEach(id => document.getElementById(id).style.opacity = '1'); }
+];
+async function playFmt(){
+  resetFmt();
+  await sleep(400);
+  for(let i = 0; i < fmtFixes.length; i++){
+    fmtFixes[i]();
+    document.querySelector(`.fmt-check[data-i="${i}"]`).classList.add('done');
+    await sleep(900);
+  }
+  document.getElementById('fmtExplainer').innerHTML = '<div class="step-explainer-label">Done</div><div class="step-explainer-text">All 8 fixes applied. The right panel is the same data — just styled. Reuse this configuration via <code>plt.rcParams</code>.</div>';
+}
+function resetFmt(){
+  document.getElementById('fmtTitle').classList.remove('show');
+  document.getElementById('fmtSub').classList.remove('show');
+  document.getElementById('fmtLine').style.strokeDashoffset = '450';
+  document.querySelectorAll('#fmtSvg .fmt-grid-l').forEach(l => l.style.opacity = '0');
+  document.getElementById('fmtDotEnd').style.opacity = '0';
+  document.getElementById('fmtEndLabel').style.opacity = '0';
+  document.getElementById('fmtCredit').style.opacity = '0';
+  document.getElementById('fmtArea').style.opacity = '0';
+  ['fmtX1','fmtX2','fmtX3','fmtX4'].forEach(id => document.getElementById(id).style.opacity = '0');
+  document.querySelectorAll('.fmt-check').forEach(c => c.classList.remove('done'));
+  document.getElementById('fmtExplainer').innerHTML = '<div class="step-explainer-label">Watch the right panel</div><div class="step-explainer-text">Click <strong>Apply fixes</strong> to layer 8 improvements onto a basic chart, one per second. The left panel stays default for comparison.</div>';
+}
+
+/* ─── LESSON 5: Saving ─── */
+function makePixels(container, density, label){
+  container.innerHTML = '';
+  const cols = density;
+  const rows = Math.round(density * 0.65);
+  const w = container.offsetWidth || 180;
+  const h = container.offsetHeight || 130;
+  const pw = Math.max(1, Math.floor(w / cols));
+  const ph = Math.max(1, Math.floor(h / rows));
+  for(let r = 0; r < rows; r++){
+    for(let c = 0; c < cols; c++){
+      const onLine = Math.abs((c/cols) * 0.6 + 0.2 - (r/rows)) < 0.05;
+      const onAxis = (r === rows-2) || (c === 1);
+      if(onLine || onAxis){
+        const p = document.createElement('div');
+        p.className = 'save-pixel';
+        p.style.width = pw + 'px';
+        p.style.height = ph + 'px';
+        p.style.left = (c * pw) + 'px';
+        p.style.top = (r * ph) + 'px';
+        p.style.background = onLine ? '#E87A2E' : '#9597A6';
+        container.appendChild(p);
+      }
+    }
+  }
+}
+async function playSave(){
+  resetSave();
+  await sleep(300);
+  for(let i = 0; i < 3; i++){
+    const densities = [12, 28, 80];
+    const card = document.getElementById('saveCard' + i);
+    card.classList.add('active');
+    const prev = document.getElementById('savePrev' + i);
+    makePixels(prev, densities[i]);
+    document.getElementById('saveExplainer').innerHTML = `<div class="step-explainer-label">Preview ${i+1} of 3</div><div class="step-explainer-text">${['72 DPI — pixels are visible. Looks fine on a phone, ugly when printed at A4.','150 DPI — sharper, good for slide decks and internal PDFs.','PDF vector — no pixels at all. Zoom infinitely, file stays tiny.'][i]}</div>`;
+    await sleep(1300);
+    if(i < 2) card.classList.remove('active');
+  }
+  document.getElementById('saveCard0').classList.remove('active');
+  document.getElementById('saveCard1').classList.remove('active');
+  document.getElementById('saveCard2').classList.add('active');
+}
+function resetSave(){
+  [0,1,2].forEach(i => {
+    document.getElementById('saveCard' + i).classList.remove('active');
+    document.getElementById('savePrev' + i).innerHTML = '';
+  });
+  document.getElementById('saveExplainer').innerHTML = '<div class="step-explainer-label">Idea</div><div class="step-explainer-text">Three previews build up at <strong>72 DPI</strong>, <strong>150 DPI</strong>, and <strong>300 DPI</strong>. Watch how pixel density changes what\'s visible.</div>';
+}
+
+/* Auto-play first lesson on load */
+window.addEventListener('load', () => {
+  setTimeout(playFA, 1200);
+});
+</script>
+</body>
+</html>

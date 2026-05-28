@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NumPy for Analysis — MokshPath Learning</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --orange:#E87A2E;--orange-dark:#D06A20;--orange-light:#F5943E;--orange-glow:rgba(232,122,46,0.12);
+  --navy:#2B2D42;--navy-dark:#1A1B2E;
+  --bg:#F3EDE7;--bg-card:#FFFFFF;--bg-light:#F9F5F0;
+  --text-primary:#2B2D42;--text-secondary:#6B6D7B;--text-muted:#9597A6;
+  --border:#E5DDD4;--green:#4CAF50;--green-light:#E8F5E9;--blue:#4285F4;--blue-light:#E3F2FD;--red:#E74C3C;--red-light:#FFEDED;--purple:#7E57C2;--purple-light:#EDE7F6;--teal:#26A69A;--teal-light:#E0F2F1;--yellow:#F4B400;--yellow-light:#FFF4D6;
+  --shadow-sm:0 2px 8px rgba(43,45,66,0.06);--shadow-md:0 8px 24px rgba(43,45,66,0.08);--shadow-lg:0 16px 48px rgba(43,45,66,0.12);
+  --radius:14px;--radius-sm:8px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text-primary);overflow-x:hidden;-webkit-font-smoothing:antialiased;line-height:1.5}
+
+.topbar{background:var(--bg-card);border-bottom:1px solid var(--border);padding:0 2rem;height:72px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:var(--shadow-sm)}
+.topbar-left{display:flex;align-items:center;gap:.8rem}
+.topbar-title-wrap{display:flex;flex-direction:column;line-height:1.2}
+.topbar-eyebrow{font-size:.7rem;font-weight:700;color:var(--orange);letter-spacing:.1em;text-transform:uppercase}
+.topbar-title{font-family:'DM Serif Display',serif;font-size:1.15rem;color:var(--navy)}
+.topbar-logo{height:48px;width:auto}
+
+.hero{padding:4rem 2rem 3rem;position:relative;overflow:hidden;background:linear-gradient(135deg,#FFFAF3 0%,#F3EDE7 100%)}
+.hero-inner{max-width:1160px;margin:0 auto;text-align:center;position:relative;z-index:2}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;padding:.45rem 1.1rem;border-radius:50px;background:var(--orange-glow);color:var(--orange);font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:1.2rem;animation:fadeUp .7s ease}
+.hero-badge .dot{width:7px;height:7px;border-radius:50%;background:var(--orange);animation:pulse 2s infinite}
+.hero h1{font-family:'DM Serif Display',serif;font-size:clamp(2.2rem,4.5vw,3.4rem);line-height:1.13;color:var(--navy);margin-bottom:1rem;animation:fadeUp .7s ease .1s both}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.hero-sub{font-size:1.05rem;color:var(--text-secondary);line-height:1.7;max-width:680px;margin:0 auto 2rem;animation:fadeUp .7s ease .2s both}
+.topic-pills{display:flex;justify-content:center;gap:.6rem;flex-wrap:wrap;animation:fadeUp .7s ease .3s both}
+.topic-pill{padding:.5rem 1.1rem;background:var(--bg-card);border:1.5px solid var(--border);border-radius:50px;font-size:.78rem;font-weight:600;color:var(--text-secondary);text-decoration:none;transition:all .25s;cursor:pointer;display:inline-flex;align-items:center;gap:.4rem}
+.topic-pill:hover{border-color:var(--orange);color:var(--orange);transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.topic-pill .num{width:20px;height:20px;border-radius:50%;background:var(--orange);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700}
+.hero-shape{position:absolute;border-radius:50%;opacity:.4;filter:blur(40px)}
+.hero-shape-1{top:-80px;left:-60px;width:280px;height:280px;background:var(--orange-light)}
+.hero-shape-2{bottom:-80px;right:-60px;width:300px;height:300px;background:#FFDFA8}
+
+.lesson{padding:4rem 2rem;border-bottom:1px solid var(--border)}
+.lesson:nth-child(odd){background:var(--bg-card)}
+.lesson-inner{max-width:1100px;margin:0 auto}
+.lesson-header{margin-bottom:2.5rem;display:flex;gap:1.5rem;align-items:flex-start}
+.lesson-num{width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,var(--orange),var(--orange-light));color:#fff;display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:1.8rem;flex-shrink:0;box-shadow:0 8px 20px rgba(232,122,46,0.25)}
+.lesson-header-text{flex:1}
+.lesson-eyebrow{font-size:.72rem;font-weight:700;color:var(--orange);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.4rem}
+.lesson-title{font-family:'DM Serif Display',serif;font-size:clamp(1.6rem,3vw,2.2rem);color:var(--navy);line-height:1.2;margin-bottom:.6rem}
+.lesson-sub{font-size:.98rem;color:var(--text-secondary);line-height:1.65;max-width:760px}
+
+.scenario{background:var(--bg-light);border-left:4px solid var(--orange);padding:1.2rem 1.5rem;border-radius:0 var(--radius-sm) var(--radius-sm) 0;margin-bottom:2rem}
+.scenario-label{font-size:.68rem;font-weight:800;color:var(--orange);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.35rem;display:flex;align-items:center;gap:.4rem}
+.scenario-label::before{content:'🏢';font-size:.85rem}
+.scenario-text{font-size:.92rem;color:var(--text-primary);line-height:1.6}
+
+.viz-container{background:#FAFAFA;border:1px solid var(--border);border-radius:var(--radius);padding:2rem;margin-bottom:1.5rem;position:relative;overflow:hidden}
+.viz-controls{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;gap:1rem;flex-wrap:wrap}
+.viz-title{font-family:'DM Serif Display',serif;font-size:1.1rem;color:var(--navy);display:flex;align-items:center;gap:.5rem}
+.viz-title-dot{width:8px;height:8px;background:var(--orange);border-radius:50%;animation:pulse 2s infinite}
+.viz-btn{padding:.55rem 1.1rem;border-radius:8px;border:1.5px solid var(--orange);background:var(--orange);color:#fff;font-family:inherit;font-size:.8rem;font-weight:600;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:.4rem}
+.viz-btn:hover{background:var(--orange-dark);transform:translateY(-1px);box-shadow:0 4px 12px rgba(232,122,46,0.3)}
+.viz-btn.secondary{background:transparent;color:var(--orange)}
+.viz-btn.secondary:hover{background:var(--orange-glow);color:var(--orange-dark)}
+.viz-btn-group{display:flex;gap:.4rem;flex-wrap:wrap}
+.viz-btn-mini{padding:.5rem .95rem;border-radius:8px;border:1.5px solid var(--border);background:var(--bg-card);color:var(--text-secondary);font-family:inherit;font-size:.78rem;font-weight:600;cursor:pointer;transition:all .2s}
+.viz-btn-mini:hover{border-color:var(--orange);color:var(--orange)}
+.viz-btn-mini.active{background:var(--orange);color:#fff;border-color:var(--orange)}
+
+.steps-indicator{display:flex;gap:.4rem;margin-bottom:1.2rem;flex-wrap:wrap}
+.step-dot{padding:.35rem .85rem;border-radius:50px;font-size:.7rem;font-weight:600;background:var(--bg-card);border:1.5px solid var(--border);color:var(--text-muted);transition:all .3s}
+.step-dot.active{background:var(--orange);color:#fff;border-color:var(--orange);transform:scale(1.05)}
+.step-dot.done{background:var(--green-light);color:var(--green);border-color:var(--green)}
+
+.step-explainer{background:var(--bg-card);border-radius:var(--radius-sm);padding:1rem 1.2rem;margin-bottom:1.2rem;border:1px solid var(--border);min-height:60px;transition:all .3s}
+.step-explainer-label{font-size:.65rem;font-weight:800;color:var(--orange);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.3rem}
+.step-explainer-text{font-size:.92rem;color:var(--text-primary);line-height:1.55}
+.step-explainer-text code{font-family:'JetBrains Mono',monospace;background:var(--orange-glow);color:var(--orange-dark);padding:.1rem .4rem;border-radius:4px;font-size:.85rem}
+
+.stage{background:#fff;border:1px dashed var(--border);border-radius:var(--radius-sm);min-height:380px;position:relative;overflow:hidden;padding:1.5rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem}
+
+/* ─── LESSON 1: Rolling Windows ─── */
+.roll-wrap{width:100%;max-width:700px;display:flex;flex-direction:column;align-items:center;gap:.8rem}
+.roll-chart{width:100%;height:240px;background:#fff;border:1px solid var(--border);border-radius:6px;padding:1rem;position:relative;box-shadow:0 4px 16px rgba(0,0,0,0.03)}
+.roll-svg{width:100%;height:100%}
+.roll-raw-line{stroke:var(--text-muted);stroke-width:1.5;fill:none;opacity:.5}
+.roll-smooth-line{stroke:var(--orange);stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.roll-window-rect{fill:var(--orange-glow);stroke:var(--orange);stroke-width:1.5;opacity:0;transition:opacity .3s,x .15s linear}
+.roll-window-rect.show{opacity:1}
+.roll-window-pts{opacity:0;transition:opacity .3s}
+.roll-window-pts.show{opacity:1}
+.roll-mean-marker{fill:var(--orange);stroke:#fff;stroke-width:2;opacity:0;transition:opacity .3s,cx .15s linear,cy .15s linear}
+.roll-mean-marker.show{opacity:1}
+.roll-grid-l{stroke:var(--border);stroke-width:1;stroke-dasharray:2,3}
+.roll-axis-text{font-size:9px;fill:var(--text-muted);font-family:'JetBrains Mono',monospace}
+.roll-readout{display:inline-flex;align-items:center;gap:.8rem;background:var(--navy-dark);color:#fff;padding:.5rem 1rem;border-radius:8px;font-family:'JetBrains Mono',monospace;font-size:.78rem;font-weight:700}
+.roll-readout-label{color:var(--orange-light);font-size:.65rem;text-transform:uppercase;letter-spacing:.06em}
+.roll-readout-val{color:#fff}
+.roll-legend{display:flex;gap:1.5rem;font-size:.75rem;color:var(--text-secondary);margin-top:.4rem}
+.roll-legend-item{display:flex;align-items:center;gap:.4rem}
+.roll-legend-line{width:20px;height:2px;border-radius:1px}
+
+/* ─── LESSON 2: Percentiles ─── */
+.pct-wrap{width:100%;max-width:600px;display:flex;flex-direction:column;align-items:center;gap:.6rem}
+.pct-chart{width:100%;height:240px;background:#fff;border:1px solid var(--border);border-radius:6px;padding:1rem;position:relative;box-shadow:0 4px 16px rgba(0,0,0,0.03)}
+.pct-svg{width:100%;height:100%}
+.pct-bar{fill:var(--blue-light);stroke:var(--blue);stroke-width:1.5;opacity:0;transition:opacity .4s}
+.pct-bar.show{opacity:.7}
+.pct-marker{stroke-width:2.5;fill:none;opacity:0;transition:opacity .5s,stroke-width .3s}
+.pct-marker.show{opacity:1}
+.pct-marker-label{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;opacity:0;transition:opacity .4s}
+.pct-marker-label.show{opacity:1}
+.pct-axis-text{font-size:9px;fill:var(--text-muted);font-family:'JetBrains Mono',monospace}
+.pct-q1{stroke:var(--purple)}
+.pct-med{stroke:var(--green)}
+.pct-q3{stroke:var(--purple)}
+.pct-p95{stroke:var(--red);stroke-dasharray:5,3}
+.pct-readouts{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;width:100%;max-width:540px;margin-top:.6rem}
+.pct-rd-card{background:#fff;border:1.5px solid var(--border);border-radius:8px;padding:.6rem .8rem;text-align:center;transition:all .4s;opacity:0;transform:translateY(8px)}
+.pct-rd-card.show{opacity:1;transform:translateY(0)}
+.pct-rd-card.q1{border-color:var(--purple)}
+.pct-rd-card.med{border-color:var(--green)}
+.pct-rd-card.q3{border-color:var(--purple)}
+.pct-rd-card.p95{border-color:var(--red)}
+.pct-rd-label{font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.2rem}
+.pct-rd-card.q1 .pct-rd-label,.pct-rd-card.q3 .pct-rd-label{color:var(--purple)}
+.pct-rd-card.med .pct-rd-label{color:var(--green)}
+.pct-rd-card.p95 .pct-rd-label{color:var(--red)}
+.pct-rd-val{font-family:'JetBrains Mono',monospace;font-size:.95rem;font-weight:700;color:var(--navy)}
+
+/* ─── LESSON 3: Z-scores ─── */
+.zsc-wrap{width:100%;max-width:600px;display:flex;flex-direction:column;align-items:center;gap:.8rem}
+.zsc-chart{width:100%;height:220px;background:#fff;border:1px solid var(--border);border-radius:6px;padding:1rem;position:relative;box-shadow:0 4px 16px rgba(0,0,0,0.03)}
+.zsc-svg{width:100%;height:100%}
+.zsc-bell{stroke:var(--navy);stroke-width:2;fill:none;stroke-dasharray:800;stroke-dashoffset:800;transition:stroke-dashoffset 1.4s ease}
+.zsc-bell.show{stroke-dashoffset:0}
+.zsc-bell-fill-1{fill:var(--green);opacity:0;transition:opacity .5s}
+.zsc-bell-fill-2{fill:var(--yellow);opacity:0;transition:opacity .5s}
+.zsc-bell-fill-3{fill:var(--red);opacity:0;transition:opacity .5s}
+.zsc-bell-fill-1.show{opacity:.2}
+.zsc-bell-fill-2.show{opacity:.25}
+.zsc-bell-fill-3.show{opacity:.3}
+.zsc-sigma-line{stroke-width:1.5;stroke-dasharray:3,3;opacity:0;transition:opacity .4s}
+.zsc-sigma-line.show{opacity:.7}
+.zsc-sigma-label{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;opacity:0;transition:opacity .4s}
+.zsc-sigma-label.show{opacity:1}
+.zsc-axis-text{font-size:9px;fill:var(--text-muted);font-family:'JetBrains Mono',monospace}
+.zsc-value-dot{fill:var(--blue);opacity:0;transition:opacity .4s,cx .8s cubic-bezier(.4,0,.2,1)}
+.zsc-value-dot.show{opacity:1}
+.zsc-value-dot.anomaly{fill:var(--red)}
+.zsc-readout{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;justify-content:center}
+.zsc-rd-card{background:#fff;border:1.5px solid var(--border);border-radius:8px;padding:.55rem .9rem;display:flex;flex-direction:column;align-items:center;min-width:90px;transition:all .4s}
+.zsc-rd-card.danger{border-color:var(--red);background:var(--red-light)}
+.zsc-rd-card.safe{border-color:var(--green);background:var(--green-light)}
+.zsc-rd-lbl{font-size:.62rem;font-weight:800;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em}
+.zsc-rd-card.danger .zsc-rd-lbl{color:var(--red)}
+.zsc-rd-card.safe .zsc-rd-lbl{color:var(--green)}
+.zsc-rd-v{font-family:'JetBrains Mono',monospace;font-size:.95rem;font-weight:700;color:var(--navy);margin-top:.1rem}
+.zsc-formula{background:var(--bg-light);border:1.5px solid var(--border);border-radius:8px;padding:.7rem 1.2rem;font-family:'JetBrains Mono',monospace;font-size:.95rem;color:var(--navy);font-weight:700;display:inline-flex;align-items:center;gap:.4rem}
+.zsc-formula .frac{display:inline-flex;flex-direction:column;align-items:center;line-height:1.1;font-size:.85rem}
+.zsc-formula .frac .top{border-bottom:1.5px solid var(--navy);padding:0 .4rem}
+.zsc-formula .frac .bot{padding:0 .4rem}
+.zsc-formula em{color:var(--orange);font-style:normal}
+
+/* ─── LESSON 4: Correlation Matrix ─── */
+.cm-wrap{width:100%;display:flex;flex-direction:column;align-items:center;gap:1rem}
+.cm-grid-wrap{display:grid;grid-template-columns:auto auto;gap:.4rem;align-items:start}
+.cm-col-labels{grid-column:2;display:grid;grid-template-columns:repeat(5,58px);gap:.2rem;padding-bottom:.2rem}
+.cm-col-labels div{font-size:.62rem;font-weight:700;color:var(--text-secondary);text-align:center;text-transform:uppercase;letter-spacing:.04em}
+.cm-row-labels{grid-row:2;display:grid;grid-template-rows:repeat(5,44px);gap:.2rem;align-self:start;padding-right:.4rem}
+.cm-row-labels div{display:flex;align-items:center;justify-content:flex-end;font-size:.7rem;font-weight:700;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.04em;text-align:right;line-height:1.1}
+.cm-grid{grid-row:2;grid-column:2;display:grid;grid-template-columns:repeat(5,58px);grid-template-rows:repeat(5,44px);gap:.2rem;position:relative}
+.cm-cell{background:var(--bg-light);border-radius:4px;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:.8rem;color:transparent;transition:all .5s;border:1.5px solid transparent;position:relative}
+.cm-cell.computing{border-color:var(--orange);box-shadow:0 0 0 3px var(--orange-glow);z-index:3;transform:scale(1.1)}
+.cm-cell.filled{color:#fff}
+.cm-cell.diag{background:var(--navy);color:#fff !important}
+.cm-asset-line{stroke:var(--orange);stroke-width:1.5;stroke-dasharray:3,2;opacity:0;transition:opacity .3s}
+.cm-asset-line.show{opacity:.6}
+.cm-pair-display{display:flex;gap:1rem;align-items:center;padding:.6rem 1.2rem;background:var(--navy-dark);color:#fff;border-radius:8px;min-height:36px;opacity:0;transition:opacity .3s}
+.cm-pair-display.show{opacity:1}
+.cm-pair-display .lbl{font-size:.65rem;color:var(--orange-light);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.cm-pair-display .val{font-family:'JetBrains Mono',monospace;font-size:.95rem;font-weight:700}
+.cm-legend{display:flex;align-items:center;gap:.8rem}
+.cm-legend-bar{width:200px;height:14px;background:linear-gradient(to right,#1565C0 0%,#E3F2FD 25%,#FFF 50%,#FFE0B2 75%,#E65100 100%);border-radius:7px;border:1px solid var(--border)}
+.cm-legend-label{font-size:.7rem;color:var(--text-muted);font-family:'JetBrains Mono',monospace;font-weight:700}
+
+.code-block{background:#1a1b2e;border-radius:var(--radius);padding:1.4rem 1.5rem;font-family:'JetBrains Mono',monospace;font-size:.85rem;line-height:1.7;color:#E8E8F0;overflow-x:auto;position:relative;margin-bottom:1rem}
+.code-header{display:flex;align-items:center;gap:.5rem;margin-bottom:1rem;padding-bottom:.8rem;border-bottom:1px solid rgba(255,255,255,0.08)}
+.code-dot{width:11px;height:11px;border-radius:50%}.code-dot.r{background:#FF5F57}.code-dot.y{background:#FEBC2E}.code-dot.g{background:#28C840}
+.code-filename{margin-left:.6rem;font-size:.72rem;color:rgba(255,255,255,0.5);font-family:'JetBrains Mono',monospace}
+.code-keyword{color:#FF7B72}.code-string{color:#A5D6FF}.code-num{color:#79C0FF}.code-fn{color:#D2A8FF}.code-comment{color:#8B949E;font-style:italic}.code-var{color:#79C0FF}.code-builtin{color:#FFA657}
+
+.output-block{background:#0d1117;border-radius:var(--radius);padding:1.2rem 1.5rem;font-family:'JetBrains Mono',monospace;font-size:.82rem;color:#7EE787;border:1px solid rgba(126,231,135,0.2);position:relative;overflow-x:auto;white-space:pre}
+.output-label{font-size:.65rem;color:var(--text-muted);font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem;display:flex;align-items:center;gap:.4rem}
+.output-label::before{content:'▶';color:var(--green);font-size:.6rem}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1rem}
+
+.takeaway{background:linear-gradient(135deg,var(--navy-dark),var(--navy));color:#fff;border-radius:var(--radius);padding:1.5rem 1.8rem;margin-top:1.5rem;position:relative;overflow:hidden}
+.takeaway::before{content:'';position:absolute;top:-30px;right:-30px;width:120px;height:120px;border-radius:50%;background:rgba(232,122,46,0.15)}
+.takeaway-label{font-size:.7rem;font-weight:800;color:var(--orange-light);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem;position:relative}
+.takeaway-text{font-size:.95rem;line-height:1.6;color:rgba(255,255,255,0.95);position:relative}
+.takeaway-text strong{color:var(--orange-light)}
+
+footer{background:var(--navy-dark);color:#fff;padding:3rem 2rem;text-align:center}
+.footer-inner{max-width:800px;margin:0 auto}
+.footer-title{font-family:'DM Serif Display',serif;font-size:1.5rem;margin-bottom:.5rem}
+.footer-title em{color:var(--orange);font-style:normal}
+.footer-sub{color:rgba(255,255,255,0.6);font-size:.9rem;line-height:1.6;margin-bottom:1.5rem}
+.footer-nav{display:flex;justify-content:center;gap:.6rem;flex-wrap:wrap}
+.footer-nav a{padding:.5rem 1.1rem;background:rgba(255,255,255,0.06);color:#fff;text-decoration:none;border-radius:8px;font-size:.82rem;font-weight:500;transition:all .2s;border:1px solid rgba(255,255,255,0.08)}
+.footer-nav a:hover{background:var(--orange);border-color:var(--orange);transform:translateY(-2px)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(0.9)}}
+@keyframes fillPop{0%{transform:scale(0.7);opacity:0}60%{transform:scale(1.05)}100%{transform:scale(1);opacity:1}}
+
+@media(max-width:760px){
+  .topbar{padding:0 1rem;height:60px}
+  .topbar-logo{height:40px}
+  .topbar-title{font-size:.95rem}
+  .hero{padding:2.5rem 1.2rem 2rem}
+  .lesson{padding:2.5rem 1.2rem}
+  .lesson-header{flex-direction:column;gap:1rem}
+  .lesson-num{width:52px;height:52px;font-size:1.5rem}
+  .viz-container{padding:1.2rem}
+  .stage{padding:1rem;min-height:300px}
+  .two-col{grid-template-columns:1fr}
+  .pct-readouts{grid-template-columns:repeat(2,1fr)}
+  .cm-grid,.cm-col-labels{grid-template-columns:repeat(5,46px)}
+}
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="topbar-left">
+    <div class="topbar-title-wrap">
+      <span class="topbar-eyebrow">Lesson 07</span>
+      <span class="topbar-title">NumPy for Analysis</span>
+    </div>
+  </div>
+  <img src="hero.svg" alt="MokshPath" class="topbar-logo">
+</nav>
+
+<section class="hero">
+  <div class="hero-shape hero-shape-1"></div>
+  <div class="hero-shape hero-shape-2"></div>
+  <div class="hero-inner">
+    <div class="hero-badge"><span class="dot"></span><span>Module 07 · Quantitative Toolkit</span></div>
+    <h1>Smooth, rank, normalise, <em>correlate</em></h1>
+    <p class="hero-sub">Four NumPy operations turn raw streams of numbers — sensor pings, stock ticks, sales receipts — into signals you can act on. Rolling windows tame noise, percentiles rank, z-scores normalise, and correlation matrices reveal hidden links.</p>
+    <div class="topic-pills">
+      <a class="topic-pill" href="#l1"><span class="num">1</span>Rolling windows</a>
+      <a class="topic-pill" href="#l2"><span class="num">2</span>Percentiles</a>
+      <a class="topic-pill" href="#l3"><span class="num">3</span>Z-scores</a>
+      <a class="topic-pill" href="#l4"><span class="num">4</span>Correlation</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ LESSON 1: Rolling Windows ════════════════════ -->
+<section id="l1" class="lesson">
+  <div class="lesson-inner">
+    <div class="lesson-header">
+      <div class="lesson-num">1</div>
+      <div class="lesson-header-text">
+        <div class="lesson-eyebrow">Smooth the noise, keep the signal</div>
+        <h2 class="lesson-title">Rolling windows — the moving average, visualised</h2>
+        <p class="lesson-sub">Raw sensor data is jittery. Raw price data is jittery. A rolling window slides across the series, averaging the last <em>k</em> values at every step. The output: a clean line that follows the trend without the noise.</p>
+      </div>
+    </div>
+
+    <div class="scenario">
+      <div class="scenario-label">Scenario</div>
+      <div class="scenario-text"><strong>Reliance Industries</strong> Jamnagar refinery: one temperature sensor on a cracking unit reports every minute. Raw readings flicker ±3°C from electrical noise. A 7-minute rolling mean reveals the actual thermal drift — and triggers an alarm if the smooth curve crosses 480°C.</div>
+    </div>
+
+    <div class="viz-container">
+      <div class="viz-controls">
+        <div class="viz-title"><span class="viz-title-dot"></span>7-point window sliding across sensor data</div>
+        <div class="viz-btn-group">
+          <button class="viz-btn" onclick="playRoll()">▶ Play</button>
+          <button class="viz-btn secondary" onclick="resetRoll()">Reset</button>
+        </div>
+      </div>
+      <div class="step-explainer" id="rollExplainer">
+        <div class="step-explainer-label">Idea</div>
+        <div class="step-explainer-text">The grey line is the <strong>raw sensor stream</strong>. Press play — an orange window slides left-to-right. At each position it averages the 7 points inside and plots one smooth-line dot.</div>
+      </div>
+      <div class="stage">
+        <div class="roll-wrap">
+          <div class="roll-readout">
+            <span class="roll-readout-label">Window mean</span>
+            <span class="roll-readout-val" id="rollMeanVal">—</span>
+            <span class="roll-readout-label" style="margin-left:1rem">Position</span>
+            <span class="roll-readout-val" id="rollPos">—</span>
+          </div>
+          <div class="roll-chart">
+            <svg viewBox="0 0 660 220" class="roll-svg" preserveAspectRatio="none" id="rollSvg">
+              <line class="roll-grid-l" x1="40" y1="40" x2="660" y2="40"></line>
+              <line class="roll-grid-l" x1="40" y1="90" x2="660" y2="90"></line>
+              <line class="roll-grid-l" x1="40" y1="140" x2="660" y2="140"></line>
+              <text class="roll-axis-text" x="2" y="44">488°</text>
+              <text class="roll-axis-text" x="2" y="94">478°</text>
+              <text class="roll-axis-text" x="2" y="144">468°</text>
+              <text class="roll-axis-text" x="2" y="194">458°</text>
+              <line x1="40" y1="190" x2="660" y2="190" stroke="#9597A6" stroke-width="1"></line>
+              <line x1="40" y1="10" x2="40" y2="190" stroke="#9597A6" stroke-width="1"></line>
+              <text class="roll-axis-text" x="40" y="206">t=0</text>
+              <text class="roll-axis-text" x="320" y="206">t=30</text>
+              <text class="roll-axis-text" x="630" y="206">t=60</text>
+              <!-- threshold line at 480° -->
+              <line x1="40" y1="80" x2="660" y2="80" stroke="#E74C3C" stroke-width="1.2" stroke-dasharray="4,3" opacity="0.5"/>
+              <text class="roll-axis-text" x="600" y="76" fill="#E74C3C" font-weight="700">alarm 480°</text>
+              <!-- raw line -->
+              <polyline id="rollRaw" class="roll-raw-line" points=""></polyline>
+              <!-- window rect -->
+              <rect id="rollWindow" class="roll-window-rect" x="40" y="10" width="70" height="180" rx="3"></rect>
+              <!-- smooth line (output) -->
+              <polyline id="rollSmooth" class="roll-smooth-line" points=""></polyline>
+              <!-- current mean marker -->
+              <circle id="rollMeanMarker" class="roll-mean-marker" cx="0" cy="0" r="5"></circle>
+            </svg>
+          </div>
+          <div class="roll-legend">
+            <div class="roll-legend-item"><span class="roll-legend-line" style="background:var(--text-muted)"></span>Raw signal (1-min interval)</div>
+            <div class="roll-legend-item"><span class="roll-legend-line" style="background:var(--orange)"></span>7-point rolling mean</div>
+            <div class="roll-legend-item"><span class="roll-legend-line" style="background:var(--red);height:1.5px;border-top:1px dashed var(--red)"></span>Alarm threshold</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header"><span class="code-dot r"></span><span class="code-dot y"></span><span class="code-dot g"></span><span class="code-filename">refinery_sensor.py</span></div>
+<span class="code-keyword">import</span> numpy <span class="code-keyword">as</span> np
+<span class="code-keyword">import</span> pandas <span class="code-keyword">as</span> pd
+
+<span class="code-comment"># Pandas way — cleanest for time series</span>
+df[<span class="code-string">"temp_smooth"</span>] = df[<span class="code-string">"temp_c"</span>].<span class="code-fn">rolling</span>(window=<span class="code-num">7</span>).<span class="code-fn">mean</span>()
+
+<span class="code-comment"># NumPy way using convolution — works on a plain array</span>
+window = <span class="code-num">7</span>
+kernel = np.<span class="code-fn">ones</span>(window) / window               <span class="code-comment"># [1/7, 1/7, ..., 1/7]</span>
+smooth = np.<span class="code-fn">convolve</span>(temps, kernel, mode=<span class="code-string">"valid"</span>)
+
+<span class="code-comment"># Trigger alarm only when SMOOTH crosses 480 — not on a single noisy spike</span>
+alarm = smooth &gt; <span class="code-num">480</span>
+<span class="code-keyword">if</span> alarm.<span class="code-fn">any</span>():
+    <span class="code-fn">page_engineer</span>(<span class="code-string">"thermal drift on cracker 3"</span>)
+    </div>
+
+    <div class="takeaway">
+      <div class="takeaway-label">Window-size trade-off</div>
+      <div class="takeaway-text"><strong>Larger window</strong> = smoother curve, but slower to react to real changes. <strong>Smaller window</strong> = quicker reaction, but noisier output. For 1-minute sensors a 5–10 minute window is typical; for daily stock prices use 20 or 50; for monthly sales use 3 or 6.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ LESSON 2: Percentiles ════════════════════ -->
+<section id="l2" class="lesson">
+  <div class="lesson-inner">
+    <div class="lesson-header">
+      <div class="lesson-num">2</div>
+      <div class="lesson-header-text">
+        <div class="lesson-eyebrow">Rank, don't average</div>
+        <h2 class="lesson-title">Percentiles — Q1, median, Q3, P95 and what they reveal</h2>
+        <p class="lesson-sub">The mean lies when there are outliers. <strong>Percentiles</strong> sort the data and report what value sits at each rank. P50 = median. P95 = "this is the threshold 95% of customers stay below." For latency, fraud, returns — percentiles beat means.</p>
+      </div>
+    </div>
+
+    <div class="scenario">
+      <div class="scenario-label">Scenario</div>
+      <div class="scenario-text"><strong>HDFC AMC</strong> equity fund: daily returns for the last 5 years. The mean return is +0.07% (boring). But P5 = −2.1% and P95 = +1.8% — that's your real risk envelope. P99 = −4.5% — that's the once-a-year tail risk to write in the risk disclosure.</div>
+    </div>
+
+    <div class="viz-container">
+      <div class="viz-controls">
+        <div class="viz-title"><span class="viz-title-dot"></span>Daily return distribution with percentile cuts</div>
+        <div class="viz-btn-group">
+          <button class="viz-btn" onclick="playPct()">▶ Compute</button>
+          <button class="viz-btn secondary" onclick="resetPct()">Reset</button>
+        </div>
+      </div>
+      <div class="steps-indicator" id="pctSteps">
+        <div class="step-dot" data-i="0">1 · Sort all values</div>
+        <div class="step-dot" data-i="1">2 · Build histogram</div>
+        <div class="step-dot" data-i="2">3 · Q1 (25th)</div>
+        <div class="step-dot" data-i="3">4 · Median (50th)</div>
+        <div class="step-dot" data-i="4">5 · Q3 (75th)</div>
+        <div class="step-dot" data-i="5">6 · P95</div>
+      </div>
+      <div class="step-explainer" id="pctExplainer">
+        <div class="step-explainer-label">Idea</div>
+        <div class="step-explainer-text">Press play. NumPy first builds a histogram of daily returns. Then four vertical cuts appear at the 25th, 50th, 75th, and 95th percentile positions.</div>
+      </div>
+      <div class="stage">
+        <div class="pct-wrap">
+          <div class="pct-chart">
+            <svg viewBox="0 0 540 220" class="pct-svg" preserveAspectRatio="none" id="pctSvg">
+              <line class="roll-grid-l" x1="20" y1="50" x2="540" y2="50"></line>
+              <line class="roll-grid-l" x1="20" y1="110" x2="540" y2="110"></line>
+              <line class="roll-grid-l" x1="20" y1="170" x2="540" y2="170"></line>
+              <line x1="20" y1="190" x2="540" y2="190" stroke="#9597A6" stroke-width="1"></line>
+              <!-- bars container -->
+              <g id="pctBars"></g>
+              <!-- percentile lines -->
+              <line id="pctQ1" class="pct-marker pct-q1" x1="170" y1="10" x2="170" y2="190"></line>
+              <text id="pctQ1Lab" class="pct-marker-label" x="135" y="22" fill="#7E57C2">Q1 −0.65%</text>
+              <line id="pctMed" class="pct-marker pct-med" x1="270" y1="10" x2="270" y2="190"></line>
+              <text id="pctMedLab" class="pct-marker-label" x="240" y="22" fill="#4CAF50">P50 +0.08%</text>
+              <line id="pctQ3" class="pct-marker pct-q3" x1="370" y1="10" x2="370" y2="190"></line>
+              <text id="pctQ3Lab" class="pct-marker-label" x="335" y="22" fill="#7E57C2">Q3 +0.82%</text>
+              <line id="pctP95" class="pct-marker pct-p95" x1="470" y1="10" x2="470" y2="190"></line>
+              <text id="pctP95Lab" class="pct-marker-label" x="435" y="38" fill="#E74C3C">P95 +1.8%</text>
+              <!-- x labels -->
+              <text class="pct-axis-text" x="40" y="206">−3%</text>
+              <text class="pct-axis-text" x="180" y="206">−1%</text>
+              <text class="pct-axis-text" x="280" y="206">0%</text>
+              <text class="pct-axis-text" x="380" y="206">+1%</text>
+              <text class="pct-axis-text" x="500" y="206">+3%</text>
+            </svg>
+          </div>
+          <div class="pct-readouts">
+            <div class="pct-rd-card q1" id="pctRdQ1">
+              <div class="pct-rd-label">P25 · Q1</div>
+              <div class="pct-rd-val">−0.65%</div>
+            </div>
+            <div class="pct-rd-card med" id="pctRdMed">
+              <div class="pct-rd-label">P50 · Median</div>
+              <div class="pct-rd-val">+0.08%</div>
+            </div>
+            <div class="pct-rd-card q3" id="pctRdQ3">
+              <div class="pct-rd-label">P75 · Q3</div>
+              <div class="pct-rd-val">+0.82%</div>
+            </div>
+            <div class="pct-rd-card p95" id="pctRdP95">
+              <div class="pct-rd-label">P95 · Tail</div>
+              <div class="pct-rd-val">+1.80%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="code-block">
+        <div class="code-header"><span class="code-dot r"></span><span class="code-dot y"></span><span class="code-dot g"></span><span class="code-filename">hdfc_amc_returns.py</span></div>
+<span class="code-keyword">import</span> numpy <span class="code-keyword">as</span> np
+
+returns = fund.daily_returns.<span class="code-fn">to_numpy</span>()
+
+<span class="code-comment"># Single percentile</span>
+np.<span class="code-fn">percentile</span>(returns, <span class="code-num">95</span>)        <span class="code-comment"># → +1.80</span>
+
+<span class="code-comment"># Multiple at once</span>
+np.<span class="code-fn">percentile</span>(returns, [<span class="code-num">25</span>, <span class="code-num">50</span>, <span class="code-num">75</span>, <span class="code-num">95</span>])
+<span class="code-comment"># → array([−0.65, 0.08, 0.82, 1.80])</span>
+
+<span class="code-comment"># IQR — middle 50% spread</span>
+q1, q3 = np.<span class="code-fn">percentile</span>(returns, [<span class="code-num">25</span>, <span class="code-num">75</span>])
+iqr = q3 − q1               <span class="code-comment"># → 1.47</span>
+      </div>
+      <div class="code-block">
+        <div class="code-header"><span class="code-dot r"></span><span class="code-dot y"></span><span class="code-dot g"></span><span class="code-filename">why_percentiles.py</span></div>
+<span class="code-comment"># Mean vs percentile in skewed data</span>
+calls = [<span class="code-num">120</span>, <span class="code-num">140</span>, <span class="code-num">155</span>, <span class="code-num">180</span>, <span class="code-num">220</span>, <span class="code-num">8200</span>]
+                              <span class="code-comment"># API latency, one stuck call</span>
+
+np.<span class="code-fn">mean</span>(calls)              <span class="code-comment"># → 1502 ms — alarming, misleading</span>
+np.<span class="code-fn">percentile</span>(calls, <span class="code-num">50</span>)  <span class="code-comment"># → 167 ms  — actual typical</span>
+np.<span class="code-fn">percentile</span>(calls, <span class="code-num">95</span>)  <span class="code-comment"># → 6210 ms — tail you must own</span>
+
+<span class="code-comment"># Use median to describe typical;</span>
+<span class="code-comment"># use P95/P99 to describe worst-case.</span>
+      </div>
+    </div>
+
+    <div class="takeaway">
+      <div class="takeaway-label">When to reach for percentiles</div>
+      <div class="takeaway-text">Any time the distribution is <strong>skewed</strong> or has <strong>outliers</strong> — which is almost always in finance, latency, fraud, returns, and traffic data. SLAs are written in P95/P99, not means. Risk envelopes are written in P5/P95.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ LESSON 3: Z-scores ════════════════════ -->
+<section id="l3" class="lesson">
+  <div class="lesson-inner">
+    <div class="lesson-header">
+      <div class="lesson-num">3</div>
+      <div class="lesson-header-text">
+        <div class="lesson-eyebrow">"How weird is this reading?"</div>
+        <h2 class="lesson-title">Z-scores — normalising values onto one universal ruler</h2>
+        <p class="lesson-sub">A z-score answers: <em>how many standard deviations is this value from the mean?</em> Z = 0 → average. |Z| &gt; 3 → anomaly. The formula is one line; the application is anomaly detection, feature scaling, and grade-curving.</p>
+      </div>
+    </div>
+
+    <div class="scenario">
+      <div class="scenario-label">Scenario</div>
+      <div class="scenario-text"><strong>Maruti Suzuki</strong> Manesar plant: 200 IoT sensors monitor robotic arm vibration. Each sensor has its own normal range. Z-scoring lets you compare them all on one ruler — anything beyond ±3σ pages a maintenance engineer before the arm fails.</div>
+    </div>
+
+    <div class="viz-container">
+      <div class="viz-controls">
+        <div class="viz-title"><span class="viz-title-dot"></span>Anomaly detection on a normal distribution</div>
+        <div class="viz-btn-group">
+          <button class="viz-btn" onclick="playZsc()">▶ Stream readings</button>
+          <button class="viz-btn secondary" onclick="resetZsc()">Reset</button>
+        </div>
+      </div>
+      <div class="step-explainer" id="zscExplainer">
+        <div class="step-explainer-label">Idea</div>
+        <div class="step-explainer-text">Watch sensor readings stream in. Each gets mapped to its z-score position on a bell curve. <strong>Green band</strong> = within 1σ (normal). <strong>Yellow</strong> = 1-2σ (notable). <strong>Red</strong> = beyond 3σ (anomaly → page engineer).</div>
+      </div>
+      <div class="stage">
+        <div class="zsc-wrap">
+          <div class="zsc-formula">
+            z = <span class="frac"><span class="top">x − <em>μ</em></span><span class="bot"><em>σ</em></span></span>
+            <span style="color:var(--text-muted);font-size:.78rem;font-weight:500;margin-left:.4rem">value minus mean, divided by standard deviation</span>
+          </div>
+          <div class="zsc-chart">
+            <svg viewBox="0 0 540 200" class="zsc-svg" preserveAspectRatio="none" id="zscSvg">
+              <line class="roll-grid-l" x1="20" y1="40" x2="540" y2="40"></line>
+              <line class="roll-grid-l" x1="20" y1="100" x2="540" y2="100"></line>
+              <line x1="20" y1="170" x2="540" y2="170" stroke="#9597A6" stroke-width="1"></line>
+              <!-- bell curve fills -->
+              <path id="zscFill3" class="zsc-bell-fill-3" d="M 20,170 L 60,170 Q 80,170 100,165 L 100,170 Z M 440,170 Q 460,170 480,165 L 480,170 L 540,170 Z"></path>
+              <path id="zscFill2" class="zsc-bell-fill-2" d="M 100,170 Q 120,160 140,130 L 140,170 Z M 400,170 L 400,130 Q 420,160 440,170 Z"></path>
+              <path id="zscFill1" class="zsc-bell-fill-1" d="M 140,170 Q 180,110 220,60 Q 250,40 280,40 Q 310,40 340,60 Q 380,110 400,170 Z"></path>
+              <!-- bell line -->
+              <path id="zscBell" class="zsc-bell" d="M 20,170 Q 50,168 80,165 Q 110,160 140,130 Q 180,90 220,55 Q 250,40 280,40 Q 310,40 340,55 Q 380,90 400,130 Q 430,160 460,165 Q 490,168 520,170"></path>
+              <!-- sigma lines -->
+              <line id="zsc1L" class="zsc-sigma-line" x1="220" y1="20" x2="220" y2="170" stroke="#4CAF50"></line>
+              <line id="zsc1R" class="zsc-sigma-line" x1="340" y1="20" x2="340" y2="170" stroke="#4CAF50"></line>
+              <line id="zsc2L" class="zsc-sigma-line" x1="160" y1="20" x2="160" y2="170" stroke="#F4B400"></line>
+              <line id="zsc2R" class="zsc-sigma-line" x1="400" y1="20" x2="400" y2="170" stroke="#F4B400"></line>
+              <line id="zsc3L" class="zsc-sigma-line" x1="100" y1="20" x2="100" y2="170" stroke="#E74C3C"></line>
+              <line id="zsc3R" class="zsc-sigma-line" x1="460" y1="20" x2="460" y2="170" stroke="#E74C3C"></line>
+              <!-- sigma labels -->
+              <text id="zscMeanLab" class="zsc-sigma-label" x="270" y="32" fill="#2B2D42">μ (z=0)</text>
+              <text id="zscL1Lab" class="zsc-sigma-label" x="208" y="184" fill="#4CAF50">−1σ</text>
+              <text id="zscR1Lab" class="zsc-sigma-label" x="332" y="184" fill="#4CAF50">+1σ</text>
+              <text id="zscL2Lab" class="zsc-sigma-label" x="148" y="184" fill="#B58A0E">−2σ</text>
+              <text id="zscR2Lab" class="zsc-sigma-label" x="392" y="184" fill="#B58A0E">+2σ</text>
+              <text id="zscL3Lab" class="zsc-sigma-label" x="86" y="184" fill="#E74C3C">−3σ</text>
+              <text id="zscR3Lab" class="zsc-sigma-label" x="450" y="184" fill="#E74C3C">+3σ</text>
+              <!-- streaming dots -->
+              <g id="zscDots"></g>
+            </svg>
+          </div>
+          <div class="zsc-readout">
+            <div class="zsc-rd-card" id="zscCur">
+              <div class="zsc-rd-lbl">Current</div>
+              <div class="zsc-rd-v" id="zscCurV">—</div>
+            </div>
+            <div class="zsc-rd-card" id="zscZ">
+              <div class="zsc-rd-lbl">z-score</div>
+              <div class="zsc-rd-v" id="zscZV">—</div>
+            </div>
+            <div class="zsc-rd-card" id="zscStat">
+              <div class="zsc-rd-lbl">Status</div>
+              <div class="zsc-rd-v" id="zscStatV">—</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header"><span class="code-dot r"></span><span class="code-dot y"></span><span class="code-dot g"></span><span class="code-filename">maruti_anomaly_detect.py</span></div>
+<span class="code-keyword">import</span> numpy <span class="code-keyword">as</span> np
+
+readings = sensors[<span class="code-string">"vibration_hz"</span>].<span class="code-fn">to_numpy</span>()
+
+<span class="code-comment"># Compute the two summary numbers once</span>
+mu    = readings.<span class="code-fn">mean</span>()
+sigma = readings.<span class="code-fn">std</span>()
+
+<span class="code-comment"># Vectorised z-score — one line, no loop</span>
+z = (readings − mu) / sigma
+
+<span class="code-comment"># Flag anything beyond 3 std-devs from normal</span>
+anomalies = np.<span class="code-fn">abs</span>(z) &gt; <span class="code-num">3</span>
+print(<span class="code-string">f"</span>{anomalies.<span class="code-fn">sum</span>()}<span class="code-string"> anomalous readings out of </span>{<span class="code-fn">len</span>(z)}<span class="code-string">"</span>)
+
+<span class="code-comment"># Same trick scales features before machine learning so</span>
+<span class="code-comment"># a 0-1 column and a 0-10,000 column carry equal weight.</span>
+<span class="code-keyword">from</span> sklearn.preprocessing <span class="code-keyword">import</span> StandardScaler
+X_scaled = StandardScaler().<span class="code-fn">fit_transform</span>(X)
+    </div>
+
+    <div class="takeaway">
+      <div class="takeaway-label">The 68 · 95 · 99.7 rule</div>
+      <div class="takeaway-text">For roughly normal data: <strong>68%</strong> of values land within ±1σ, <strong>95%</strong> within ±2σ, <strong>99.7%</strong> within ±3σ. So if you flag |z|&gt;3 as anomalous, you'll get about 3 false alarms in every 1,000 normal readings — a tolerable rate for most plants.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ LESSON 4: Correlation Matrix ════════════════════ -->
+<section id="l4" class="lesson">
+  <div class="lesson-inner">
+    <div class="lesson-header">
+      <div class="lesson-num">4</div>
+      <div class="lesson-header-text">
+        <div class="lesson-eyebrow">Diversification, decoded</div>
+        <h2 class="lesson-title">Correlation matrices — which assets move together?</h2>
+        <p class="lesson-sub">A correlation matrix is the diversification scorecard. <code>np.corrcoef</code> takes a matrix of asset returns and produces a square grid: cells near +1 = same-direction, near −1 = opposite, near 0 = independent. Watch a 5-asset portfolio reveal itself.</p>
+      </div>
+    </div>
+
+    <div class="scenario">
+      <div class="scenario-label">Scenario</div>
+      <div class="scenario-text"><strong>Kotak Mahindra</strong> wealth desk: a client wants a portfolio spanning <em>NIFTY 50</em>, <em>Gold</em>, <em>USD/INR</em>, <em>Crude oil</em>, and <em>10-year G-Sec bonds</em>. Diversification works only if these don't all move together. <code>np.corrcoef</code> on 3 years of monthly returns settles it in one matrix.</div>
+    </div>
+
+    <div class="viz-container">
+      <div class="viz-controls">
+        <div class="viz-title"><span class="viz-title-dot"></span>5-asset correlation, computed pair by pair</div>
+        <div class="viz-btn-group">
+          <button class="viz-btn" onclick="playCM()">▶ Compute</button>
+          <button class="viz-btn secondary" onclick="resetCM()">Reset</button>
+        </div>
+      </div>
+      <div class="step-explainer" id="cmExplainer">
+        <div class="step-explainer-label">Idea</div>
+        <div class="step-explainer-text">Watch every pair of assets light up. NumPy computes <em>n(n−1)/2 = 10</em> unique correlations and mirrors them across the diagonal. The colour shows direction & strength.</div>
+      </div>
+      <div class="stage">
+        <div class="cm-wrap">
+          <div class="cm-pair-display" id="cmPair">
+            <span class="lbl">Computing</span>
+            <span class="val" id="cmPairText">—</span>
+          </div>
+          <div class="cm-grid-wrap">
+            <div class="cm-col-labels">
+              <div>NIFTY 50</div><div>Gold</div><div>USD/INR</div><div>Crude</div><div>G-Sec</div>
+            </div>
+            <div class="cm-row-labels">
+              <div>NIFTY 50</div><div>Gold</div><div>USD/INR</div><div>Crude</div><div>G-Sec</div>
+            </div>
+            <div class="cm-grid" id="cmGrid"></div>
+          </div>
+          <div class="cm-legend">
+            <span class="cm-legend-label">−1 inverse</span>
+            <div class="cm-legend-bar"></div>
+            <span class="cm-legend-label">+1 same</span>
+          </div>
+          <div style="font-size:.78rem;color:var(--text-secondary);text-align:center;max-width:540px;line-height:1.55;margin-top:.4rem">
+            <strong>What the matrix tells the desk:</strong> Gold × NIFTY = −0.18 → gold is a decent hedge for equity. USD/INR × Crude = +0.42 → crude price feeds into rupee weakness. G-Sec × NIFTY = −0.31 → bonds soften the equity drawdown.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header"><span class="code-dot r"></span><span class="code-dot y"></span><span class="code-dot g"></span><span class="code-filename">kotak_portfolio_corr.py</span></div>
+<span class="code-keyword">import</span> numpy <span class="code-keyword">as</span> np
+<span class="code-keyword">import</span> pandas <span class="code-keyword">as</span> pd
+
+<span class="code-comment"># Each column = an asset's monthly returns, 36 rows = 3 years</span>
+returns = pd.<span class="code-fn">read_csv</span>(<span class="code-string">"asset_returns.csv"</span>)
+
+<span class="code-comment"># Pandas way (keeps column names)</span>
+corr_df = returns.<span class="code-fn">corr</span>()
+
+<span class="code-comment"># Pure NumPy — needs transpose because corrcoef takes rows = variables</span>
+mat = returns.<span class="code-fn">to_numpy</span>().T               <span class="code-comment"># 5 × 36</span>
+corr_np = np.<span class="code-fn">corrcoef</span>(mat)              <span class="code-comment"># → 5 × 5 matrix</span>
+
+<span class="code-comment"># Diversification check: average off-diagonal correlation should be LOW</span>
+upper = corr_np[np.<span class="code-fn">triu_indices</span>(<span class="code-num">5</span>, k=<span class="code-num">1</span>)]   <span class="code-comment"># 10 unique pairs</span>
+print(<span class="code-string">f"avg pairwise correlation = </span>{upper.<span class="code-fn">mean</span>():.<span class="code-num">2</span>f}<span class="code-string">"</span>)
+<span class="code-comment"># A well-diversified portfolio has |avg corr| &lt; 0.3</span>
+    </div>
+
+    <div class="output-block">
+<span class="output-label">corr_df rounded to 2 decimals</span>
+              NIFTY  Gold   USD/INR  Crude  G-Sec
+  NIFTY 50    1.00  -0.18  -0.22    0.31  -0.31
+  Gold       -0.18   1.00   0.45   -0.05   0.12
+  USD/INR    -0.22   0.45   1.00    0.42  -0.08
+  Crude       0.31  -0.05   0.42    1.00   0.05
+  G-Sec      -0.31   0.12  -0.08    0.05   1.00
+
+avg pairwise correlation = 0.09   →  portfolio is well-diversified
+    </div>
+
+    <div class="takeaway">
+      <div class="takeaway-label">Two final cautions</div>
+      <div class="takeaway-text">(1) Correlation captures only <strong>linear</strong> relationships — non-linear patterns slip through. (2) Correlation is <strong>not causation</strong> — Gold and USD/INR both rising in a crisis doesn't mean one causes the other; both react to a third factor (risk-off sentiment). Use correlation to <em>screen</em>, then dig deeper.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-title">Continue your <em>MokshPath</em> journey</div>
+    <div class="footer-sub">You can smooth, rank, normalise, and correlate. Next: package what you've learned into automated reports.</div>
+    <div class="footer-nav">
+      <a href="01-python-review.html">01 · Python review</a>
+      <a href="02-pandas-essentials.html">02 · Pandas</a>
+      <a href="03-data-cleaning.html">03 · Data cleaning</a>
+      <a href="04-numpy-aggregation.html">04 · NumPy aggregation</a>
+      <a href="05-matplotlib-fundamentals.html">05 · Matplotlib</a>
+      <a href="06-seaborn-statistical.html">06 · Seaborn</a>
+      <a href="08-automated-reporting.html">08 · Reporting →</a>
+      <a href="09-eda-narrative.html">09 · EDA narrative</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+/* ─── LESSON 1: Rolling Windows ─── */
+const rollN = 60;
+const rollW = 7;
+const rollData = [];
+(function seed(){
+  const seedRandom = (i => {
+    let s = i * 9301 + 49297;
+    return ((s % 233280) / 233280);
+  });
+  for(let i = 0; i < rollN; i++){
+    // base trend rising gently and crossing 480 around t=35
+    const trend = 470 + (i / rollN) * 14 + Math.sin(i / 8) * 1.5;
+    const noise = (seedRandom(i) - 0.5) * 6;
+    rollData.push(trend + noise);
+  }
+})();
+function rollX(i){ return 40 + (i / (rollN - 1)) * 620; }
+function rollY(t){ return 190 - (t - 458) * (180 / 30); }
+
+async function playRoll(){
+  resetRoll();
+  await sleep(300);
+  // draw raw line first
+  const raw = rollData.map((v, i) => `${rollX(i)},${rollY(v)}`).join(' ');
+  document.getElementById('rollRaw').setAttribute('points', raw);
+  document.getElementById('rollExplainer').innerHTML = '<div class="step-explainer-label">Raw signal in</div><div class="step-explainer-text">Grey line: 60 minutes of vibration readings, all the electrical noise visible. You can\'t safely set an alarm on this — single spikes would fire constantly.</div>';
+  await sleep(900);
+
+  // slide window
+  const win = document.getElementById('rollWindow');
+  const mark = document.getElementById('rollMeanMarker');
+  const smoothPts = [];
+  win.classList.add('show');
+  mark.classList.add('show');
+  document.getElementById('rollExplainer').innerHTML = '<div class="step-explainer-label">Window slides</div><div class="step-explainer-text">The orange box covers 7 consecutive readings. At every step we average those 7 values and plot one dot — that becomes the smooth line.</div>';
+
+  for(let i = 0; i <= rollN - rollW; i++){
+    const x0 = rollX(i);
+    const x1 = rollX(i + rollW - 1);
+    win.setAttribute('x', x0);
+    win.setAttribute('width', x1 - x0);
+    const slice = rollData.slice(i, i + rollW);
+    const mean = slice.reduce((a, b) => a + b, 0) / rollW;
+    const mx = rollX(i + Math.floor(rollW/2));
+    const my = rollY(mean);
+    mark.setAttribute('cx', mx);
+    mark.setAttribute('cy', my);
+    smoothPts.push(`${mx},${my}`);
+    document.getElementById('rollSmooth').setAttribute('points', smoothPts.join(' '));
+    document.getElementById('rollMeanVal').textContent = mean.toFixed(1) + '°C';
+    document.getElementById('rollPos').textContent = `t=${i + Math.floor(rollW/2)}`;
+    if(mean > 480){
+      document.getElementById('rollExplainer').innerHTML = '<div class="step-explainer-label">⚠️ Alarm fires</div><div class="step-explainer-text">Smooth mean just crossed <strong>480°C</strong>. This is a real thermal drift — not a noisy spike. Engineer paged. <strong>Without smoothing</strong>, this alarm would have fired 11 times already on noise alone.</div>';
+    }
+    await sleep(110);
+  }
+  win.classList.remove('show');
+  mark.classList.remove('show');
+  setTimeout(() => {
+    document.getElementById('rollExplainer').innerHTML = '<div class="step-explainer-label">Done</div><div class="step-explainer-text">The orange smooth line is your decision-grade signal. Same data, less noise. <code>np.convolve(data, np.ones(7)/7)</code> in NumPy or <code>.rolling(7).mean()</code> in pandas.</div>';
+  }, 400);
+}
+function resetRoll(){
+  document.getElementById('rollRaw').setAttribute('points', '');
+  document.getElementById('rollSmooth').setAttribute('points', '');
+  document.getElementById('rollWindow').classList.remove('show');
+  document.getElementById('rollMeanMarker').classList.remove('show');
+  document.getElementById('rollMeanVal').textContent = '—';
+  document.getElementById('rollPos').textContent = '—';
+  document.getElementById('rollExplainer').innerHTML = '<div class="step-explainer-label">Idea</div><div class="step-explainer-text">The grey line is the <strong>raw sensor stream</strong>. Press play — an orange window slides left-to-right. At each position it averages the 7 points inside and plots one smooth-line dot.</div>';
+}
+
+/* ─── LESSON 2: Percentiles ─── */
+const pctBarData = [
+  {x:30,h:8},{x:60,h:18},{x:90,h:35},{x:120,h:55},{x:150,h:85},
+  {x:180,h:110},{x:210,h:135},{x:240,h:148},{x:270,h:155},{x:300,h:148},
+  {x:330,h:130},{x:360,h:105},{x:390,h:78},{x:420,h:52},{x:450,h:32},
+  {x:480,h:18},{x:510,h:8}
+];
+function buildPctBars(){
+  const g = document.getElementById('pctBars');
+  g.innerHTML = '';
+  pctBarData.forEach((b, i) => {
+    const r = document.createElementNS('http://www.w3.org/2000/svg','rect');
+    r.setAttribute('x', b.x);
+    r.setAttribute('y', 190 - b.h);
+    r.setAttribute('width', 26);
+    r.setAttribute('height', b.h);
+    r.setAttribute('rx', 1.5);
+    r.setAttribute('class', 'pct-bar');
+    r.dataset.i = i;
+    g.appendChild(r);
+  });
+}
+
+function setStep(stepsId, explainerId, i, all){
+  const dots = document.querySelectorAll(`#${stepsId} .step-dot`);
+  dots.forEach((d, idx) => {
+    d.classList.toggle('active', idx === i);
+    d.classList.toggle('done', idx < i);
+  });
+  const e = document.getElementById(explainerId);
+  e.innerHTML = `<div class="step-explainer-label">${all[i].label}</div><div class="step-explainer-text">${all[i].text}</div>`;
+}
+
+const pctSteps = [
+  {label:'Step 1 · Sort everything', text:'NumPy first sorts the entire array of 1,260 daily returns from worst to best. Sorting is the foundation — percentile is just "what value sits at rank X%?".'},
+  {label:'Step 2 · Build histogram', text:'Bars show how often each return bucket appears. Most days cluster near zero (boring), with a few extreme days on either side.'},
+  {label:'Step 3 · Q1 — 25th percentile', text:'<code>np.percentile(returns, 25) = −0.65%</code>. The purple line at 25% from the left: <strong>25% of days were worse than this</strong>.'},
+  {label:'Step 4 · Median — 50th percentile', text:'<code>np.percentile(returns, 50) = +0.08%</code>. The green line — half the days fell below this. Notice it sits <strong>right of zero</strong>: the fund made money more days than not.'},
+  {label:'Step 5 · Q3 — 75th percentile', text:'<code>np.percentile(returns, 75) = +0.82%</code>. The middle 50% of returns (between Q1 and Q3) is the IQR. For this fund: −0.65% to +0.82%.'},
+  {label:'Step 6 · P95 — tail risk', text:'<code>np.percentile(returns, 95) = +1.8%</code>. The red dashed line — only <strong>5% of days</strong> beat this. Mirror at P5 = your downside tail. This is what goes in the risk disclosure.'}
+];
+
+async function playPct(){
+  resetPct();
+  await sleep(300);
+
+  setStep('pctSteps','pctExplainer',0,pctSteps);
+  await sleep(1300);
+
+  setStep('pctSteps','pctExplainer',1,pctSteps);
+  document.querySelectorAll('.pct-bar').forEach((b, i) => setTimeout(() => b.classList.add('show'), i * 50));
+  await sleep(1400);
+
+  setStep('pctSteps','pctExplainer',2,pctSteps);
+  document.getElementById('pctQ1').classList.add('show');
+  document.getElementById('pctQ1Lab').classList.add('show');
+  document.getElementById('pctRdQ1').classList.add('show');
+  await sleep(1200);
+
+  setStep('pctSteps','pctExplainer',3,pctSteps);
+  document.getElementById('pctMed').classList.add('show');
+  document.getElementById('pctMedLab').classList.add('show');
+  document.getElementById('pctRdMed').classList.add('show');
+  await sleep(1200);
+
+  setStep('pctSteps','pctExplainer',4,pctSteps);
+  document.getElementById('pctQ3').classList.add('show');
+  document.getElementById('pctQ3Lab').classList.add('show');
+  document.getElementById('pctRdQ3').classList.add('show');
+  await sleep(1200);
+
+  setStep('pctSteps','pctExplainer',5,pctSteps);
+  document.getElementById('pctP95').classList.add('show');
+  document.getElementById('pctP95Lab').classList.add('show');
+  document.getElementById('pctRdP95').classList.add('show');
+  await sleep(800);
+  document.querySelectorAll('#pctSteps .step-dot').forEach(d => d.classList.add('done'));
+}
+function resetPct(){
+  buildPctBars();
+  document.querySelectorAll('#pctSteps .step-dot').forEach(d => d.classList.remove('active','done'));
+  ['pctQ1','pctMed','pctQ3','pctP95','pctQ1Lab','pctMedLab','pctQ3Lab','pctP95Lab','pctRdQ1','pctRdMed','pctRdQ3','pctRdP95']
+    .forEach(id => document.getElementById(id).classList.remove('show'));
+  document.getElementById('pctExplainer').innerHTML = '<div class="step-explainer-label">Idea</div><div class="step-explainer-text">Press play. NumPy first builds a histogram of daily returns. Then four vertical cuts appear at the 25th, 50th, 75th, and 95th percentile positions.</div>';
+}
+
+/* ─── LESSON 3: Z-scores ─── */
+const zscStream = [
+  {raw:62.1, z:-0.4, status:'normal'},
+  {raw:58.8, z:-1.0, status:'normal'},
+  {raw:71.2, z: 1.2, status:'notable'},
+  {raw:55.0, z:-1.7, status:'notable'},
+  {raw:64.5, z: 0.0, status:'normal'},
+  {raw:80.4, z: 3.1, status:'anomaly'},
+  {raw:67.2, z: 0.5, status:'normal'},
+  {raw:42.8, z:-3.6, status:'anomaly'},
+  {raw:60.9, z:-0.6, status:'normal'}
+];
+function zToX(z){ return 280 + z * 60; }
+
+async function playZsc(){
+  resetZsc();
+  await sleep(300);
+  document.getElementById('zscBell').classList.add('show');
+  await sleep(800);
+  document.getElementById('zscFill1').classList.add('show');
+  await sleep(300);
+  document.getElementById('zscFill2').classList.add('show');
+  await sleep(300);
+  document.getElementById('zscFill3').classList.add('show');
+  ['zsc1L','zsc1R','zsc2L','zsc2R','zsc3L','zsc3R','zscMeanLab','zscL1Lab','zscR1Lab','zscL2Lab','zscR2Lab','zscL3Lab','zscR3Lab'].forEach(id => document.getElementById(id).classList.add('show'));
+  await sleep(900);
+  document.getElementById('zscExplainer').innerHTML = '<div class="step-explainer-label">Streaming readings</div><div class="step-explainer-text">Each reading is scored against μ ≈ 64 Hz, σ ≈ 6 Hz. Watch the dots land — green zone = fine, red zone = page the engineer.</div>';
+
+  const dotsG = document.getElementById('zscDots');
+  for(let i = 0; i < zscStream.length; i++){
+    const r = zscStream[i];
+    const dot = document.createElementNS('http://www.w3.org/2000/svg','circle');
+    dot.setAttribute('cx', 280);
+    dot.setAttribute('cy', 170);
+    dot.setAttribute('r', 7);
+    dot.setAttribute('class', 'zsc-value-dot' + (r.status === 'anomaly' ? ' anomaly' : ''));
+    dotsG.appendChild(dot);
+    await sleep(50);
+    dot.classList.add('show');
+    dot.setAttribute('cx', zToX(r.z));
+    // raise low-anomaly dots
+    if(Math.abs(r.z) > 2.5){ dot.setAttribute('cy', 50); }
+    else if(Math.abs(r.z) > 1.5){ dot.setAttribute('cy', 110); }
+    else { dot.setAttribute('cy', 150); }
+    document.getElementById('zscCurV').textContent = r.raw.toFixed(1) + ' Hz';
+    document.getElementById('zscZV').textContent = (r.z >= 0 ? '+' : '') + r.z.toFixed(2);
+    const cur = document.getElementById('zscStat');
+    cur.classList.remove('safe','danger');
+    if(r.status === 'anomaly'){
+      cur.classList.add('danger');
+      document.getElementById('zscStatV').textContent = '⚠ ANOMALY';
+    } else if(r.status === 'notable'){
+      document.getElementById('zscStatV').textContent = 'notable';
+    } else {
+      cur.classList.add('safe');
+      document.getElementById('zscStatV').textContent = '✓ normal';
+    }
+    await sleep(750);
+  }
+  document.getElementById('zscExplainer').innerHTML = '<div class="step-explainer-label">Done</div><div class="step-explainer-text">9 readings streamed. <strong>2 anomalies caught</strong>, both |z|&gt;3 — exactly the cutoff your maintenance team agreed on. False alarms: zero. False misses: zero.</div>';
+}
+function resetZsc(){
+  document.getElementById('zscBell').classList.remove('show');
+  document.getElementById('zscFill1').classList.remove('show');
+  document.getElementById('zscFill2').classList.remove('show');
+  document.getElementById('zscFill3').classList.remove('show');
+  ['zsc1L','zsc1R','zsc2L','zsc2R','zsc3L','zsc3R','zscMeanLab','zscL1Lab','zscR1Lab','zscL2Lab','zscR2Lab','zscL3Lab','zscR3Lab'].forEach(id => document.getElementById(id).classList.remove('show'));
+  document.getElementById('zscDots').innerHTML = '';
+  document.getElementById('zscCurV').textContent = '—';
+  document.getElementById('zscZV').textContent = '—';
+  document.getElementById('zscStatV').textContent = '—';
+  document.getElementById('zscStat').classList.remove('safe','danger');
+  document.getElementById('zscExplainer').innerHTML = '<div class="step-explainer-label">Idea</div><div class="step-explainer-text">Watch sensor readings stream in. Each gets mapped to its z-score position on a bell curve. <strong>Green band</strong> = within 1σ (normal). <strong>Yellow</strong> = 1-2σ (notable). <strong>Red</strong> = beyond 3σ (anomaly → page engineer).</div>';
+}
+
+/* ─── LESSON 4: Correlation Matrix ─── */
+const cmAssets = ['NIFTY','Gold','USD/INR','Crude','G-Sec'];
+const cmMatrix = [
+  [ 1.00, -0.18, -0.22,  0.31, -0.31],
+  [-0.18,  1.00,  0.45, -0.05,  0.12],
+  [-0.22,  0.45,  1.00,  0.42, -0.08],
+  [ 0.31, -0.05,  0.42,  1.00,  0.05],
+  [-0.31,  0.12, -0.08,  0.05,  1.00]
+];
+function cmColor(v){
+  if(v >= 0){
+    const t = v;
+    const r = Math.round(255 - (255 - 232) * t);
+    const g = Math.round(255 - (255 - 122) * t);
+    const b = Math.round(255 - (255 - 46) * t);
+    return `rgb(${r},${g},${b})`;
+  } else {
+    const t = -v;
+    const r = Math.round(255 - (255 - 21) * t);
+    const g = Math.round(255 - (255 - 101) * t);
+    const b = Math.round(255 - (255 - 192) * t);
+    return `rgb(${r},${g},${b})`;
+  }
+}
+function cmTextColor(v){ return Math.abs(v) > 0.35 ? '#fff' : '#2B2D42'; }
+function buildCMGrid(){
+  const g = document.getElementById('cmGrid');
+  g.innerHTML = '';
+  for(let r = 0; r < 5; r++){
+    for(let c = 0; c < 5; c++){
+      const cell = document.createElement('div');
+      cell.className = 'cm-cell';
+      cell.dataset.r = r;
+      cell.dataset.c = c;
+      g.appendChild(cell);
+    }
+  }
+}
+async function playCM(){
+  resetCM();
+  await sleep(300);
+  // diagonal first
+  document.getElementById('cmPair').classList.add('show');
+  for(let i = 0; i < 5; i++){
+    const cell = document.querySelector(`.cm-cell[data-r="${i}"][data-c="${i}"]`);
+    cell.classList.add('diag','filled');
+    cell.style.background = '#2B2D42';
+    cell.textContent = '1.00';
+    document.getElementById('cmPairText').textContent = `${cmAssets[i]} × ${cmAssets[i]} → 1.00 (self)`;
+    await sleep(180);
+  }
+  document.getElementById('cmExplainer').innerHTML = '<div class="step-explainer-label">Now off-diagonals</div><div class="step-explainer-text">Every off-diagonal pair is computed and mirrored across the diagonal (since corr(A,B) = corr(B,A)).</div>';
+  await sleep(500);
+
+  // off-diagonals — go through upper triangle, mirror to lower
+  for(let r = 0; r < 5; r++){
+    for(let c = r + 1; c < 5; c++){
+      const v = cmMatrix[r][c];
+      const cell1 = document.querySelector(`.cm-cell[data-r="${r}"][data-c="${c}"]`);
+      const cell2 = document.querySelector(`.cm-cell[data-r="${c}"][data-c="${r}"]`);
+      cell1.classList.add('computing');
+      cell2.classList.add('computing');
+      document.getElementById('cmPairText').textContent = `${cmAssets[r]} × ${cmAssets[c]} → ${v >= 0 ? '+' : ''}${v.toFixed(2)} ${Math.abs(v) > 0.4 ? '(strong)' : Math.abs(v) > 0.2 ? '(moderate)' : '(weak)'}`;
+      await sleep(380);
+      cell1.classList.remove('computing');
+      cell2.classList.remove('computing');
+      cell1.classList.add('filled');
+      cell2.classList.add('filled');
+      cell1.style.background = cmColor(v);
+      cell2.style.background = cmColor(v);
+      cell1.style.color = cmTextColor(v);
+      cell2.style.color = cmTextColor(v);
+      cell1.textContent = (v >= 0 ? '+' : '') + v.toFixed(2);
+      cell2.textContent = (v >= 0 ? '+' : '') + v.toFixed(2);
+      await sleep(120);
+    }
+  }
+  document.getElementById('cmPairText').textContent = 'done · 10 unique pairs computed';
+  document.getElementById('cmExplainer').innerHTML = '<div class="step-explainer-label">Diversification verdict</div><div class="step-explainer-text">Average pairwise |corr| ≈ 0.20. <strong>Well-diversified.</strong> Strongest red pair (Gold × USD/INR = +0.45) is a known macro effect — both react to risk-off flows.</div>';
+}
+function resetCM(){
+  buildCMGrid();
+  document.getElementById('cmPair').classList.remove('show');
+  document.getElementById('cmPairText').textContent = '—';
+  document.getElementById('cmExplainer').innerHTML = '<div class="step-explainer-label">Idea</div><div class="step-explainer-text">Watch every pair of assets light up. NumPy computes <em>n(n−1)/2 = 10</em> unique correlations and mirrors them across the diagonal. The colour shows direction & strength.</div>';
+}
+
+/* Auto-play first lesson */
+window.addEventListener('load', () => {
+  buildPctBars();
+  buildCMGrid();
+  setTimeout(playRoll, 1200);
+});
+</script>
+</body>
+</html>
